@@ -256,7 +256,7 @@
       if (!shown) { shown = true; glow.style.opacity = "1"; dot.style.opacity = "1"; }
     }, { passive: true });
     (function follow() {
-      gx += (mx - gx) * 0.07; gy += (my - gy) * 0.07;
+      gx += (mx - gx) * 0.4; gy += (my - gy) * 0.4;
       glow.style.left = gx + "px"; glow.style.top = gy + "px";
       requestAnimationFrame(follow);
     })();

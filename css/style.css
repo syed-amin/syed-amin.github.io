@@ -458,3 +458,9 @@ html[data-theme="light"] .theme-toggle{color:#6d5cff;background:#fff}
 html[data-theme="light"] #bg3d{opacity:.5}
 body,.nav-wrap,.skill-card,.t-item,.project-card,.review-card,.stat,.contact-form,
 .contact-item,.cv-option,.float-card,.footer{transition:background-color .35s,color .35s,border-color .35s}
+
+/* Inventory card back near the ring (red-box position) */
+.card-a{top:5%;left:-11%}
+@media(min-width:1025px) and (max-width:1399px){.card-a{left:-11%}}
+@media(max-width:1020px){.card-a{left:-6%}}
+@media(max-width:640px){.card-a{left:-3%}}
