@@ -38,32 +38,6 @@
   particles.position.x = 4.4;
   group.add(particles);
 
-  // Milky Way galaxy: dense star band just around the photo
-  var MW = 2600;
-  var mPos = new Float32Array(MW * 3);
-  var mCol = new Float32Array(MW * 3);
-  var mwPalette = [new THREE.Color(0xffffff), new THREE.Color(0xfff3d6),
-    new THREE.Color(0x9fd8ff), new THREE.Color(0xffb3d9), new THREE.Color(0xb7a6ff)];
-  for (var k = 0; k < MW; k++) {
-    var ang = Math.random() * Math.PI * 2;
-    var rad = Math.pow(Math.random(), 0.55) * 5.2;
-    var armOffset = Math.sin(ang * 2 + rad * 0.9) * 0.35;
-    var band = (Math.random() - 0.5) * (0.25 + rad * 0.22);
-    mPos[k * 3] = Math.cos(ang) * rad;
-    mPos[k * 3 + 1] = Math.sin(ang) * rad * 0.62 + armOffset * 0.4 + band;
-    mPos[k * 3 + 2] = -1.5 - Math.random() * 2.5;
-    var mc = mwPalette[k % 5];
-    mCol[k * 3] = mc.r; mCol[k * 3 + 1] = mc.g; mCol[k * 3 + 2] = mc.b;
-  }
-  var mGeo = new THREE.BufferGeometry();
-  mGeo.setAttribute("position", new THREE.BufferAttribute(mPos, 3));
-  mGeo.setAttribute("color", new THREE.BufferAttribute(mCol, 3));
-  var milkyway = new THREE.Points(mGeo, new THREE.PointsMaterial({
-    size: 0.045, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false
-  }));
-  milkyway.position.x = 4.4;
-  milkyway.rotation.z = -0.35;
-  scene.add(milkyway);
 
 
   // Wireframe torus knot core
@@ -135,7 +109,7 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     var mobile = w < 860;
-    particles.position.x = knot.position.x = ring1.position.x = ring2.position.x = milkyway.position.x = mobile ? 0 : 4.4;
+    particles.position.x = knot.position.x = ring1.position.x = ring2.position.x = mobile ? 0 : 4.4;
     group.position.y = mobile ? -3.4 : 0;
     group.position.x = 0;
     var sc = mobile ? 0.5 : 1;
@@ -158,7 +132,6 @@
     var t = clock.getElapsedTime();
 
     particles.rotation.y = t * 0.07;
-    milkyway.rotation.z = -0.35 + t * 0.02;
     particles.rotation.x = Math.sin(t * 0.18) * 0.16;
     knot.rotation.x = t * 0.32;
     knot.rotation.y = t * 0.45;
