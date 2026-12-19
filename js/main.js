@@ -145,30 +145,78 @@
     });
   }
 
-  /* Download CV (PDF is loaded lazily so the page stays fast) */
-  function downloadCV() {
-    function save() {
-      var bin = atob(window.CV_PDF_BASE64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "Curriculum_Vitae_of_Syed_Amin_Hussain.pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  /* CV viewer: click opens the full CV in a scrollable modal */
+  var cvBlobUrl = null;
+  function withCV(cb) {
+    function ready() {
+      if (!cvBlobUrl) {
+        var bin = atob(window.CV_PDF_BASE64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        cvBlobUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      }
+      cb(cvBlobUrl);
     }
-    if (window.CV_PDF_BASE64) { save(); return; }
+    if (window.CV_PDF_BASE64) { ready(); return; }
     var script = document.createElement("script");
     script.src = "assets/cv-data.js";
-    script.onload = save;
+    script.onload = ready;
     script.onerror = function () { window.location.href = "mailto:sahsipon@gmail.com?subject=CV%20Request"; };
     document.body.appendChild(script);
   }
+  function openCV() {
+    var modal = document.getElementById("cvModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "cvModal";
+      modal.className = "cv-modal";
+      modal.innerHTML =
+        '<div class="cv-backdrop" data-cv-close></div>' +
+        '<div class="cv-box" role="dialog" aria-label="Curriculum Vitae of Syed Amin Hussain">' +
+          '<div class="cv-head"><strong>Curriculum Vitae — Syed Amin Hussain</strong>' +
+          '<button class="btn" id="cvDownload" type="button"><i class="fa-solid fa-download"></i> Download</button>' +
+          '<button class="cv-close" type="button" data-cv-close aria-label="Close CV"><i class="fa-solid fa-xmark"></i></button></div>' +
+          '<div class="cv-loading" id="cvLoading">Loading CV…</div>' +
+          '<iframe class="cv-frame" id="cvFrame" title="CV of Syed Amin Hussain"></iframe>' +
+        '</div>';
+      document.body.appendChild(modal);
+      modal.querySelectorAll("[data-cv-close]").forEach(function (el) {
+        el.addEventListener("click", closeCV);
+      });
+      document.getElementById("cvDownload").addEventListener("click", function () {
+        withCV(function (url) {
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "Curriculum_Vitae_of_Syed_Amin_Hussain.pdf";
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+      });
+    }
+    modal.classList.add("open");
+    document.body.classList.add("cv-open");
+    var frame = document.getElementById("cvFrame");
+    var loading = document.getElementById("cvLoading");
+    if (!frame.src) {
+      loading.style.display = "grid";
+      withCV(function (url) {
+        frame.src = url + "#toolbar=1&navpanes=0&view=FitH";
+        frame.onload = function () { loading.style.display = "none"; };
+        setTimeout(function () { loading.style.display = "none"; }, 2500);
+      });
+    } else {
+      loading.style.display = "none";
+    }
+  }
+  function closeCV() {
+    var modal = document.getElementById("cvModal");
+    if (modal) modal.classList.remove("open");
+    document.body.classList.remove("cv-open");
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeCV();
+  });
   document.querySelectorAll("[data-download-cv]").forEach(function (el) {
-    el.addEventListener("click", function (e) { e.preventDefault(); downloadCV(); });
+    el.addEventListener("click", function (e) { e.preventDefault(); openCV(); });
   });
 
   /* Mouse-move glow animation */

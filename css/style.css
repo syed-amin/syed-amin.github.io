@@ -268,3 +268,22 @@ body{position:relative}
 .thesis-visual i{font-size:2.6rem;color:#2ee59d;animation:float 4s ease-in-out infinite}
 .thesis-visual strong{font-family:'Sora';font-size:2rem}
 .thesis-visual small{color:var(--muted);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:700}
+
+/* CV viewer modal */
+.cv-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:1.2rem}
+.cv-modal.open{display:flex}
+.cv-backdrop{position:absolute;inset:0;background:rgba(4,7,14,.82);backdrop-filter:blur(8px)}
+.cv-box{position:relative;width:min(920px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;
+  background:#0d1426;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  animation:cvIn .35s ease}
+@keyframes cvIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.cv-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid var(--border)}
+.cv-head strong{font-family:'Sora';font-size:1.02rem;margin-right:auto}
+.cv-head .btn{padding:.55rem 1.15rem;font-size:.88rem}
+.cv-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+  color:var(--text);cursor:pointer;font-size:1rem;transition:.25s}
+.cv-close:hover{background:var(--grad);color:#fff;transform:rotate(90deg)}
+.cv-frame{flex:1;width:100%;border:0;background:#fff}
+.cv-loading{position:absolute;inset:70px 0 0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+body.cv-open{overflow:hidden}
+@media(max-width:560px){.cv-modal{padding:.5rem}.cv-box{height:96vh}.cv-head strong{font-size:.9rem}}
