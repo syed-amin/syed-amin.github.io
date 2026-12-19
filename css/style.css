@@ -603,3 +603,5 @@ html[data-theme="light"] .cert-box{background:#fff}
 /* Photo must never rotate: static gradient ring */
 .photo-ring{animation:none}
 .photo-ring img{animation:none}
+
+.photo-ring,.photo-ring img{animation:none!important;transform:none!important}
