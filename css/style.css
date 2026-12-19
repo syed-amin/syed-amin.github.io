@@ -314,3 +314,6 @@ body.cv-open{overflow:hidden}
 .card-a{top:1%;left:-24%;transform:scale(.88);transform-origin:top left}
 @media(max-width:1020px){.card-a{left:-14%}}
 @media(max-width:860px){.card-a{left:-2%}}
+
+.card-a{animation:floatSmall 5s ease-in-out infinite}
+@keyframes floatSmall{0%,100%{transform:scale(.88) translateY(0)}50%{transform:scale(.88) translateY(-12px)}}
