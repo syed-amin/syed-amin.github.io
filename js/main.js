@@ -171,6 +171,33 @@
     el.addEventListener("click", function (e) { e.preventDefault(); downloadCV(); });
   });
 
+  /* Mouse-move glow animation */
+  if (window.matchMedia("(hover: hover)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var glow = document.createElement("div"); glow.className = "cursor-glow";
+    var dot = document.createElement("div"); dot.className = "cursor-dot";
+    document.body.appendChild(glow); document.body.appendChild(dot);
+    var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, shown = false;
+    window.addEventListener("pointermove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + "px"; dot.style.top = my + "px";
+      if (!shown) { shown = true; glow.style.opacity = "1"; dot.style.opacity = "1"; }
+    }, { passive: true });
+    (function follow() {
+      gx += (mx - gx) * 0.07; gy += (my - gy) * 0.07;
+      glow.style.left = gx + "px"; glow.style.top = gy + "px";
+      requestAnimationFrame(follow);
+    })();
+    document.querySelectorAll("a, button, .tilt").forEach(function (el) {
+      el.addEventListener("pointerenter", function () {
+        dot.style.transform = "translate(-50%,-50%) scale(2.4)";
+      });
+      el.addEventListener("pointerleave", function () {
+        dot.style.transform = "translate(-50%,-50%) scale(1)";
+      });
+    });
+  }
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

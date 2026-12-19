@@ -15,7 +15,7 @@
   scene.add(group);
 
   // Glowing particle sphere
-  var COUNT = 1600;
+  var COUNT = 650;
   var positions = new Float32Array(COUNT * 3);
   var colors = new Float32Array(COUNT * 3);
   var palette = [new THREE.Color(0x6d5cff), new THREE.Color(0x00d4ff), new THREE.Color(0xff5ca8)];
@@ -33,15 +33,15 @@
   pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   pGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-    size: 0.055, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false
+    size: 0.05, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false
   }));
   particles.position.x = 4.4;
   group.add(particles);
 
   // Wireframe torus knot core
   var knot = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(1.7, 0.5, 160, 22),
-    new THREE.MeshStandardMaterial({ color: 0x6d5cff, wireframe: true, transparent: true, opacity: 0.5 })
+    new THREE.TorusKnotGeometry(1.35, 0.4, 160, 22),
+    new THREE.MeshStandardMaterial({ color: 0x6d5cff, wireframe: true, transparent: true, opacity: 0.32 })
   );
   knot.position.x = 4.4;
   group.add(knot);
@@ -70,10 +70,10 @@
   ];
   var mats = [0x6d5cff, 0x00d4ff, 0xff5ca8, 0x2ee59d].map(function (col) {
     return new THREE.MeshStandardMaterial({
-      color: col, wireframe: true, transparent: true, opacity: 0.65
+      color: col, wireframe: true, transparent: true, opacity: 0.45
     });
   });
-  for (var s = 0; s < 16; s++) {
+  for (var s = 0; s < 7; s++) {
     var mesh = new THREE.Mesh(geos[s % geos.length], mats[s % mats.length]);
     mesh.position.set(
       (Math.random() - 0.5) * 22,
@@ -115,6 +115,9 @@
   var clock = new THREE.Clock();
   var running = true;
   document.addEventListener("visibilitychange", function () { running = !document.hidden; });
+  window.addEventListener("scroll", function () {
+    running = !document.hidden && window.scrollY < window.innerHeight * 1.15;
+  }, { passive: true });
 
   (function animate() {
     requestAnimationFrame(animate);

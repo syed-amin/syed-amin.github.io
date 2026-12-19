@@ -243,7 +243,18 @@ a.contact-item:hover{border-color:rgba(0,212,255,.5);transform:translateX(5px)}
 }
 
 /* 3D canvas + tilt cards */
-#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+#bg3d{position:absolute;top:0;left:0;width:100%;height:108vh;z-index:-1;pointer-events:none;opacity:.75;
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 98%);
+  mask-image:linear-gradient(to bottom,#000 62%,transparent 98%)}
+body{position:relative}
+.skill-card,.t-item,.project-card,.review-card,.stat,.contact-form,.contact-item{
+  background:rgba(12,18,34,.78);backdrop-filter:blur(10px)}
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(109,92,255,.16),rgba(0,212,255,.07) 42%,transparent 68%);
+  transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+.cursor-dot{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:60;
+  background:var(--grad);box-shadow:0 0 14px rgba(0,212,255,.85);transform:translate(-50%,-50%);opacity:0}
+@media(hover:none){.cursor-glow,.cursor-dot{display:none}}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .tilt.in{transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
 .extra-skills{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:2.2rem}
