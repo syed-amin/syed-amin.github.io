@@ -109,7 +109,7 @@
     var mobile = w < 860;
     particles.position.x = knot.position.x = ring1.position.x = ring2.position.x = mobile ? 0 : 4.4;
     group.position.y = mobile ? -3.4 : 0;
-    group.position.x = mobile ? 0 : 2.6;
+    group.position.x = 0;
     var sc = mobile ? 0.5 : 1;
     group.scale.set(sc, sc, sc);
     canvas.style.opacity = mobile ? "0.45" : "1";
