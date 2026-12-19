@@ -550,3 +550,10 @@ html[data-theme="light"] .cert-box{background:#fff}
 .b3{right:42%;bottom:12%;width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#ffb1d9,#ec4899);animation-delay:1.5s}
 
 .cert-btns .btn{flex:1 1 220px;justify-content:center}
+
+/* BD live clock + Sylhet weather widget */
+.bd-widget{display:flex;flex-direction:column;line-height:1.15;text-align:right;margin-left:.4rem}
+.bd-time{font-family:'Sora';font-weight:800;font-size:.98rem;letter-spacing:.02em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bd-sub{font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap}
+@media(max-width:640px){.bd-widget{display:none}}

@@ -332,6 +332,37 @@
     });
   }
 
+  /* Bangladesh live clock + date + Sylhet weather */
+  var bdTime = document.getElementById("bdTime");
+  var bdDate = document.getElementById("bdDate");
+  var bdWeather = document.getElementById("bdWeather");
+  function tickBD() {
+    if (!bdTime) return;
+    var now = new Date();
+    bdTime.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    }).format(now).toUpperCase() + " BD";
+    if (bdDate) {
+      bdDate.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka", day: "2-digit", month: "short", year: "numeric"
+      }).format(now);
+    }
+  }
+  tickBD();
+  setInterval(tickBD, 1000);
+  function loadWeather() {
+    if (!bdWeather) return;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=24.8949&longitude=91.8687&current=temperature_2m,weather_code&timezone=Asia%2FDhaka")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var t = d && d.current && d.current.temperature_2m;
+        if (typeof t === "number") bdWeather.textContent = "Sylhet " + Math.round(t) + "\u00B0C";
+      })
+      .catch(function () {});
+  }
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000);
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
