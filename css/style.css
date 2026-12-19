@@ -605,3 +605,13 @@ html[data-theme="light"] .cert-box{background:#fff}
 .photo-ring img{animation:none}
 
 .photo-ring,.photo-ring img{animation:none!important;transform:none!important}
+
+/* Shop project card visuals */
+.shop-visual{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;color:#fff;text-align:center}
+.shop-visual span{font-size:3.2rem;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:float 4s ease-in-out infinite}
+.shop-visual strong{font-family:'Sora';font-size:1.35rem}
+.shop-visual small{opacity:.85;font-weight:600}
+.shop-mobile{background:linear-gradient(135deg,#4f46e5,#06b6d4)}
+.shop-shoe{background:linear-gradient(135deg,#111827,#65a30d)}
+.shop-food{background:linear-gradient(135deg,#ea580c,#dc2626)}
+@media(max-width:860px){.shop-visual span{animation:none}}
