@@ -38,6 +38,31 @@
   particles.position.x = 4.4;
   group.add(particles);
 
+  // Galaxy starfield: dots spread across the whole hero
+  var STARS = 2200;
+  var sPos = new Float32Array(STARS * 3);
+  var sCol = new Float32Array(STARS * 3);
+  var starPalette = [new THREE.Color(0xffffff), new THREE.Color(0x00d4ff),
+    new THREE.Color(0xff5ca8), new THREE.Color(0x8b7cff), new THREE.Color(0xffd166)];
+  for (var j = 0; j < STARS; j++) {
+    var arm = (j % 3) * (Math.PI * 2 / 3);
+    var dist = Math.pow(Math.random(), 0.6) * 15;
+    var spin = dist * 0.22;
+    var spread = (Math.random() - 0.5) * (0.6 + dist * 0.14);
+    sPos[j * 3] = Math.cos(arm + spin) * dist + spread;
+    sPos[j * 3 + 1] = Math.sin(arm + spin) * dist * 0.55 + (Math.random() - 0.5) * 1.6;
+    sPos[j * 3 + 2] = -3 - Math.random() * 6;
+    var sc = starPalette[j % 5];
+    sCol[j * 3] = sc.r; sCol[j * 3 + 1] = sc.g; sCol[j * 3 + 2] = sc.b;
+  }
+  var sGeo = new THREE.BufferGeometry();
+  sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
+  sGeo.setAttribute("color", new THREE.BufferAttribute(sCol, 3));
+  var galaxy = new THREE.Points(sGeo, new THREE.PointsMaterial({
+    size: 0.055, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false
+  }));
+  scene.add(galaxy);
+
   // Wireframe torus knot core
   var knot = new THREE.Mesh(
     new THREE.TorusKnotGeometry(1.35, 0.4, 160, 22),
@@ -130,6 +155,7 @@
     var t = clock.getElapsedTime();
 
     particles.rotation.y = t * 0.07;
+    galaxy.rotation.z = t * 0.016;
     particles.rotation.x = Math.sin(t * 0.18) * 0.16;
     knot.rotation.x = t * 0.32;
     knot.rotation.y = t * 0.45;
