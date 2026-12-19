@@ -77,7 +77,7 @@
     var mesh = new THREE.Mesh(geos[s % geos.length], mats[s % mats.length]);
     // keep floating shapes on the empty right side, away from the text
     mesh.position.set(
-      2.5 + Math.random() * 8.5,
+      5.5 + Math.random() * 6,
       (Math.random() - 0.5) * 12,
       (Math.random() - 0.5) * 5 - 2.5
     );
