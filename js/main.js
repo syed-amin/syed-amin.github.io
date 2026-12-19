@@ -175,10 +175,15 @@
         '<div class="cv-backdrop" data-cv-close></div>' +
         '<div class="cv-box" role="dialog" aria-label="Curriculum Vitae of Syed Amin Hussain">' +
           '<div class="cv-head"><strong>Curriculum Vitae — Syed Amin Hussain</strong>' +
+          '<span class="cv-zoom"><button type="button" id="cvZoomOut" aria-label="Zoom out">−</button>' +
+          '<button type="button" id="cvZoomIn" aria-label="Zoom in">+</button></span>' +
           '<button class="btn" id="cvDownload" type="button"><i class="fa-solid fa-download"></i> Download</button>' +
           '<button class="cv-close" type="button" data-cv-close aria-label="Close CV"><i class="fa-solid fa-xmark"></i></button></div>' +
-          '<div class="cv-loading" id="cvLoading">Loading CV…</div>' +
-          '<iframe class="cv-frame" id="cvFrame" title="CV of Syed Amin Hussain"></iframe>' +
+          '<div class="cv-pages" id="cvPages">' +
+            '<img src="assets/cv-page1.svg" alt="CV page 1">' +
+            '<img src="assets/cv-page2.svg" alt="CV page 2" loading="lazy">' +
+            '<img src="assets/cv-page3.svg" alt="CV page 3" loading="lazy">' +
+          '</div>' +
         '</div>';
       document.body.appendChild(modal);
       modal.querySelectorAll("[data-cv-close]").forEach(function (el) {
@@ -192,21 +197,18 @@
           document.body.appendChild(a); a.click(); a.remove();
         });
       });
+      var zoom = 100;
+      function setZoom(z) {
+        zoom = Math.max(60, Math.min(300, z));
+        document.querySelectorAll("#cvPages img").forEach(function (im) {
+          im.style.width = zoom + "%";
+        });
+      }
+      document.getElementById("cvZoomIn").addEventListener("click", function () { setZoom(zoom + 25); });
+      document.getElementById("cvZoomOut").addEventListener("click", function () { setZoom(zoom - 25); });
     }
     modal.classList.add("open");
     document.body.classList.add("cv-open");
-    var frame = document.getElementById("cvFrame");
-    var loading = document.getElementById("cvLoading");
-    if (!frame.src) {
-      loading.style.display = "grid";
-      withCV(function (url) {
-        frame.src = url + "#toolbar=1&navpanes=0&view=FitH";
-        frame.onload = function () { loading.style.display = "none"; };
-        setTimeout(function () { loading.style.display = "none"; }, 2500);
-      });
-    } else {
-      loading.style.display = "none";
-    }
   }
   function closeCV() {
     var modal = document.getElementById("cvModal");
