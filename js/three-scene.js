@@ -15,7 +15,7 @@
   scene.add(group);
 
   // Glowing particle sphere
-  var COUNT = 650;
+  var COUNT = 1100;
   var positions = new Float32Array(COUNT * 3);
   var colors = new Float32Array(COUNT * 3);
   var palette = [new THREE.Color(0x6d5cff), new THREE.Color(0x00d4ff), new THREE.Color(0xff5ca8)];
@@ -23,7 +23,7 @@
     var r = 4.6 + Math.random() * 1.6;
     var theta = Math.random() * Math.PI * 2;
     var phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta) * 1.55;
     positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
     positions[i * 3 + 2] = r * Math.cos(phi);
     var c = palette[i % 3];
