@@ -489,7 +489,7 @@
       { label: "👥 2 Players", value: "2p" }
     ], function (m) { mode = m; reset(); });
     var sb = scoreBoard([
-      { key: "red", label: "🔴 Red Wins", value: score("ludo", "red") },
+      { key: "blue", label: "🔵 Blue Wins", value: score("ludo", "blue") },
       { key: "green", label: "🟢 Green Wins", value: score("ludo", "green") },
       { key: "home", label: "Home", value: "0 – 0" }
     ]);
@@ -502,7 +502,7 @@
     var again = el('<button class="gz-btn" type="button">↻ Restart</button>');
     ctl.appendChild(diceEl); ctl.appendChild(rollBtn); ctl.appendChild(again);
     wrap.appendChild(boardEl); wrap.appendChild(ctl);
-    var vs = vsBar({ name: "You", sub: "🔴 Red", photo: true, score: score("ludo", "red") },
+    var vs = vsBar({ name: "You", sub: "🔵 Blue", photo: true, score: score("ludo", "blue") },
                    { name: "Computer", sub: "🟢 Green", emoji: "🤖", color: "#14532d", score: score("ludo", "green") });
     panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(wrap);
     panel.appendChild(el('<p class="gz-hint">Roll a 6 to bring a token out. Land on a rival to capture it. ⭐ cells are safe. First to bring all 4 home wins!</p>'));
@@ -511,14 +511,14 @@
       [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],
       [8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],
       [14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
-    var START = { red: 0, green: 13 };
+    var START = { blue: 39, green: 13 };
     var SAFE = [0, 8, 13, 21, 26, 34, 39, 47];
-    var HOME_COL = { red: [[7,1],[7,2],[7,3],[7,4],[7,5]], green: [[1,7],[2,7],[3,7],[4,7],[5,7]] };
+    var HOME_COL = { blue: [[13,7],[12,7],[11,7],[10,7],[9,7]], green: [[1,7],[2,7],[3,7],[4,7],[5,7]] };
     var BASE = { red: [[2,2],[2,3.6],[3.6,2],[3.6,3.6]], green: [[2,10.4],[2,12],[3.6,10.4],[3.6,12]],
                  blue: [[10.4,2],[10.4,3.6],[12,2],[12,3.6]], yellow: [[10.4,10.4],[10.4,12],[12,10.4],[12,12]] };
     var COLORS = { red: "#e11d2e", green: "#12a150", yellow: "#f5b301", blue: "#1565d8" };
     var tokens, turn, dice, awaiting, over, busy;
-    function other(p) { return p === "red" ? "green" : "red"; }
+    function other(p) { return p === "blue" ? "green" : "blue"; }
     function cellColor(r, c) {
       if (r < 6 && c < 6) return COLORS.red;
       if (r < 6 && c > 8) return COLORS.green;
@@ -584,12 +584,12 @@
     }
     function render(movableIdx) {
       boardEl.querySelectorAll(".gz-token").forEach(function (n) { n.remove(); });
-      ["red", "green"].forEach(function (p) {
+      ["blue", "green"].forEach(function (p) {
         tokens[p].forEach(function (prog, i) {
           var pos = tokenPos(p, i);
           /* slight offset when sharing a cell */
           var same = 0;
-          ["red", "green"].forEach(function (q) {
+          ["blue", "green"].forEach(function (q) {
             tokens[q].forEach(function (pr, j) {
               var pp = tokenPos(q, j);
               if (pp[0] === pos[0] && pp[1] === pos[1] && (q !== p || j < i)) same++;
@@ -603,22 +603,14 @@
           boardEl.appendChild(t);
         });
       });
-      ["blue", "yellow"].forEach(function (p) {
-        BASE[p].forEach(function (pos) {
-          var t = el('<div class="gz-token ' + p + ' idle"><i></i></div>');
-          t.style.left = ((pos[1] + 0.5) / 15 * 100) + "%";
-          t.style.top = ((pos[0] + 0.5) / 15 * 100) + "%";
-          boardEl.appendChild(t);
-        });
-      });
-      vs.setActive(turn === "red" ? "left" : "right");
-      vs.setSub("left", "🔴 Red · home " + tokens.red.filter(function (v) { return v >= 56; }).length + "/4");
+      vs.setActive(turn === "blue" ? "left" : "right");
+      vs.setSub("left", "🔵 Blue · home " + tokens.blue.filter(function (v) { return v >= 56; }).length + "/4");
       vs.setSub("right", "🟢 Green · home " + tokens.green.filter(function (v) { return v >= 56; }).length + "/4");
-      sb.set("home", tokens.red.filter(function (v) { return v >= 56; }).length + " – " +
+      sb.set("home", tokens.blue.filter(function (v) { return v >= 56; }).length + " – " +
         tokens.green.filter(function (v) { return v >= 56; }).length);
       rollBtn.disabled = over || busy || awaiting || (mode === "ai" && turn === "green");
-      rollBtn.textContent = (mode === "ai" ? (turn === "red" ? "🎲 Your Roll" : "🤖 Bot…") :
-        "🎲 " + (turn === "red" ? "Red" : "Green") + " Roll");
+      rollBtn.textContent = (mode === "ai" ? (turn === "blue" ? "🎲 Your Roll" : "🤖 Bot…") :
+        "🎲 " + (turn === "blue" ? "Blue" : "Green") + " Roll");
     }
     function setDice(v) {
       var map = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -627,7 +619,7 @@
       diceEl.querySelector(".gz-pips").innerHTML = html;
       diceEl.classList.toggle("six", v === 6);
     }
-    function isHuman() { return mode === "2p" || turn === "red"; }
+    function isHuman() { return mode === "2p" || turn === "blue"; }
     function roll() {
       if (over || awaiting) return;
       busy = true; render();
@@ -643,7 +635,7 @@
           busy = false;
           var mv = movable(turn, dice);
           if (!mv.length) {
-            status.textContent = (turn === "red" ? "🔴" : "🟢") + " rolled " + dice + " — no move possible.";
+            status.textContent = (turn === "blue" ? "🔵" : "🟢") + " rolled " + dice + " — no move possible.";
             render();
             later(function () { nextTurn(false); }, 900);
           } else if (isHuman()) {
@@ -668,8 +660,8 @@
         if (np < 51) {
           var cell = (START.green + np) % 52;
           if (SAFE.indexOf(cell) >= 0) s += 18;
-          tokens.red.forEach(function (rp) {
-            if (rp >= 0 && rp < 51 && (START.red + rp) % 52 === cell && SAFE.indexOf(cell) < 0) s += 70;
+          tokens.blue.forEach(function (rp) {
+            if (rp >= 0 && rp < 51 && (START.blue + rp) % 52 === cell && SAFE.indexOf(cell) < 0) s += 70;
           });
         }
         s += np * 0.4;
@@ -707,10 +699,10 @@
         }
         if (tokens[p].every(function (v) { return v >= 56; })) {
           over = true;
-          var label = mode === "2p" ? (p === "red" ? "🔴 Red" : "🟢 Green") : (p === "red" ? "🏆 You" : "🤖 Bot");
+          var label = mode === "2p" ? (p === "blue" ? "🔵 Blue" : "🟢 Green") : (p === "blue" ? "🏆 You" : "🤖 Bot");
           status.innerHTML = '<span class="win">' + label + " win" + (label.indexOf("You") >= 0 ? "" : "s") + " Ludo! 🎉</span>";
           var nv = addScore("ludo", p);
-          sb.set(p, nv); vs.setScore(p === "red" ? "left" : "right", nv);
+          sb.set(p, nv); vs.setScore(p === "blue" ? "left" : "right", nv);
           if (mode === "ai" && p === "green") sfx.lose(); else sfx.win();
           render();
           return;
@@ -737,18 +729,18 @@
       if (over) return;
       if (!extra) turn = other(turn);
       status.textContent = extra ? "⭐ Extra turn!" :
-        (mode === "2p" ? (turn === "red" ? "🔴 Red's turn" : "🟢 Green's turn") :
-          (turn === "red" ? "🔴 Your turn — roll!" : "🤖 Bot's turn…"));
+        (mode === "2p" ? (turn === "blue" ? "🔵 Blue's turn" : "🟢 Green's turn") :
+          (turn === "blue" ? "🔵 Your turn — roll!" : "🤖 Bot's turn…"));
       render();
       if (mode === "ai" && turn === "green") later(roll, 750);
     }
     function reset() {
-      tokens = { red: [-1,-1,-1,-1], green: [-1,-1,-1,-1] };
-      turn = "red"; dice = 0; awaiting = false; over = false; busy = false;
+      tokens = { blue: [-1,-1,-1,-1], green: [-1,-1,-1,-1] };
+      turn = "blue"; dice = 0; awaiting = false; over = false; busy = false;
       setDice(6);
       vs.setName("left", mode === "2p" ? "Player 1" : "You");
       vs.setName("right", mode === "2p" ? "Player 2" : "Computer");
-      status.textContent = mode === "2p" ? "🔴 Red starts — roll a 6!" : "🔴 Your turn — roll a 6 to come out!";
+      status.textContent = mode === "2p" ? "🔵 Blue starts — roll a 6!" : "🔵 Your turn — roll a 6 to come out!";
       drawBoard(); render();
     }
     rollBtn.onclick = function () { if (isHuman()) roll(); };
