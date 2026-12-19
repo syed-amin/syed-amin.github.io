@@ -258,10 +258,6 @@
       }
       requestAnimationFrame(follow);
     })();
-    document.querySelectorAll("a, button, .tilt").forEach(function (el) {
-      el.addEventListener("pointerenter", function () { dot.classList.add("cursor-big"); });
-      el.addEventListener("pointerleave", function () { dot.classList.remove("cursor-big"); });
-    });
   }
   /* Light / Dark theme toggle */
   var themeBtn = document.getElementById("themeToggle");
