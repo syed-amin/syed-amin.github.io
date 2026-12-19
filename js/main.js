@@ -270,6 +270,32 @@
     });
   }
 
+  /* Light / Dark theme toggle */
+  var themeBtn = document.getElementById("themeToggle");
+  function syncThemeIcon() {
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    if (themeBtn) {
+      themeBtn.innerHTML = light
+        ? '<i class="fa-solid fa-moon"></i>'
+        : '<i class="fa-solid fa-sun"></i>';
+      themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    }
+  }
+  syncThemeIcon();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var light = document.documentElement.getAttribute("data-theme") === "light";
+      if (light) {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("theme", "dark"); } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        try { localStorage.setItem("theme", "light"); } catch (e) {}
+      }
+      syncThemeIcon();
+    });
+  }
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

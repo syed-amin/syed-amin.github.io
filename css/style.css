@@ -412,3 +412,49 @@ body.cv-open{overflow:hidden}
   0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;transform:translate(-50%,-140%) scale(.2)}
 }
+
+/* ===== Theme toggle + Light mode ===== */
+.theme-toggle{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);color:#ffc53d;font-size:1.05rem;cursor:pointer;display:grid;place-items:center;
+  transition:transform .4s,background .3s,color .3s}
+.theme-toggle:hover{transform:rotate(25deg) scale(1.08)}
+html[data-theme="light"]{
+  --bg:#f4f6fb; --bg-2:#ffffff; --card:rgba(255,255,255,.85);
+  --border:rgba(15,23,42,.12); --text:#0f172a; --muted:#52607a;
+  --shadow:0 24px 50px rgba(15,23,42,.14);
+}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .bg-glow{background:
+  radial-gradient(640px 420px at 12% -6%,rgba(109,92,255,.16),transparent 62%),
+  radial-gradient(560px 420px at 92% 8%,rgba(0,180,255,.14),transparent 62%),
+  radial-gradient(720px 520px at 50% 112%,rgba(255,92,168,.10),transparent 62%),
+  var(--bg)}
+html[data-theme="light"] .nav-wrap{background:rgba(255,255,255,.82)}
+html[data-theme="light"] .nav-links{background:transparent}
+@media(max-width:860px){
+  html[data-theme="light"] .nav-links{background:rgba(255,255,255,.97)}
+}
+html[data-theme="light"] .btn-ghost{color:var(--text)}
+html[data-theme="light"] .float-card{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .photo-ring img{border-color:#fff}
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .t-item,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .review-card,
+html[data-theme="light"] .stat,
+html[data-theme="light"] .contact-form,
+html[data-theme="light"] .contact-item,
+html[data-theme="light"] .cv-option{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .bar{background:rgba(15,23,42,.10)}
+html[data-theme="light"] .about-badge{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .contact-form input,
+html[data-theme="light"] .contact-form textarea{background:#fff;color:var(--text)}
+html[data-theme="light"] .contact-form ::placeholder{color:#8a97ad}
+html[data-theme="light"] .footer{background:rgba(255,255,255,.7)}
+html[data-theme="light"] .cv-box{background:#fff}
+html[data-theme="light"] .cv-backdrop{background:rgba(15,23,42,.45)}
+html[data-theme="light"] .t-item::before{background:#fff}
+html[data-theme="light"] .theme-toggle{color:#6d5cff;background:#fff}
+html[data-theme="light"] #bg3d{opacity:.5}
+body,.nav-wrap,.skill-card,.t-item,.project-card,.review-card,.stat,.contact-form,
+.contact-item,.cv-option,.float-card,.footer{transition:background-color .35s,color .35s,border-color .35s}
