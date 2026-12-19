@@ -218,6 +218,17 @@
   document.querySelectorAll("[data-download-cv]").forEach(function (el) {
     el.addEventListener("click", function (e) { e.preventDefault(); openCV(); });
   });
+  document.querySelectorAll("[data-cv-download]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      withCV(function (url) {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "Curriculum_Vitae_of_Syed_Amin_Hussain.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    });
+  });
 
   /* Mouse-move glow animation */
   if (window.matchMedia("(hover: hover)").matches &&

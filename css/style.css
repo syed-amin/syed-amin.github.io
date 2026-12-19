@@ -296,3 +296,16 @@ body.cv-open{overflow:hidden}
 .logo-name{font-family:'Sora';font-weight:800;letter-spacing:-.02em}
 .logo-name em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .footer .logo-mark{width:38px;height:38px}
+
+/* CV options */
+.cv-sub{color:var(--muted);margin-top:.8rem}
+.cv-options{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:820px;margin:0 auto}
+.cv-option{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center;
+  padding:2.4rem 1.6rem;border-radius:var(--radius);cursor:pointer;font:inherit;color:var(--text);
+  background:rgba(12,18,34,.78);border:1px solid var(--border);backdrop-filter:blur(10px);transition:.3s}
+.cv-option:hover{border-color:rgba(0,212,255,.55);box-shadow:var(--shadow)}
+.cv-option i{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:1.6rem;
+  background:var(--grad);color:#fff;margin-bottom:.6rem;box-shadow:0 14px 30px rgba(109,92,255,.4)}
+.cv-option strong{font-family:'Sora';font-size:1.3rem}
+.cv-option span{color:var(--muted);font-size:.94rem}
+@media(max-width:560px){.cv-options{grid-template-columns:1fr}}
