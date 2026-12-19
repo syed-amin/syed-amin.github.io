@@ -321,6 +321,14 @@
     if (e.key === "Escape") closeCert();
   });
 
+  /* Games overlay open */
+  var openGamesBtn = document.getElementById("openGamesBtn");
+  if (openGamesBtn) {
+    openGamesBtn.addEventListener("click", function () {
+      if (window.openGames) window.openGames();
+    });
+  }
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

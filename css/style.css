@@ -531,3 +531,20 @@ html[data-theme="light"] .cert-box{background:#fff}
 .cert-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);
   background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
 .cert-box img{width:100%;height:auto;border-radius:12px}
+
+/* Games project card visual */
+.games-visual{height:200px;position:relative;overflow:hidden;
+  background:radial-gradient(300px 180px at 20% 20%,rgba(109,92,255,.55),transparent 60%),
+  radial-gradient(300px 180px at 85% 30%,rgba(0,212,255,.45),transparent 60%),
+  radial-gradient(260px 200px at 60% 110%,rgba(255,92,168,.45),transparent 60%),#0a0f22}
+.games-visual span{position:absolute;font-weight:900;animation:float 4s ease-in-out infinite}
+.gv-x{left:12%;top:16%;font-size:3rem;color:#ff5ca8;text-shadow:0 0 18px #ff5ca8}
+.gv-o{left:34%;top:44%;font-size:3.4rem;color:#00d4ff;text-shadow:0 0 18px #00d4ff;animation-delay:.6s}
+.gv-dice{right:26%;top:14%;font-size:3rem;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.8);animation-delay:1.1s}
+.gv-ball{right:12%;bottom:16%;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#555,#000 65%);box-shadow:0 0 18px rgba(0,212,255,.55)}
+.gv-ball::after{content:"8";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.05rem}
+.gv-bub{border-radius:50%}
+.b1{left:16%;bottom:14%;width:30px;height:30px;background:radial-gradient(circle at 35% 30%,#b6ff9e,#22c55e)}
+.b2{left:52%;top:12%;width:24px;height:24px;background:radial-gradient(circle at 35% 30%,#ffe98a,#f59e0b);animation-delay:.9s}
+.b3{right:42%;bottom:12%;width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#ffb1d9,#ec4899);animation-delay:1.5s}

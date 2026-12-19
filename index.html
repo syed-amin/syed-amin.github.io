@@ -8,14 +8,15 @@
   <meta property="og:title" content="Syed Amin Hussain — Portfolio">
   <meta property="og:description" content="Inventory Executive · Digital Marketing Specialist">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="img/profile-solid.svg?v=19">
-  <link rel="icon" href="img/profile-solid.svg?v=19" type="image/svg+xml">
+  <meta property="og:image" content="img/profile-solid.svg?v=20">
+  <link rel="icon" href="img/profile-solid.svg?v=20" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/games.css?v=20">
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -68,7 +69,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=19" alt="Portrait of Syed Amin Hussain">
+          <img src="img/profile-solid.svg?v=20" alt="Portrait of Syed Amin Hussain">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -92,7 +93,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=19" alt="Syed Amin Hussain">
+          <img src="img/profile-right.svg?v=20" alt="Syed Amin Hussain">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -272,8 +273,24 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="design">Web Design</button>
         <button class="filter-btn" data-filter="development">Development</button>
+        <button class="filter-btn" data-filter="games">Games</button>
       </div>
       <div class="projects-grid" id="projectsGrid">
+        <article class="project-card tilt reveal games-card" data-cat="games">
+          <div class="games-visual" aria-hidden="true">
+            <span class="gv-x">✕</span><span class="gv-o">○</span>
+            <span class="gv-dice">⚄</span><span class="gv-ball"></span>
+            <span class="gv-bub b1"></span><span class="gv-bub b2"></span><span class="gv-bub b3"></span>
+          </div>
+          <div class="project-body">
+            <span class="tag">Games · Play Online</span>
+            <h3>Play Zone — 5 Games in One</h3>
+            <p>Tic Tac Toe, 16 Beads, Ludo, 8 Ball Pool &amp; Bubble Shooter — play right here with sound, scoreboard, Easy/Hard AI or a friend.</p>
+            <button class="btn btn-small" type="button" id="openGamesBtn">
+              <i class="fa-solid fa-gamepad"></i> Play Now
+            </button>
+          </div>
+        </article>
         <article class="project-card tilt reveal" data-cat="development">
           <div class="thesis-visual"><i class="fa-solid fa-leaf"></i><strong>97.66%</strong><small>accuracy</small></div>
           <div class="project-body">
@@ -414,8 +431,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=19"></script>
-  <script src="js/main.js?v=19"></script>
+  <script src="js/three-scene.js?v=20"></script>
+  <script src="js/main.js?v=20"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -429,5 +446,7 @@
       <img id="certImg" alt="Certificate">
     </div>
   </div>
+  <script src="js/games.js?v=20" defer></script>
+  <div id="gamesOverlay" hidden></div>
 </body>
 </html>
