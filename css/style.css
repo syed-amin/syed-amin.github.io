@@ -682,3 +682,8 @@ html[data-theme="dark"] .cursor-dot,body .cursor-dot{background:linear-gradient(
 .cursor-dot.cursor-big{width:44px!important;height:44px!important;opacity:.35}
 
 .cursor-dot{background:linear-gradient(135deg,#a855f7,#06b6d4)!important}
+
+.card-a{left:-30%!important;top:2%}
+@media(min-width:1025px) and (max-width:1399px){.card-a{left:-26%!important}}
+@media(max-width:1020px){.card-a{left:-14%!important}}
+@media(max-width:640px){.card-a{left:-6%!important}}
