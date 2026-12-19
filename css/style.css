@@ -400,3 +400,15 @@ body.cv-open{overflow:hidden}
 @media(hover:none){
   .tilt{transform:none!important}
 }
+
+/* smaller cursor ball + lighter shadow glow + sparkle trail */
+.cursor-glow{width:260px;height:260px;
+  background:radial-gradient(circle,rgba(109,92,255,.10),rgba(0,212,255,.04) 45%,transparent 68%)}
+.cursor-dot{width:6px;height:6px;box-shadow:0 0 8px rgba(0,212,255,.7)}
+.sparkle{position:fixed;border-radius:50%;pointer-events:none;z-index:59;
+  background:radial-gradient(circle,#7dd7ff,rgba(109,92,255,.0) 70%);
+  transform:translate(-50%,-50%);animation:sparkleFade .8s ease-out forwards}
+@keyframes sparkleFade{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-140%) scale(.2)}
+}

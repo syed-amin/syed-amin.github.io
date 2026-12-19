@@ -237,8 +237,21 @@
     var dot = document.createElement("div"); dot.className = "cursor-dot";
     document.body.appendChild(glow); document.body.appendChild(dot);
     var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, shown = false;
+    var lastSparkle = 0;
     window.addEventListener("pointermove", function (e) {
       mx = e.clientX; my = e.clientY;
+      var now = performance.now();
+      if (now - lastSparkle > 55) {
+        lastSparkle = now;
+        var sp = document.createElement("div");
+        sp.className = "sparkle";
+        var size = 5 + Math.random() * 7;
+        sp.style.width = size + "px"; sp.style.height = size + "px";
+        sp.style.left = (mx + (Math.random() - 0.5) * 22) + "px";
+        sp.style.top = (my + (Math.random() - 0.5) * 22) + "px";
+        document.body.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 820);
+      }
       dot.style.left = mx + "px"; dot.style.top = my + "px";
       if (!shown) { shown = true; glow.style.opacity = "1"; dot.style.opacity = "1"; }
     }, { passive: true });
@@ -249,7 +262,7 @@
     })();
     document.querySelectorAll("a, button, .tilt").forEach(function (el) {
       el.addEventListener("pointerenter", function () {
-        dot.style.transform = "translate(-50%,-50%) scale(2.4)";
+        dot.style.transform = "translate(-50%,-50%) scale(2)";
       });
       el.addEventListener("pointerleave", function () {
         dot.style.transform = "translate(-50%,-50%) scale(1)";
