@@ -309,3 +309,8 @@ body.cv-open{overflow:hidden}
 .cv-option strong{font-family:'Sora';font-size:1.3rem}
 .cv-option span{color:var(--muted);font-size:.94rem}
 @media(max-width:560px){.cv-options{grid-template-columns:1fr}}
+
+/* float card tweak: smaller, further left, clear of the face */
+.card-a{top:1%;left:-24%;transform:scale(.88);transform-origin:top left}
+@media(max-width:1020px){.card-a{left:-14%}}
+@media(max-width:860px){.card-a{left:-2%}}
