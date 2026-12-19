@@ -107,7 +107,8 @@
       btn.classList.add("active");
       var f = btn.getAttribute("data-filter");
       cards.forEach(function (card) {
-        var show = f === "all" || card.getAttribute("data-cat") === f;
+        var cat = card.getAttribute("data-cat");
+        var show = (f === "all" && cat !== "games") || cat === f;
         card.classList.toggle("hide", !show);
         if (show) card.classList.add("in");
       });
