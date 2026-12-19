@@ -654,3 +654,11 @@ html[data-theme="dark"] .cursor-dot,body .cursor-dot{background:linear-gradient(
   animation:trailFade .65s ease-out forwards}
 @keyframes trailFade{from{opacity:1;scale:1}to{opacity:0;scale:2.2}}
 @media(hover:none){.cursor-dot,.cursor-trail{display:none}}
+
+/* Mouse exactly like video: solid dark dot, faint smudge trail */
+.cursor-dot{width:18px;height:18px;background:#23262b!important;box-shadow:none}
+.cursor-dot.cursor-big{width:18px;height:18px;opacity:1;background:#23262b!important}
+.cursor-trail{width:16px;height:16px;
+  background:radial-gradient(circle,rgba(35,38,43,.28),rgba(35,38,43,.10) 55%,transparent 72%);
+  animation:trailFade .55s ease-out forwards}
+@keyframes trailFade{from{opacity:1;scale:.7}to{opacity:0;scale:1.6}}
