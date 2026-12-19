@@ -75,10 +75,11 @@
   });
   for (var s = 0; s < 7; s++) {
     var mesh = new THREE.Mesh(geos[s % geos.length], mats[s % mats.length]);
+    // keep floating shapes on the empty right side, away from the text
     mesh.position.set(
-      (Math.random() - 0.5) * 22,
-      (Math.random() - 0.5) * 13,
-      (Math.random() - 0.5) * 6 - 2
+      2.5 + Math.random() * 8.5,
+      (Math.random() - 0.5) * 12,
+      (Math.random() - 0.5) * 5 - 2.5
     );
     mesh.userData = {
       speed: 0.25 + Math.random() * 0.7,
