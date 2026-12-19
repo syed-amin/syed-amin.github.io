@@ -639,3 +639,7 @@ html[data-theme="light"] .cert-box{background:#fff}
 @media(prefers-reduced-motion:reduce){
   .photo-ring::before,.photo-ring::after,.hero-photo,.float-card{animation:none}
 }
+
+/* Photo fills the whole circle */
+.photo-ring{padding:6px}
+.photo-ring img{border:none;width:100%;height:100%;object-fit:cover;object-position:center 18%}
