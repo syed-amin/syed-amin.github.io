@@ -630,8 +630,8 @@ html[data-theme="light"] .cert-box{background:#fff}
 .hero-photo{animation:photoFloat 5.5s ease-in-out infinite}
 @keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .float-card{animation:float 4.5s ease-in-out infinite}
-.float-card.fc2{animation-delay:-1.5s}
-.float-card.fc3{animation-delay:-3s}
+.float-card.card-b{animation-delay:-1.5s}
+.float-card.card-c{animation-delay:-3s}
 @media(max-width:860px){
   .photo-ring::after{filter:blur(16px);inset:-14px}
   .hero-photo{animation-duration:7s}
