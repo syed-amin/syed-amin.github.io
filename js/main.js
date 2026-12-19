@@ -233,46 +233,36 @@
     });
   });
 
-  /* Mouse-move glow animation */
+  /* Mouse animation: lagging dark dot with soft fading trail (like reference video) */
   if (window.matchMedia("(hover: hover)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var glow = document.createElement("div"); glow.className = "cursor-glow";
     var dot = document.createElement("div"); dot.className = "cursor-dot";
-    document.body.appendChild(glow); document.body.appendChild(dot);
-    var mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my, shown = false;
-    var lastSparkle = 0;
+    document.body.appendChild(dot);
+    var mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, shown = false;
+    var lastTrail = 0;
     window.addEventListener("pointermove", function (e) {
       mx = e.clientX; my = e.clientY;
-      var now = performance.now();
-      if (now - lastSparkle > 55) {
-        lastSparkle = now;
-        var sp = document.createElement("div");
-        sp.className = "sparkle";
-        var size = 5 + Math.random() * 7;
-        sp.style.width = size + "px"; sp.style.height = size + "px";
-        sp.style.left = (mx + (Math.random() - 0.5) * 22) + "px";
-        sp.style.top = (my + (Math.random() - 0.5) * 22) + "px";
-        document.body.appendChild(sp);
-        setTimeout(function () { sp.remove(); }, 820);
-      }
-      dot.style.left = mx + "px"; dot.style.top = my + "px";
-      if (!shown) { shown = true; glow.style.opacity = "1"; dot.style.opacity = "1"; }
+      if (!shown) { shown = true; dx = mx; dy = my; dot.style.opacity = "1"; }
     }, { passive: true });
     (function follow() {
-      gx += (mx - gx) * 0.4; gy += (my - gy) * 0.4;
-      glow.style.left = gx + "px"; glow.style.top = gy + "px";
+      dx += (mx - dx) * 0.16; dy += (my - dy) * 0.16;
+      dot.style.left = dx + "px"; dot.style.top = dy + "px";
+      var now = performance.now();
+      if (shown && now - lastTrail > 28 && Math.hypot(mx - dx, my - dy) > 4) {
+        lastTrail = now;
+        var tr = document.createElement("div");
+        tr.className = "cursor-trail";
+        tr.style.left = dx + "px"; tr.style.top = dy + "px";
+        document.body.appendChild(tr);
+        setTimeout(function () { tr.remove(); }, 650);
+      }
       requestAnimationFrame(follow);
     })();
     document.querySelectorAll("a, button, .tilt").forEach(function (el) {
-      el.addEventListener("pointerenter", function () {
-        dot.style.transform = "translate(-50%,-50%) scale(2)";
-      });
-      el.addEventListener("pointerleave", function () {
-        dot.style.transform = "translate(-50%,-50%) scale(1)";
-      });
+      el.addEventListener("pointerenter", function () { dot.classList.add("cursor-big"); });
+      el.addEventListener("pointerleave", function () { dot.classList.remove("cursor-big"); });
     });
   }
-
   /* Light / Dark theme toggle */
   var themeBtn = document.getElementById("themeToggle");
   function syncThemeIcon() {
