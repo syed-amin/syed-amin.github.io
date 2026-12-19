@@ -697,3 +697,9 @@ html[data-theme="dark"] .cursor-dot,body .cursor-dot{background:linear-gradient(
 @media(min-width:1025px) and (max-width:1399px){.card-a{left:-30%!important}}
 @media(max-width:1020px){.card-a{left:-24%!important}}
 @media(max-width:640px){.card-a{left:-10%!important}}
+
+/* Inventory card: right edge just at photo ring, not over face */
+.card-a{left:-19%!important}
+@media(min-width:1025px) and (max-width:1399px){.card-a{left:-17%!important}}
+@media(max-width:1020px){.card-a{left:-13%!important}}
+@media(max-width:640px){.card-a{left:-6%!important}}
