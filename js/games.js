@@ -46,9 +46,13 @@
     capture: function () { beep(220, 0.14, "sawtooth", 0.1); beep(660, 0.12, "triangle", 0.1, 0.07); },
     shoot: function () { beep(180, 0.16, "sawtooth", 0.09); beep(90, 0.2, "sine", 0.14); },
     pop: function () { beep(880, 0.07, "sine", 0.12); beep(1320, 0.09, "sine", 0.1, 0.05); },
-    dice: function () { [300, 420, 360, 540].forEach(function (f, i) { beep(f, 0.06, "square", 0.05, i * 0.09); }); },
+    dice: function () { [900, 620, 1100, 540, 980, 700, 1200].forEach(function (f, i) { beep(f, 0.035, "square", 0.045, i * 0.07); }); },
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { beep(f, 0.22, "triangle", 0.13, i * 0.13); }); },
-    lose: function () { [440, 349, 262].forEach(function (f, i) { beep(f, 0.25, "triangle", 0.11, i * 0.16); }); }
+    lose: function () { [440, 349, 262].forEach(function (f, i) { beep(f, 0.25, "triangle", 0.11, i * 0.16); }); },
+    step: function () { beep(700, 0.05, "triangle", 0.08); beep(1050, 0.04, "sine", 0.05, 0.03); },
+    pocket: function () { beep(240, 0.1, "sine", 0.16); beep(120, 0.22, "sine", 0.18, 0.06); beep(880, 0.08, "triangle", 0.08, 0.14); },
+    cue: function () { beep(1400, 0.04, "square", 0.06); beep(300, 0.1, "sine", 0.14, 0.02); },
+    turn: function () { beep(660, 0.07, "triangle", 0.07); beep(880, 0.07, "triangle", 0.07, 0.08); }
   };
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, ""); }
@@ -100,8 +104,8 @@
     stage.appendChild(topBar("Play Zone", "Five games, one arena — pick your game. Everything plays right here, no new tab.", "Back to Portfolio", closeGames));
     var menu = el('<div class="gz-menu"></div>');
     GAMES.forEach(function (g) {
-      var card = el('<div class="gz-card" role="button" tabindex="0"><div class="gz-art">' + g.art +
-        "</div><h3>" + g.name + "</h3><p>" + g.desc + "</p></div>");
+      var card = el('<div class="gz-card gz-card-' + g.id + '" role="button" tabindex="0"><div class="gz-art">' + g.art +
+        "</div><h3>" + g.name + "</h3><p>" + g.desc + '</p><span class="gz-play">▶ Play</span></div>');
       function go() { sfx.place(); openGame(g.id); }
       card.onclick = go;
       card.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
@@ -128,6 +132,24 @@
     var panel = el('<div class="gz-panel"></div>');
     stage.appendChild(panel);
     return panel;
+  }
+  function vsBar(left, right) {
+    function side(d, cls) {
+      var av = d.photo ? '<img class="gz-avatar" src="img/profile-solid.svg" alt="">'
+        : '<span class="gz-avatar gz-ava-emoji" style="background:' + (d.color || "#334155") + '">' + (d.emoji || "👤") + "</span>";
+      return '<div class="gz-player ' + cls + '">' + av +
+        '<span class="gz-pinfo"><b>' + esc(d.name) + '</b><small data-sub>' + esc(d.sub || "") + "</small></span>" +
+        '<span class="gz-pscore" data-score>' + esc(d.score === undefined ? "" : d.score) + "</span></div>";
+    }
+    var bar = el('<div class="gz-vs">' + side(left, "left") + '<span class="gz-vs-badge">VS</span>' + side(right, "right") + "</div>");
+    bar.setActive = function (which) {
+      bar.querySelector(".left").classList.toggle("active", which === "left");
+      bar.querySelector(".right").classList.toggle("active", which === "right");
+    };
+    bar.setScore = function (which, v) { bar.querySelector("." + which + " [data-score]").textContent = v; };
+    bar.setSub = function (which, v) { bar.querySelector("." + which + " [data-sub]").textContent = v; };
+    bar.setName = function (which, v) { bar.querySelector("." + which + " b").textContent = v; };
+    return bar;
   }
   function scoreBoard(items) {
     var box = el('<div class="gz-score"></div>');
@@ -180,7 +202,9 @@
     var again = el('<button class="gz-btn primary" type="button">↻ New Round</button>');
     again.onclick = function () { sfx.move(); reset(); };
     actions.appendChild(again);
-    panel.appendChild(sb); panel.appendChild(status); panel.appendChild(grid); panel.appendChild(actions);
+    var vs = vsBar({ name: "You", sub: "Player X", photo: true, score: score("ttt", "x") },
+                   { name: "Computer", sub: "Player O", emoji: "🤖", color: "#7c2d52", score: score("ttt", "o") });
+    panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(grid); panel.appendChild(actions);
     var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
     function winner(b) {
       for (var i = 0; i < LINES.length; i++) {
@@ -220,7 +244,8 @@
       board.forEach(function (v, i) {
         var c = el('<button class="gz-cell ' + (v ? v.toLowerCase() : "") +
           (winLine && winLine.indexOf(i) >= 0 ? " winline" : "") + '" type="button">' +
-          (v ? '<span class="gz-pop">' + v + "</span>" : "") + "</button>");
+          (v === "X" ? '<svg class="gz-mark" viewBox="0 0 60 60"><path d="M14 14 L46 46"/><path d="M46 14 L14 46"/></svg>'
+           : v === "O" ? '<svg class="gz-mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="17"/></svg>' : "") + "</button>");
         c.disabled = !!v || over || (mode !== "2p" && turn === "O");
         c.onclick = function () { place(i); };
         grid.appendChild(c);
@@ -238,13 +263,17 @@
         } else {
           var who = mode === "2p" ? "Player " + w.p : (w.p === "X" ? "You" : "AI");
           status.innerHTML = '<span class="win">🏆 ' + who + " win" + (who === "You" ? "" : "s") + "!</span>";
-          sb.set(w.p.toLowerCase(), addScore("ttt", w.p.toLowerCase()));
+          var nv = addScore("ttt", w.p.toLowerCase());
+          sb.set(w.p.toLowerCase(), nv);
+          vs.setScore(w.p === "X" ? "left" : "right", nv);
+          vs.setActive(w.p === "X" ? "left" : "right");
           if (mode !== "2p" && w.p === "O") sfx.lose(); else sfx.win();
         }
         render(w.line);
         return;
       }
       turn = turn === "X" ? "O" : "X";
+      vs.setActive(turn === "X" ? "left" : "right");
       status.textContent = mode === "2p" ? "Player " + turn + "'s turn" :
         (turn === "X" ? "Your turn (X)" : "AI is thinking…");
       render();
@@ -252,6 +281,9 @@
     }
     function reset() {
       board = ["","","","","","","","",""]; turn = "X"; over = false;
+      vs.setName("left", mode === "2p" ? "Player 1" : "You");
+      vs.setName("right", mode === "2p" ? "Player 2" : "Computer");
+      vs.setActive("left");
       status.textContent = mode === "2p" ? "Player X's turn" : "Your turn (X)";
       render();
     }
@@ -279,7 +311,9 @@
     var again = el('<button class="gz-btn primary" type="button">↻ Restart</button>');
     again.onclick = function () { sfx.move(); reset(); };
     actions.appendChild(again);
-    panel.appendChild(sb); panel.appendChild(status); panel.appendChild(wrap); panel.appendChild(actions);
+    var vs = vsBar({ name: "You", sub: "🔵 Blue · 16 beads", photo: true, score: score("beads", "blue") },
+                   { name: "Computer", sub: "🔴 Red · 16 beads", emoji: "🤖", color: "#7f1d1d", score: score("beads", "red") });
+    panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(wrap); panel.appendChild(actions);
     panel.appendChild(el('<p class="gz-hint">Tap your bead, then a glowing point. Jump over an enemy bead to capture it — chain jumps allowed!</p>'));
 
     /* Nodes: top camp (rows -2,-1 cols1-3) + 5x5 + bottom camp (rows5,6 cols1-3) = 37 points */
@@ -350,6 +384,9 @@
         }
       });
       sb.set("cap", (16 - count(state, "blue")) + " – " + (16 - count(state, "red")));
+      vs.setSub("left", "🔵 Blue · " + count(state, "blue") + " beads");
+      vs.setSub("right", "🔴 Red · " + count(state, "red") + " beads");
+      vs.setActive(turn === "blue" ? "left" : "right");
     }
     function isHumanTurn() { return mode === "2p" || turn === "blue"; }
     function onBead(i) {
@@ -373,7 +410,16 @@
       return false;
     }
     function doMove(m) {
+      var capNode = m.cap >= 0 ? nodes[m.cap] : null;
       state = applyMove(state, m, turn);
+      if (capNode) {
+        render();
+        var ghost = el('<div class="gz-bead ' + other(turn) + ' gz-captured"></div>');
+        ghost.style.left = ((capNode.c + 0.5) / 5 * 100) + "%";
+        ghost.style.top = ((capNode.r + 2.5) / 9 * 100) + "%";
+        boardEl.appendChild(ghost);
+        later(function () { if (ghost.isConnected) ghost.remove(); }, 520);
+      }
       if (m.cap >= 0) {
         sfx.capture();
         var chains = movesFor(state, turn, m.to).filter(function (x) { return x.cap >= 0; });
@@ -427,6 +473,8 @@
         return "";
       });
       turn = "blue"; selected = null; mustChain = null; over = false; busy = false;
+      vs.setName("left", mode === "2p" ? "Player 1" : "You");
+      vs.setName("right", mode === "2p" ? "Player 2" : "Computer");
       status.textContent = mode === "2p" ? "🔵 Blue starts" : "🔵 Your turn — you are Blue";
       render();
     }
@@ -449,12 +497,14 @@
     var wrap = el('<div class="gz-ludo-wrap"></div>');
     var boardEl = el('<div class="gz-ludo"></div>');
     var ctl = el('<div class="gz-ludo-ctl"></div>');
-    var diceEl = el('<div class="gz-dice">🎲</div>');
+    var diceEl = el('<div class="gz-dice"><span class="gz-pips"></span></div>');
     var rollBtn = el('<button class="gz-btn primary" type="button">🎲 Roll Dice</button>');
     var again = el('<button class="gz-btn" type="button">↻ Restart</button>');
     ctl.appendChild(diceEl); ctl.appendChild(rollBtn); ctl.appendChild(again);
     wrap.appendChild(boardEl); wrap.appendChild(ctl);
-    panel.appendChild(sb); panel.appendChild(status); panel.appendChild(wrap);
+    var vs = vsBar({ name: "You", sub: "🔴 Red", photo: true, score: score("ludo", "red") },
+                   { name: "Computer", sub: "🟢 Green", emoji: "🤖", color: "#14532d", score: score("ludo", "green") });
+    panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(wrap);
     panel.appendChild(el('<p class="gz-hint">Roll a 6 to bring a token out. Land on a rival to capture it. ⭐ cells are safe. First to bring all 4 home wins!</p>'));
 
     var TRACK = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],
@@ -464,7 +514,8 @@
     var START = { red: 0, green: 13 };
     var SAFE = [0, 8, 13, 21, 26, 34, 39, 47];
     var HOME_COL = { red: [[7,1],[7,2],[7,3],[7,4],[7,5]], green: [[1,7],[2,7],[3,7],[4,7],[5,7]] };
-    var BASE = { red: [[2,2],[2,3.6],[3.6,2],[3.6,3.6]], green: [[2,10.4],[2,12],[3.6,10.4],[3.6,12]] };
+    var BASE = { red: [[2,2],[2,3.6],[3.6,2],[3.6,3.6]], green: [[2,10.4],[2,12],[3.6,10.4],[3.6,12]],
+                 blue: [[10.4,2],[10.4,3.6],[12,2],[12,3.6]], yellow: [[10.4,10.4],[10.4,12],[12,10.4],[12,12]] };
     var COLORS = { red: "#e11d2e", green: "#12a150", yellow: "#f5b301", blue: "#1565d8" };
     var tokens, turn, dice, awaiting, over, busy;
     function other(p) { return p === "red" ? "green" : "red"; }
@@ -496,8 +547,18 @@
         if (r === 7 && c === 7) { cell.textContent = "🏠"; cell.style.fontSize = "1.1rem"; }
         boardEl.insertBefore(cell, boardEl.firstChild);
       }
-      /* white inner yards */
-      [[1.4,1.4],[1.4,10.4]].forEach(function (p) {
+      /* entry arrows */
+      [[6,0,"▶"],[0,8,"▼"],[8,14,"◀"],[14,6,"▲"]].forEach(function (a) {
+        var ar = el('<div class="gz-lcell gz-arrow">' + a[2] + "</div>");
+        ar.style.left = (a[1] / 15 * 100) + "%"; ar.style.top = (a[0] / 15 * 100) + "%";
+        ar.style.width = (100 / 15) + "%"; ar.style.height = (100 / 15) + "%";
+        boardEl.appendChild(ar);
+      });
+      /* center home triangles */
+      var center = el('<div class="gz-ludo-center"><i class="t-red"></i><i class="t-green"></i><i class="t-yellow"></i><i class="t-blue"></i><span>🏠</span></div>');
+      boardEl.appendChild(center);
+      /* white inner yards — all four */
+      [[1.4,1.4],[1.4,10.4],[10.4,1.4],[10.4,10.4]].forEach(function (p) {
         var yard = el('<div class="gz-lcell"></div>');
         yard.style.left = (p[1] / 15 * 100) + "%"; yard.style.top = (p[0] / 15 * 100) + "%";
         yard.style.width = (4.2 / 15 * 100) + "%"; yard.style.height = (4.2 / 15 * 100) + "%";
@@ -534,7 +595,7 @@
               if (pp[0] === pos[0] && pp[1] === pos[1] && (q !== p || j < i)) same++;
             });
           });
-          var t = el('<div class="gz-token ' + p + (movableIdx && p === turn && movableIdx.indexOf(i) >= 0 ? " movable" : "") + '"></div>');
+          var t = el('<div class="gz-token ' + p + (movableIdx && p === turn && movableIdx.indexOf(i) >= 0 ? " movable" : "") + '"><i></i></div>');
           t.style.left = ((pos[1] + 0.5 + (same % 2) * 0.34 - 0.17) / 15 * 100) + "%";
           t.style.top = ((pos[0] + 0.5 + Math.floor(same / 2) * 0.34 - 0.17) / 15 * 100) + "%";
           t.title = p + " token " + (i + 1);
@@ -542,11 +603,29 @@
           boardEl.appendChild(t);
         });
       });
+      ["blue", "yellow"].forEach(function (p) {
+        BASE[p].forEach(function (pos) {
+          var t = el('<div class="gz-token ' + p + ' idle"><i></i></div>');
+          t.style.left = ((pos[1] + 0.5) / 15 * 100) + "%";
+          t.style.top = ((pos[0] + 0.5) / 15 * 100) + "%";
+          boardEl.appendChild(t);
+        });
+      });
+      vs.setActive(turn === "red" ? "left" : "right");
+      vs.setSub("left", "🔴 Red · home " + tokens.red.filter(function (v) { return v >= 56; }).length + "/4");
+      vs.setSub("right", "🟢 Green · home " + tokens.green.filter(function (v) { return v >= 56; }).length + "/4");
       sb.set("home", tokens.red.filter(function (v) { return v >= 56; }).length + " – " +
         tokens.green.filter(function (v) { return v >= 56; }).length);
       rollBtn.disabled = over || busy || awaiting || (mode === "ai" && turn === "green");
       rollBtn.textContent = (mode === "ai" ? (turn === "red" ? "🎲 Your Roll" : "🤖 Bot…") :
         "🎲 " + (turn === "red" ? "Red" : "Green") + " Roll");
+    }
+    function setDice(v) {
+      var map = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+      var html = "";
+      for (var i = 0; i < 9; i++) html += '<i class="' + (map[v].indexOf(i) >= 0 ? "on" : "") + '"></i>';
+      diceEl.querySelector(".gz-pips").innerHTML = html;
+      diceEl.classList.toggle("six", v === 6);
     }
     function isHuman() { return mode === "2p" || turn === "red"; }
     function roll() {
@@ -554,13 +633,13 @@
       busy = true; render();
       sfx.dice();
       diceEl.classList.remove("rolling"); void diceEl.offsetWidth; diceEl.classList.add("rolling");
-      var faces = ["⚀","⚁","⚂","⚃","⚄","⚅"], n = 0;
+      var n = 0;
       var iv = every(function () {
-        diceEl.textContent = faces[Math.floor(Math.random() * 6)];
+        setDice(1 + Math.floor(Math.random() * 6));
         if (++n > 7) {
           clearInterval(iv);
           dice = 1 + Math.floor(Math.random() * 6);
-          diceEl.textContent = faces[dice - 1];
+          setDice(dice);
           busy = false;
           var mv = movable(turn, dice);
           if (!mv.length) {
@@ -605,36 +684,54 @@
       moveToken(i);
     }
     function moveToken(i) {
-      var p = turn, captured = false;
-      if (tokens[p][i] < 0) { tokens[p][i] = 0; sfx.place(); }
-      else {
-        tokens[p][i] = Math.min(56, tokens[p][i] + dice);
-        sfx.move();
-      }
-      var prog = tokens[p][i];
-      if (prog >= 0 && prog < 51) {
-        var cell = (START[p] + prog) % 52;
-        if (SAFE.indexOf(cell) < 0) {
-          tokens[other(p)].forEach(function (rp, j) {
-            if (rp >= 0 && rp < 51 && (START[other(p)] + rp) % 52 === cell) {
-              tokens[other(p)][j] = -1; captured = true;
-            }
-          });
+      var p = turn;
+      busy = true; render();
+      function finish() {
+        var captured = false, prog = tokens[p][i];
+        if (prog >= 0 && prog < 51) {
+          var cell = (START[p] + prog) % 52;
+          if (SAFE.indexOf(cell) < 0) {
+            tokens[other(p)].forEach(function (rp, j) {
+              if (rp >= 0 && rp < 51 && (START[other(p)] + rp) % 52 === cell) {
+                tokens[other(p)][j] = -1; captured = true;
+              }
+            });
+          }
         }
-      }
-      if (captured) { sfx.capture(); status.textContent = "💥 Capture! Rival token sent home!"; }
-      render();
-      if (tokens[p].every(function (v) { return v >= 56; })) {
-        over = true;
-        var label = mode === "2p" ? (p === "red" ? "🔴 Red" : "🟢 Green") : (p === "red" ? "🏆 You" : "🤖 Bot");
-        status.innerHTML = '<span class="win">' + label + " win" + (label.indexOf("You") >= 0 ? "" : "s") + " Ludo! 🎉</span>";
-        sb.set(p, addScore("ludo", p));
-        if (mode === "ai" && p === "green") sfx.lose(); else sfx.win();
+        if (captured) { sfx.capture(); status.textContent = "💥 Capture! Rival pawn sent home!"; }
+        busy = false;
         render();
-        return;
+        if (captured) {
+          var cap = boardEl.querySelector(".gz-token." + other(p));
+          if (cap) cap.classList.add("captured");
+        }
+        if (tokens[p].every(function (v) { return v >= 56; })) {
+          over = true;
+          var label = mode === "2p" ? (p === "red" ? "🔴 Red" : "🟢 Green") : (p === "red" ? "🏆 You" : "🤖 Bot");
+          status.innerHTML = '<span class="win">' + label + " win" + (label.indexOf("You") >= 0 ? "" : "s") + " Ludo! 🎉</span>";
+          var nv = addScore("ludo", p);
+          sb.set(p, nv); vs.setScore(p === "red" ? "left" : "right", nv);
+          if (mode === "ai" && p === "green") sfx.lose(); else sfx.win();
+          render();
+          return;
+        }
+        var extra = dice === 6 || captured || prog >= 56;
+        later(function () { nextTurn(extra); }, captured ? 950 : 380);
       }
-      var extra = dice === 6 || captured || prog >= 56;
-      later(function () { nextTurn(extra); }, captured ? 900 : 350);
+      if (tokens[p][i] < 0) {
+        tokens[p][i] = 0; sfx.place(); render();
+        later(finish, 320);
+      } else {
+        var steps = Math.min(dice, 56 - tokens[p][i]);
+        (function step() {
+          if (steps <= 0) { finish(); return; }
+          tokens[p][i]++; steps--;
+          sfx.step(); render();
+          var tk = boardEl.querySelectorAll(".gz-token." + p)[i];
+          if (tk) tk.classList.add("hop");
+          later(step, 230);
+        })();
+      }
     }
     function nextTurn(extra) {
       if (over) return;
@@ -648,7 +745,9 @@
     function reset() {
       tokens = { red: [-1,-1,-1,-1], green: [-1,-1,-1,-1] };
       turn = "red"; dice = 0; awaiting = false; over = false; busy = false;
-      diceEl.textContent = "🎲";
+      setDice(6);
+      vs.setName("left", mode === "2p" ? "Player 1" : "You");
+      vs.setName("right", mode === "2p" ? "Player 2" : "Computer");
       status.textContent = mode === "2p" ? "🔴 Red starts — roll a 6!" : "🔴 Your turn — roll a 6 to come out!";
       drawBoard(); render();
     }
@@ -677,7 +776,9 @@
     var again = el('<button class="gz-btn primary" type="button">↻ New Game</button>');
     again.onclick = function () { sfx.move(); reset(); };
     actions.appendChild(again);
-    panel.appendChild(sb); panel.appendChild(status); panel.appendChild(canvas);
+    var vs = vsBar({ name: "You", sub: "Open table", photo: true, score: score("pool", "p1") },
+                   { name: "Computer", sub: "Open table", emoji: "🤖", color: "#7f1d1d", score: score("pool", "p2") });
+    panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(canvas);
     panel.appendChild(powerBar); panel.appendChild(actions);
     panel.appendChild(el('<p class="gz-hint">Move mouse / finger to aim, press &amp; drag back for power, release to shoot. Pot your group (solids or stripes), then the 8 ball. Potting the 8 early loses!</p>'));
     var ctx = canvas.getContext("2d");
@@ -706,6 +807,20 @@
       if (!groups[p]) return 0;
       return balls.filter(function (b) { return groupOf(b.n) === groups[p] && b.gone; }).length;
     }
+    function syncVs() {
+      vs.setActive(turn === 0 ? "left" : "right");
+      [0, 1].forEach(function (pl) {
+        var side = pl === 0 ? "left" : "right";
+        vs.setName(side, mode === "2p" ? "Player " + (pl + 1) : (pl === 0 ? "You" : "Computer"));
+        var dots = "";
+        if (groups[pl]) {
+          var left = remaining(pl);
+          dots = (groups[pl] === "solid" ? "● Solids" : "◐ Stripes") + " · " +
+            (left === 0 ? "🎱 on the 8!" : left + " left " + "●".repeat(left));
+        } else dots = "Open table";
+        vs.setSub(side, dots);
+      });
+    }
     function turnLabel() {
       var name = mode === "2p" ? "Player " + (turn + 1) : (turn === 0 ? "Your" : "AI's");
       var g = groups[turn] ? " (" + (groups[turn] === "solid" ? "solids" : "stripes") + ")" : " (open table)";
@@ -714,17 +829,48 @@
     }
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "#5a3a1e"; ctx.fillRect(0, 0, W, H);
-      var grad = ctx.createRadialGradient(W/2, H/2, 80, W/2, H/2, 620);
-      grad.addColorStop(0, "#12936f"); grad.addColorStop(1, "#0a5c46");
+      var wood = ctx.createLinearGradient(0, 0, W, H);
+      wood.addColorStop(0, "#7a4a22"); wood.addColorStop(0.5, "#4a2c14"); wood.addColorStop(1, "#6b3f1d");
+      ctx.fillStyle = wood; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 2;
+      for (var wl = 0; wl < 26; wl++) {
+        ctx.beginPath();
+        ctx.moveTo(0, (wl * 53) % H);
+        ctx.bezierCurveTo(W * 0.3, (wl * 53 + 14) % H, W * 0.7, (wl * 53 - 10) % H, W, (wl * 53 + 6) % H);
+        ctx.stroke();
+      }
+      var grad = ctx.createRadialGradient(W/2, H/2, 80, W/2, H/2, 640);
+      grad.addColorStop(0, "#17a97c"); grad.addColorStop(0.65, "#0e7a5f"); grad.addColorStop(1, "#084c3a");
       ctx.fillStyle = grad;
       ctx.fillRect(RAIL, RAIL, W - RAIL * 2, H - RAIL * 2);
+      ctx.fillStyle = "rgba(255,255,255,.05)";
+      for (var fn = 0; fn < 420; fn++) ctx.fillRect(RAIL + (fn * 197) % (W - RAIL * 2), RAIL + (fn * 131) % (H - RAIL * 2), 2, 1);
+      ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 6;
+      ctx.strokeRect(RAIL - 3, RAIL - 3, W - RAIL * 2 + 6, H - RAIL * 2 + 6);
+      /* diamond sights */
+      ctx.fillStyle = "#f5e6c8";
+      [0.25, 0.5, 0.75].forEach(function (f) {
+        [[W * f, RAIL / 2], [W * f, H - RAIL / 2]].forEach(function (d) {
+          ctx.save(); ctx.translate(d[0], d[1]); ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+        });
+      });
+      [0.25, 0.5, 0.75].forEach(function (f) {
+        [[RAIL / 2, H * f], [W - RAIL / 2, H * f]].forEach(function (d) {
+          ctx.save(); ctx.translate(d[0], d[1]); ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+        });
+      });
       ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(W * 0.26, RAIL); ctx.lineTo(W * 0.26, H - RAIL); ctx.stroke();
       POCKETS.forEach(function (p) {
-        ctx.beginPath(); ctx.arc(p[0], p[1], 21, 0, 7);
-        ctx.fillStyle = "#0a0a0a"; ctx.fill();
-        ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.stroke();
+        var pg = ctx.createRadialGradient(p[0] - 5, p[1] - 5, 3, p[0], p[1], 23);
+        pg.addColorStop(0, "#3a2a18"); pg.addColorStop(0.7, "#120b06"); pg.addColorStop(1, "#000");
+        ctx.beginPath(); ctx.arc(p[0], p[1], 22, 0, 7);
+        ctx.fillStyle = pg; ctx.fill();
+        ctx.strokeStyle = "#8a6a2f"; ctx.lineWidth = 4; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p[0], p[1], 15, 0, 7);
+        ctx.fillStyle = "#000"; ctx.fill();
       });
       var c = cue();
       if (!moving && !over && !c.gone && (mode === "2p" || turn === 0)) {
@@ -735,7 +881,10 @@
         ctx.restore();
         /* cue stick */
         var back = 26 + power * 90;
-        ctx.strokeStyle = "#d9a05b"; ctx.lineWidth = 6; ctx.lineCap = "round";
+        var cueGrad = ctx.createLinearGradient(c.x - Math.cos(aim) * back, c.y - Math.sin(aim) * back,
+          c.x - Math.cos(aim) * (back + 210), c.y - Math.sin(aim) * (back + 210));
+        cueGrad.addColorStop(0, "#f3d9ae"); cueGrad.addColorStop(0.55, "#c98d4b"); cueGrad.addColorStop(1, "#2b1c10");
+        ctx.strokeStyle = cueGrad; ctx.lineWidth = 7; ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(c.x - Math.cos(aim) * back, c.y - Math.sin(aim) * back);
         ctx.lineTo(c.x - Math.cos(aim) * (back + 190), c.y - Math.sin(aim) * (back + 190));
@@ -760,8 +909,10 @@
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(b.n, b.x, b.y + 0.5);
         }
-        ctx.beginPath(); ctx.arc(b.x - 4, b.y - 5, 3.5, 0, 7);
-        ctx.fillStyle = "rgba(255,255,255,.65)"; ctx.fill();
+        var shine = ctx.createRadialGradient(b.x - 5, b.y - 6, 1, b.x - 4, b.y - 5, 8);
+        shine.addColorStop(0, "rgba(255,255,255,.95)"); shine.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.beginPath(); ctx.arc(b.x - 4, b.y - 5, 8, 0, 7);
+        ctx.fillStyle = shine; ctx.fill();
       });
     }
     function physics() {
@@ -779,7 +930,7 @@
         POCKETS.forEach(function (p) {
           if (!b.gone && Math.hypot(b.x - p[0], b.y - p[1]) < 22) {
             b.gone = true; b.vx = b.vy = 0;
-            sfx.pop();
+            sfx.pocket();
             if (b.n === 0) cuePotted = true; else pottedThisShot.push(b.n);
           }
         });
@@ -814,6 +965,7 @@
         groups[opp] = groups[p] === "solid" ? "stripe" : "solid";
       }
       sb.set("pot", pottedCount(0) + " – " + pottedCount(1));
+      syncVs();
       if (eight) {
         over = true;
         var cleared = groups[p] && remaining(p) === 0;
@@ -821,7 +973,9 @@
         var label = mode === "2p" ? "Player " + (winnerP + 1) : (winnerP === 0 ? "🏆 You" : "🤖 AI");
         status.innerHTML = '<span class="win">' + label + " win" + (label.indexOf("You") >= 0 ? "" : "s") +
           (cleared ? " — 8 ball potted! 🎱" : " — 8 ball potted too early!") + "</span>";
-        sb.set("p" + (winnerP + 1), addScore("pool", "p" + (winnerP + 1)));
+        var nv = addScore("pool", "p" + (winnerP + 1));
+        sb.set("p" + (winnerP + 1), nv);
+        vs.setScore(winnerP === 0 ? "left" : "right", nv);
         if (mode !== "2p" && winnerP === 1) sfx.lose(); else sfx.win();
         draw();
         return;
@@ -847,7 +1001,7 @@
       c.vy = Math.sin(angle) * (4 + pow * 17);
       moving = true; pottedThisShot = []; cuePotted = false;
       power = 0; powerBar.firstElementChild.style.width = "0%";
-      sfx.shoot();
+      sfx.cue();
       status.textContent = "🎱 Rolling…";
     }
     function maybeAI() {
@@ -925,6 +1079,7 @@
       turn = 0; groups = [null, null]; moving = false; over = false;
       aim = 0; dragStart = null; power = 0; pottedThisShot = []; cuePotted = false;
       sb.set("pot", "0 – 0");
+      syncVs();
       status.textContent = turnLabel() + " — break!";
       draw();
     }
@@ -950,7 +1105,9 @@
     var again = el('<button class="gz-btn primary" type="button">↻ New Game</button>');
     again.onclick = function () { sfx.move(); reset(); };
     actions.appendChild(again);
-    panel.appendChild(sb); panel.appendChild(status); panel.appendChild(canvas); panel.appendChild(actions);
+    var vs = vsBar({ name: "You", sub: "🎯 Score 0", photo: true, score: 0 },
+                   { name: "Best", sub: "🏆 Level 1", emoji: "👑", color: "#713f12", score: score("bubble", "best") });
+    panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(canvas); panel.appendChild(actions);
     panel.appendChild(el('<p class="gz-hint">Aim with mouse / finger, click or tap to shoot. Match 3+ same colours to pop. New row drops every 5 shots — don\'t let bubbles reach the line!</p>'));
     var ctx = canvas.getContext("2d");
     var W = 480, H = 620, COLS = 12, R = 19, ROWH = 33;
@@ -985,8 +1142,16 @@
     }
     function draw() {
       var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "#141b3d"); g.addColorStop(1, "#3b2a63");
+      g.addColorStop(0, "#0e2a5c"); g.addColorStop(0.55, "#274b8f"); g.addColorStop(1, "#5b3a8e");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.75)";
+      for (var st = 0; st < 70; st++) ctx.fillRect((st * 173) % W, (st * 97) % (H - 140), 2, 2);
+      ctx.fillStyle = "rgba(20,60,50,.55)";
+      ctx.beginPath(); ctx.ellipse(60, H + 30, 220, 90, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(W - 40, H + 40, 240, 100, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.14)";
+      ctx.beginPath(); ctx.ellipse(90, 120, 70, 20, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(W - 90, 210, 84, 24, 0, 0, 7); ctx.fill();
       ctx.strokeStyle = "rgba(255,92,168,.8)"; ctx.setLineDash([8, 7]); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, H - 92); ctx.lineTo(W, H - 92); ctx.stroke();
       ctx.setLineDash([]);
@@ -1018,6 +1183,17 @@
         ctx.font = "bold 12px Inter,sans-serif"; ctx.textAlign = "center";
         ctx.fillText("NEXT", sx + 74, sy - 26);
         drawBubble(sx + 74, sy + 2, nextColor, 0.72);
+        ctx.save();
+        ctx.translate(sx, sy); ctx.rotate(aimAngle + Math.PI / 2);
+        var cg = ctx.createLinearGradient(-16, 0, 16, 0);
+        cg.addColorStop(0, "#334155"); cg.addColorStop(0.5, "#94a3b8"); cg.addColorStop(1, "#1e293b");
+        ctx.fillStyle = cg;
+        ctx.fillRect(-11, -34, 22, 34);
+        ctx.fillStyle = "#f5b301"; ctx.fillRect(-13, -38, 26, 7);
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(sx, sy + 16, 30, Math.PI, 0);
+        ctx.fillStyle = "#1e293b"; ctx.fill();
+        ctx.strokeStyle = "#f5b301"; ctx.lineWidth = 3; ctx.stroke();
         ctx.beginPath(); ctx.arc(sx, sy, R + 7, 0, 7);
         ctx.strokeStyle = "rgba(0,212,255,.55)"; ctx.lineWidth = 2; ctx.stroke();
       }
@@ -1105,6 +1281,9 @@
         status.textContent = "Aim and shoot!";
       }
       sb.set("score", scoreVal);
+      vs.setScore("left", scoreVal);
+      vs.setSub("left", "🎯 Level " + level);
+      vs.setScore("right", score("bubble", "best"));
       if (scoreVal > score("bubble", "best")) {
         scores.bubble = scores.bubble || {};
         scores.bubble.best = scoreVal; saveScores();
@@ -1189,6 +1368,7 @@
       flying = null; aimAngle = -Math.PI / 2;
       scoreVal = 0; level = 1; shots = 0; over = false; particles = [];
       sb.set("score", 0); sb.set("level", 1);
+      vs.setScore("left", 0); vs.setSub("left", "🎯 Level 1"); vs.setActive("left");
       status.textContent = "Aim and shoot! 🎯";
       draw();
     }
