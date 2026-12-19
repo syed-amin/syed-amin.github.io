@@ -297,25 +297,28 @@
   }
 
   /* Certificate viewer */
-  var certModal = document.getElementById("certModal");
-  var certImg = document.getElementById("certImg");
-  var certTitle = document.getElementById("certTitle");
   document.querySelectorAll("[data-cert]").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      var certModal = document.getElementById("certModal");
+      var certImg = document.getElementById("certImg");
+      var certTitle = document.getElementById("certTitle");
+      if (!certModal || !certImg) return;
       certImg.src = btn.getAttribute("data-cert");
-      certTitle.textContent = btn.getAttribute("data-cert-title") || "Certificate";
+      if (certTitle) certTitle.textContent = btn.getAttribute("data-cert-title") || "Certificate";
       certModal.hidden = false;
       document.body.style.overflow = "hidden";
     });
   });
   function closeCert() {
+    var certModal = document.getElementById("certModal");
+    var certImg = document.getElementById("certImg");
     if (!certModal || certModal.hidden) return;
     certModal.hidden = true;
-    certImg.removeAttribute("src");
+    if (certImg) certImg.removeAttribute("src");
     document.body.style.overflow = "";
   }
-  document.querySelectorAll("[data-cert-close]").forEach(function (el) {
-    el.addEventListener("click", closeCert);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-cert-close]")) closeCert();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeCert();
