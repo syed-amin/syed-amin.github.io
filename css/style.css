@@ -557,3 +557,19 @@ html[data-theme="light"] .cert-box{background:#fff}
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bd-sub{font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap}
 @media(max-width:640px){.bd-widget{display:none}}
+
+/* Show BD clock/date/weather on mobile too, compact */
+@media(max-width:640px){
+  .bd-widget{display:flex;margin-left:auto;margin-right:.35rem;text-align:right}
+  .bd-time{font-size:.72rem}
+  .bd-sub{font-size:.58rem}
+  .nav{gap:.55rem}
+  .logo{font-size:1.15rem}
+  .theme-toggle{width:38px;height:38px;font-size:.92rem}
+  .nav-toggle{width:38px;height:38px}
+}
+@media(max-width:380px){
+  .bd-time{font-size:.64rem}
+  .bd-sub{font-size:.52rem}
+  .logo{font-size:1.02rem}
+}
