@@ -586,3 +586,16 @@ html[data-theme="light"] .cert-box{background:#fff}
   .cv-head strong{font-size:.85rem;flex:1 1 100%}
   .cv-pages{padding:6px}
 }
+
+/* Mobile scroll performance: no heavy blur/shadow while scrolling */
+@media(max-width:860px){
+  .nav-wrap{backdrop-filter:none;background:rgba(7,11,22,.97)}
+  html[data-theme="light"] .nav-wrap{background:rgba(255,255,255,.97)}
+  .skill-card,.t-item,.project-card,.review-card,.stat,.contact-form,.cv-option,.float-card{
+    backdrop-filter:none;box-shadow:none}
+  .reveal{transform:none;transition:opacity .45s ease}
+  .tilt{transform:none!important}
+  .photo-ring{animation-duration:24s}
+  .float-card{animation:none}
+  .games-visual span{animation:none}
+}
