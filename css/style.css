@@ -512,3 +512,6 @@ html[data-theme="light"] .t-date{background:rgba(0,180,255,.14);color:#0077b6}
 #about .section-head{max-width:60rem}
 #about .section-head h2{white-space:nowrap}
 @media(max-width:900px){#about .section-head h2{white-space:normal}}
+
+/* mouse light shadow removed */
+.cursor-glow{display:none!important}
