@@ -296,6 +296,31 @@
     });
   }
 
+  /* Certificate viewer */
+  var certModal = document.getElementById("certModal");
+  var certImg = document.getElementById("certImg");
+  var certTitle = document.getElementById("certTitle");
+  document.querySelectorAll("[data-cert]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      certImg.src = btn.getAttribute("data-cert");
+      certTitle.textContent = btn.getAttribute("data-cert-title") || "Certificate";
+      certModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+  });
+  function closeCert() {
+    if (!certModal || certModal.hidden) return;
+    certModal.hidden = true;
+    certImg.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("[data-cert-close]").forEach(function (el) {
+    el.addEventListener("click", closeCert);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeCert();
+  });
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

@@ -518,3 +518,16 @@ html[data-theme="light"] .t-date{background:rgba(0,180,255,.14);color:#0077b6}
 
 /* Hire Me button slightly smaller */
 .nav-cta{padding:.5rem 1.15rem;font-size:.88rem}
+
+/* Certificate buttons + viewer */
+.cert-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.cert-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:1rem}
+.cert-modal[hidden]{display:none}
+.cert-backdrop{position:absolute;inset:0;background:rgba(3,6,16,.78);backdrop-filter:blur(6px)}
+.cert-box{position:relative;width:min(980px,96vw);max-height:92vh;overflow:auto;border-radius:18px;
+  background:#0b1120;border:1px solid var(--border);box-shadow:var(--shadow);padding:1rem}
+html[data-theme="light"] .cert-box{background:#fff}
+.cert-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.cert-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
+.cert-box img{width:100%;height:auto;border-radius:12px}
