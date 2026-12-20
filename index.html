@@ -30,14 +30,14 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/profile-solid.svg?v=60" type="image/svg+xml">
+  <link rel="icon" href="img/profile-solid.svg?v=61" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=60">
-  <link rel="stylesheet" href="css/games.css?v=60">
+  <link rel="stylesheet" href="css/style.css?v=61">
+  <link rel="stylesheet" href="css/games.css?v=61">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -101,7 +101,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=60" alt="Portrait of Syed Amin Hussain">
+          <img src="img/profile-solid.svg?v=61" alt="Portrait of Syed Amin Hussain">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -125,7 +125,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=60" alt="Syed Amin Hussain">
+          <img src="img/profile-right.svg?v=61" alt="Syed Amin Hussain">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -535,16 +535,27 @@
     <div class="container footer-inner">
       <a class="logo" href="#home">Syed<span>Amin</span></a>
       <p>© <span id="year"></span> Syed Amin Hussain. Designed &amp; built with care.</p>
-      <p class="visitor-count" id="visitorCount"><span>Visitors</span>
-        <img src="https://hits.sh/syed-amin.github.io.svg?style=flat-square&label=&color=6d5cff" alt="Visitor counter" loading="lazy" onerror="document.getElementById('visitorCount').style.display='none'">
-      </p>
+      <div class="visitor-wrap" id="visitorCount">
+        <button class="visitor-pill" id="visitorPill" type="button" aria-expanded="false" aria-controls="visitorPanel" aria-haspopup="true" title="See visitor details">
+          <span class="visitor-eye" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <span class="visitor-label">Visitors</span>
+          <span class="visitor-num" id="visitorNum">&mdash;</span>
+          <i class="fa-solid fa-chevron-up visitor-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="visitor-panel" id="visitorPanel" role="dialog" aria-label="Visitor details" hidden>
+          <div class="visitor-row"><span><i class="fa-solid fa-users"></i> Total visitors</span><strong id="visitorTotal">&mdash;</strong></div>
+          <div class="visitor-row"><span><i class="fa-solid fa-mobile-screen"></i> Your visits (this device)</span><strong id="visitorMine">&mdash;</strong></div>
+          <div class="visitor-row"><span><i class="fa-solid fa-clock"></i> Last visit</span><strong id="visitorLast">First time here</strong></div>
+          <p class="visitor-note">Visitor names aren&rsquo;t tracked &mdash; only the total count.</p>
+        </div>
+      </div>
       <a class="to-top" href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
     </div>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=60"></script>
-  <script src="js/main.js?v=60"></script>
+  <script src="js/three-scene.js?v=61"></script>
+  <script src="js/main.js?v=61"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -558,7 +569,7 @@
       <img id="certImg" alt="Certificate">
     </div>
   </div>
-  <script src="js/games.js?v=60" defer></script>
+  <script src="js/games.js?v=61" defer></script>
   <div id="gamesOverlay" hidden></div>
   <a class="whatsapp-btn" href="https://wa.me/8801642922444?text=Hello%20Syed%20Amin%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>

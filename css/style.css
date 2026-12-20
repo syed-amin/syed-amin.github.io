@@ -991,3 +991,97 @@ html[data-theme="light"] .reviews-grid .review-card{
   .reviews-grid .review-card.active .reviewer{animation:none}
   .rev-progress{display:none}
 }
+
+/* ===== v61: visitor pill + panel, compact reviews ===== */
+/* Visitor counter: gradient glass pill, click opens small details panel */
+.visitor-wrap{position:relative;display:inline-flex}
+.visitor-pill{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;
+  font:inherit;font-size:.88rem;font-weight:600;color:var(--text);
+  padding:.42rem .95rem .42rem .45rem;border-radius:999px;
+  border:1px solid transparent;
+  background:linear-gradient(160deg,rgba(24,33,60,.92),rgba(12,18,36,.92)) padding-box,
+             linear-gradient(92deg,var(--accent),var(--accent-2)) border-box;
+  box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 18px rgba(109,92,255,.18);
+  transition:transform .25s,box-shadow .25s}
+.visitor-pill:hover{transform:translateY(-2px);
+  box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 24px rgba(0,212,255,.28)}
+.visitor-eye{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--grad);color:#fff;font-size:.8rem;
+  box-shadow:0 6px 16px rgba(109,92,255,.45)}
+.visitor-label{color:var(--muted);letter-spacing:.02em}
+.visitor-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1rem;min-width:1.2em;text-align:center;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.visitor-chevron{font-size:.68rem;color:var(--muted);transition:transform .3s}
+.visitor-wrap.open .visitor-chevron{transform:rotate(180deg)}
+.visitor-panel{position:absolute;left:50%;bottom:calc(100% + 14px);z-index:60;
+  width:min(300px,88vw);transform:translateX(-50%);
+  padding:1rem 1.1rem .85rem;border-radius:18px;text-align:left;
+  border:1px solid transparent;
+  background:linear-gradient(165deg,rgba(22,31,58,.97),rgba(10,15,30,.97)) padding-box,
+             linear-gradient(135deg,var(--accent),var(--accent-2) 60%,var(--accent-3)) border-box;
+  box-shadow:0 24px 55px rgba(0,0,0,.5),0 0 30px rgba(109,92,255,.22);
+  backdrop-filter:blur(14px);animation:visitorPop .32s cubic-bezier(.22,.61,.36,1) both}
+.visitor-panel[hidden]{display:none}
+.visitor-panel::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;
+  transform:translateX(-50%) rotate(45deg);background:#0c1226;
+  border-right:1px solid rgba(0,212,255,.45);border-bottom:1px solid rgba(0,212,255,.45)}
+@keyframes visitorPop{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.96)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.visitor-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.45rem 0;font-size:.86rem;color:var(--muted)}
+.visitor-row + .visitor-row{border-top:1px dashed rgba(154,167,194,.22)}
+.visitor-row span{display:inline-flex;align-items:center;gap:.5rem}
+.visitor-row span i{color:var(--accent-2);width:1em;text-align:center}
+.visitor-row strong{color:var(--text);font-weight:700;text-align:right;white-space:nowrap}
+.visitor-note{margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(154,167,194,.18);
+  font-size:.76rem;line-height:1.5;color:var(--muted)}
+html[data-theme="light"] .visitor-pill{
+  background:linear-gradient(160deg,#ffffff,#eef3ff) padding-box,
+             linear-gradient(92deg,var(--accent),var(--accent-2)) border-box;
+  box-shadow:0 10px 26px rgba(80,70,200,.20),0 0 18px rgba(109,92,255,.14)}
+html[data-theme="light"] .visitor-panel{
+  background:linear-gradient(165deg,#ffffff,#f2f5ff) padding-box,
+             linear-gradient(135deg,var(--accent),var(--accent-2) 60%,var(--accent-3)) border-box;
+  box-shadow:0 24px 55px rgba(80,70,200,.25),0 0 30px rgba(109,92,255,.16)}
+html[data-theme="light"] .visitor-panel::after{background:#f6f8ff}
+@media(max-width:640px){
+  .visitor-panel{bottom:calc(100% + 12px)}
+  .visitor-row{font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .visitor-panel{animation:none}
+  .visitor-pill:hover{transform:none}
+}
+
+/* Reviews: compact — less space, same slider animation/arrows */
+#projects{padding-bottom:.8rem}
+#reviews{padding:2.4rem 0 .6rem}
+#reviews .section-head{margin-bottom:1.35rem}
+#reviews .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.35rem}
+#contact{padding-top:2.8rem}
+#contact .section-head{margin-bottom:2.2rem}
+.reviews-slider{max-width:760px;padding:0 3rem}
+.reviews-grid .review-card{padding:1.5rem 1.8rem 1.3rem;border-radius:20px}
+.quote-mark{font-size:3.4rem;top:0;left:1.1rem}
+.reviews-grid .stars{font-size:.95rem;margin-bottom:.65rem}
+.reviews-grid .review-card>p{font-size:1rem;line-height:1.6;margin-bottom:.95rem}
+.reviews-grid .reviewer{gap:.7rem}
+.reviews-grid .reviewer img{width:46px;height:46px}
+.rev-arrow{width:42px;height:42px;top:40%}
+.rev-progress{height:3px;max-width:260px;margin-top:.85rem}
+.rev-dots{margin-top:.75rem}
+@media(max-width:640px){
+  #reviews{padding:1.9rem 0 .4rem}
+  #reviews .section-head{margin-bottom:1.1rem}
+  #contact{padding-top:2rem}
+  .reviews-slider{padding:0}
+  .reviews-grid .review-card{padding:1.25rem 1.1rem 1.05rem}
+  .quote-mark{font-size:2.8rem;left:.8rem}
+  .reviews-grid .review-card>p{font-size:.95rem;line-height:1.55}
+}
+@media(min-width:641px) and (max-width:1024px){
+  .visitor-panel{left:0;transform:none;animation:visitorPopLeft .32s cubic-bezier(.22,.61,.36,1) both}
+  .visitor-panel::after{left:64px}
+  @keyframes visitorPopLeft{from{opacity:0;transform:translateY(10px) scale(.96)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+}

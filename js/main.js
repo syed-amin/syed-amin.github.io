@@ -521,12 +521,94 @@
 
 })();
 
-  /* Visitor counter */
-  (function(){
-    var el=document.getElementById("visitorNum");
-    if(!el) return;
-    fetch("https://api.countapi.xyz/hit/syedamin-portfolio/visits")
-      .then(function(r){return r.json();})
-      .then(function(d){ if(d&&d.value) el.textContent=d.value.toLocaleString(); })
-      .catch(function(){});
+  /* Visitor counter: designed pill + small details panel */
+  (function () {
+    var wrap = document.getElementById("visitorCount");
+    var pill = document.getElementById("visitorPill");
+    var panel = document.getElementById("visitorPanel");
+    var numEl = document.getElementById("visitorNum");
+    var totalEl = document.getElementById("visitorTotal");
+    var mineEl = document.getElementById("visitorMine");
+    var lastEl = document.getElementById("visitorLast");
+    if (!wrap || !pill || !panel || !numEl) return;
+
+    /* This device: count once per session, remember previous visit */
+    function store(op, key, val) {
+      try {
+        if (op === "get") return window.localStorage.getItem(key);
+        if (op === "set") window.localStorage.setItem(key, val);
+      } catch (e) {}
+      return null;
+    }
+    var prevLast = store("get", "sa_last_visit");
+    var myVisits = parseInt(store("get", "sa_visit_count") || "0", 10) || 0;
+    var counted = false;
+    try { counted = window.sessionStorage.getItem("sa_session_counted") === "1"; } catch (e) {}
+    if (!counted) {
+      myVisits += 1;
+      store("set", "sa_visit_count", String(myVisits));
+      store("set", "sa_last_visit", new Date().toISOString());
+      try { window.sessionStorage.setItem("sa_session_counted", "1"); } catch (e) {}
+    }
+    if (mineEl) mineEl.textContent = myVisits.toLocaleString();
+    if (lastEl && prevLast) {
+      var d = new Date(prevLast);
+      if (!isNaN(d.getTime())) {
+        lastEl.textContent = d.toLocaleString(undefined, {
+          day: "numeric", month: "short", year: "numeric",
+          hour: "numeric", minute: "2-digit"
+        });
+      }
+    }
+
+    /* Total: parse the hits.sh badge; it sends no CORS header, so if the
+       browser blocks reading it, fall back to a CORS-enabled counter
+       (offset = hits.sh total carried over on 20 Dec 2026). */
+    function showTotal(n) {
+      if (!n || isNaN(n)) return;
+      if (totalEl) totalEl.textContent = n.toLocaleString();
+      var start = null, dur = 700;
+      function step(ts) {
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        numEl.textContent = Math.round(n * (1 - Math.pow(1 - t, 3))).toLocaleString();
+        if (t < 1) window.requestAnimationFrame(step);
+      }
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        numEl.textContent = n.toLocaleString();
+      } else {
+        window.requestAnimationFrame(step);
+      }
+    }
+    function fallbackTotal() {
+      fetch("https://countapi.mileshilliard.com/api/v1/hit/syedamin-portfolio-visits")
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.value) showTotal(d.value + 12); })
+        .catch(function () { /* keep the dash */ });
+    }
+    fetch("https://hits.sh/syed-amin.github.io.svg")
+      .then(function (r) { return r.text(); })
+      .then(function (svg) {
+        var m = svg.match(/hits:\s*([\d,]+)/i);
+        if (m) showTotal(parseInt(m[1].replace(/,/g, ""), 10));
+        else fallbackTotal();
+      })
+      .catch(fallbackTotal);
+
+    /* Panel toggle: click pill, outside click / Esc closes */
+    function setOpen(open) {
+      panel.hidden = !open;
+      wrap.classList.toggle("open", open);
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    pill.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { setOpen(false); pill.focus(); }
+    });
   })();
