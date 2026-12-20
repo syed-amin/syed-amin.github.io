@@ -96,11 +96,15 @@
   var light1 = new THREE.PointLight(0x00d4ff, 1.6, 40); light1.position.set(8, 5, 8); scene.add(light1);
   var light2 = new THREE.PointLight(0xff5ca8, 1.2, 40); light2.position.set(-8, -4, 6); scene.add(light2);
 
+  /* Mouse parallax (desktop / hover devices only) */
   var mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
-  window.addEventListener("pointermove", function (e) {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
+  var canParallax = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canParallax) {
+    window.addEventListener("pointermove", function (e) {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
 
   function resize() {
     var w = canvas.clientWidth || window.innerWidth;
@@ -144,12 +148,13 @@
       mesh.position.y = mesh.userData.baseY + Math.sin(t * 0.9 + mesh.userData.offset) * 0.45;
     });
 
-    mouseX += (targetX - mouseX) * 0.045;
-    mouseY += (targetY - mouseY) * 0.045;
-    group.rotation.y = mouseX * 0.22;
-    group.rotation.x = mouseY * 0.14;
-    camera.position.x = mouseX * 1.1;
-    camera.position.y = -mouseY * 0.8;
+    mouseX += (targetX - mouseX) * 0.05;
+    mouseY += (targetY - mouseY) * 0.05;
+    group.rotation.y = mouseX * 0.34;
+    group.rotation.x = mouseY * 0.2;
+    group.position.x = mouseX * 0.55;
+    camera.position.x = mouseX * 1.5;
+    camera.position.y = -mouseY * 1.05;
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
