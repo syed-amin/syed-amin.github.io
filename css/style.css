@@ -1651,3 +1651,9 @@ html[data-theme="light"] .info-list li{background:linear-gradient(160deg,rgba(12
   .info-list .info-cv{grid-column:span 1}
   .info-list .info-cv .btn{width:100%}
 }
+
+/* v87 CV button same size as info boxes */
+@media(min-width:861px){
+  .info-list .info-cv{grid-column:auto}
+  .info-list .info-cv .btn{width:100%;height:100%;justify-content:center}
+}
