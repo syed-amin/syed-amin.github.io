@@ -1657,3 +1657,8 @@ html[data-theme="light"] .info-list li{background:linear-gradient(160deg,rgba(12
   .info-list .info-cv{grid-column:auto}
   .info-list .info-cv .btn{width:100%;height:100%;justify-content:center}
 }
+
+/* v88 CV box same glass style as info boxes */
+.info-list .info-cv .btn{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--border);box-shadow:none!important}
+.info-list .info-cv .btn i{color:var(--accent-2,#06b6d4)}
+.info-list .info-cv .btn:hover{border-color:rgba(6,182,212,.55);box-shadow:0 10px 26px rgba(6,182,212,.18)!important}
