@@ -323,15 +323,39 @@
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var dot = document.createElement("div"); dot.className = "cursor-dot";
     document.body.appendChild(dot);
-    var mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, shown = false;
+    var glow = null;
+    if (window.matchMedia("(pointer: fine)").matches) {
+      glow = document.createElement("div");
+      glow.className = "cursor-glow";
+      glow.setAttribute("aria-hidden", "true");
+      document.body.appendChild(glow);
+    }
+    var mx = innerWidth / 2, my = innerHeight / 2, dx = mx, dy = my, gx = mx, gy = my, shown = false;
     var lastTrail = 0;
     window.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       mx = e.clientX; my = e.clientY;
-      if (!shown) { shown = true; dx = mx; dy = my; dot.style.opacity = "1"; }
+      if (!shown) {
+        shown = true; dx = mx; dy = my; gx = mx; gy = my;
+        dot.style.opacity = "1";
+        if (glow) glow.classList.add("show");
+      }
     }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () {
+      if (glow) glow.classList.remove("show");
+      shown = false;
+    });
+    window.addEventListener("blur", function () {
+      if (glow) glow.classList.remove("show");
+      shown = false;
+    });
     (function follow() {
       dx += (mx - dx) * 0.38; dy += (my - dy) * 0.38;
       dot.style.left = dx + "px"; dot.style.top = dy + "px";
+      if (glow) {
+        gx += (mx - gx) * 0.075; gy += (my - gy) * 0.075;
+        glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0) translate(-50%,-50%)";
+      }
       var now = performance.now();
       if (shown && now - lastTrail > 16 && Math.hypot(mx - dx, my - dy) > 2) {
         lastTrail = now;
