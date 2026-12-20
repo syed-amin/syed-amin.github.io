@@ -2000,3 +2000,6 @@ html[data-theme="light"] .to-top,html[data-theme="light"] #soundToggle{backgroun
   .t-item::before{left:-1.4rem}
   .contact-form{padding:1rem}
 }
+
+/* v99 sound button removed (owner request) */
+#soundToggle{display:none!important}
