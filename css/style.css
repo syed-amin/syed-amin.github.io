@@ -1791,3 +1791,7 @@ html[data-theme="light"] .sound-toggle{color:#fff;
   .sound-toggle{transition:none}
   .sound-toggle:hover{transform:none}
 }
+
+/* v95 softer simple colour for View CV + Hire Me */
+.hero-actions .btn:not(.btn-ghost),.nav-cta{background:linear-gradient(90deg,#5b5bd6,#4f7dd9)!important;box-shadow:0 8px 20px rgba(91,91,214,.25)!important}
+.hero-actions .btn:not(.btn-ghost):hover,.nav-cta:hover{box-shadow:0 12px 26px rgba(91,91,214,.32)!important}
