@@ -1795,3 +1795,11 @@ html[data-theme="light"] .sound-toggle{color:#fff;
 /* v95 softer simple colour for View CV + Hire Me */
 .hero-actions .btn:not(.btn-ghost),.nav-cta{background:linear-gradient(90deg,#5b5bd6,#4f7dd9)!important;box-shadow:0 8px 20px rgba(91,91,214,.25)!important}
 .hero-actions .btn:not(.btn-ghost):hover,.nav-cta:hover{box-shadow:0 12px 26px rgba(91,91,214,.32)!important}
+
+/* v96 back-to-top + sound smaller, simple colour */
+.to-top,#soundToggle{width:44px!important;height:44px!important;background:#1b2440!important;border:1px solid var(--border)!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important;color:#cdd8f2!important}
+.to-top:hover,#soundToggle:hover{background:#232f52!important;box-shadow:0 8px 20px rgba(0,0,0,.4)!important}
+#soundToggle{left:76px!important}
+#soundToggle.on{color:#7dd3fc!important;border-color:rgba(125,211,252,.5)!important}
+html[data-theme="light"] .to-top,html[data-theme="light"] #soundToggle{background:#eef2fb!important;color:#33415e!important}
+@media(max-width:560px){.to-top,#soundToggle{width:42px!important;height:42px!important}#soundToggle{left:68px!important}}
