@@ -627,7 +627,7 @@
     var chips = document.getElementById("aiChips");
     if (!btn || !panel || !form || !input || !box) return;
 
-    var SYSTEM = "You are the friendly AI assistant on Syed Amin Hussain's portfolio website. " +
+    var SYSTEM = "You are a friendly AI assistant on Syed Amin Hussain's portfolio website. Always introduce yourself only as an AI assistant, never as Syed Amin himself. " +
       "Always reply in the same language and script the visitor uses: Bangla script if they write Bangla, " +
       "Roman Bangla (Banglish) if they write Roman Bangla, English if they write English. " +
       "You may also answer general questions helpfully, like a general AI assistant. Keep answers concise and warm. " +
@@ -688,7 +688,7 @@
         panel.classList.add("open");
         if (!greeted) {
           greeted = true;
-          addMsg("Assalamu alaikum! I'm Syed Amin's AI assistant. Ask me anything about him, his services or projects.", "bot");
+          addMsg("Assalamu alaikum! I'm your AI assistant. Ask me anything about Syed Amin, his services or projects.", "bot");
         }
         if (window.innerWidth > 640) input.focus();
       } else {
