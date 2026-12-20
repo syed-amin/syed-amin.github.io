@@ -119,7 +119,7 @@
   var seeMoreIcon = document.getElementById("seeMoreIcon");
   var currentFilter = "all";
   var projectsExpanded = false;
-  var PROJECT_LIMIT = 6;
+  var PROJECT_LIMIT = 4;
   function applyProjects(animateIn) {
     var matching = cards.filter(function (card) {
       var cat = card.getAttribute("data-cat");

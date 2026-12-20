@@ -1448,3 +1448,29 @@ html[data-theme="light"] .ai-form input{background:#fff}
 .whatsapp-btn::after{content:"WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);background:#0b1120;color:#fff;font-size:.78rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;border:1px solid rgba(255,255,255,.14)}
 .whatsapp-btn:hover::after,.whatsapp-btn:focus-visible::after{opacity:1;transform:translateY(-50%)}
 html[data-theme="light"] .whatsapp-btn::after{background:#fff;color:#16203a}
+
+/* v75 Projects: 4 per row, smaller cards, first 4 + See more */
+.projects-grid{grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:165px}
+.project-body{padding:1.1rem 1.15rem 1.2rem}
+.project-body h3{font-size:1.05rem}
+.project-body p{font-size:.87rem;line-height:1.55;margin-bottom:.85rem}
+.project-body .tag{font-size:.64rem;padding:.2rem .55rem;margin-bottom:.55rem}
+.mock-frame{width:92%}
+.mock-hero{padding:.45rem .7rem;gap:.4rem;font-size:1.15rem}
+.mock-hero strong{font-size:.8rem}
+.shop-visual .mock-url{font-size:.55rem}
+.mock-tile{font-size:.95rem;padding:.35rem 0}
+.mock-cart{font-size:.62rem;padding:.3rem .6rem}
+@media(max-width:1099px) and (min-width:861px){
+  .projects-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px) and (min-width:641px){
+  .projects-grid{grid-template-columns:repeat(2,1fr)}
+  .project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:175px}
+}
+@media(max-width:640px){
+  .projects-grid{grid-template-columns:1fr;gap:1rem}
+  .project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:185px}
+  .mock-hero strong{font-size:.92rem}
+}
