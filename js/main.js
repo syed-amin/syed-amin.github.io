@@ -328,10 +328,10 @@
       if (!shown) { shown = true; dx = mx; dy = my; dot.style.opacity = "1"; }
     }, { passive: true });
     (function follow() {
-      dx += (mx - dx) * 0.16; dy += (my - dy) * 0.16;
+      dx += (mx - dx) * 0.38; dy += (my - dy) * 0.38;
       dot.style.left = dx + "px"; dot.style.top = dy + "px";
       var now = performance.now();
-      if (shown && now - lastTrail > 28 && Math.hypot(mx - dx, my - dy) > 2) {
+      if (shown && now - lastTrail > 16 && Math.hypot(mx - dx, my - dy) > 2) {
         lastTrail = now;
         var tr = document.createElement("div");
         tr.className = "cursor-trail";
