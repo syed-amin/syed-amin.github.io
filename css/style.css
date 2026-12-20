@@ -1620,3 +1620,14 @@ html[data-theme="light"] .info-list li{background:linear-gradient(160deg,rgba(12
   .about-img{max-width:none;justify-self:stretch;height:100%}
   .about-img img{height:100%;min-height:560px}
 }
+
+/* v85 About photo back to screenshot size; text/boxes compacted to align */
+@media(min-width:861px){
+  .about-grid{align-items:start}
+  .about-img{max-width:470px;justify-self:center;height:auto}
+  .about-img img{height:min(560px,62vw);min-height:0}
+  .about-text p{line-height:1.65;margin-bottom:.85rem}
+  .about-text p:first-child{font-size:1.02rem}
+  .about-info{gap:.7rem;margin-top:1rem}
+  .about-info>div,.info-item{padding:.65rem .85rem}
+}
