@@ -988,3 +988,45 @@
     init();
   }
 })();
+
+/* Sound effects toggle (default off) */
+(function () {
+  var btn = document.getElementById("soundToggle");
+  if (!btn) return;
+  var on = false;
+  try { on = localStorage.getItem("sa-sound") === "on"; } catch (e) {}
+  var ctx = null;
+  function paint() {
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Turn sound effects off" : "Turn sound effects on");
+    btn.innerHTML = '<i class="fa-solid ' + (on ? "fa-volume-high" : "fa-volume-xmark") + '"></i>';
+  }
+  function blip(freq) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = "sine"; o.frequency.setValueAtTime(freq || 660, t);
+      o.frequency.exponentialRampToValueAtTime((freq || 660) * 0.72, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.18);
+    } catch (e) {}
+  }
+  btn.addEventListener("click", function () {
+    on = !on;
+    try { localStorage.setItem("sa-sound", on ? "on" : "off"); } catch (e) {}
+    paint();
+    if (on) { blip(660); setTimeout(function () { blip(880); }, 90); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!on) return;
+    var el = e.target.closest("a,button,.chip,.filter-btn");
+    if (!el || el === btn) return;
+    blip(660);
+  }, true);
+  paint();
+})();
