@@ -994,7 +994,7 @@
   var btn = document.getElementById("soundToggle");
   if (!btn) return;
   var on = false;
-  try { on = localStorage.getItem("sa-sound") === "on"; } catch (e) {}
+  try { on = localStorage.getItem("sa-sound-off-removed") === "on"; } catch (e) {}
   var ctx = null;
   function paint() {
     btn.classList.toggle("on", on);
@@ -1018,7 +1018,7 @@
   }
   btn.addEventListener("click", function () {
     on = !on;
-    try { localStorage.setItem("sa-sound", on ? "on" : "off"); } catch (e) {}
+    try { localStorage.setItem("sa-sound-off-removed", on ? "on" : "off"); } catch (e) {}
     paint();
     if (on) { blip(660); setTimeout(function () { blip(880); }, 90); }
   });
