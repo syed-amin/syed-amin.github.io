@@ -1765,3 +1765,7 @@ main>.section:nth-of-type(even)::before{opacity:.95;background-image:linear-grad
 /* v92 sound toggle */
 .sound-toggle:hover{transform:scale(1.08)}
 .sound-toggle.on{color:#06b6d4;border-color:rgba(6,182,212,.6);box-shadow:0 0 14px rgba(6,182,212,.35)}
+
+/* v93 remove cursor glow + section pattern (owner request) */
+.cursor-glow{display:none!important}
+main>.section::before{display:none!important;content:none!important}
