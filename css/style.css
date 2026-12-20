@@ -1443,3 +1443,8 @@ html[data-theme="light"] .ai-form input{background:#fff}
   .ai-panel.open,.ai-msg{animation:none}
   .ai-close:hover{transform:none}
 }
+
+/* v74 WhatsApp tooltip like Ask AI */
+.whatsapp-btn::after{content:"WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);background:#0b1120;color:#fff;font-size:.78rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;border:1px solid rgba(255,255,255,.14)}
+.whatsapp-btn:hover::after,.whatsapp-btn:focus-visible::after{opacity:1;transform:translateY(-50%)}
+html[data-theme="light"] .whatsapp-btn::after{background:#fff;color:#16203a}
