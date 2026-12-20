@@ -1662,3 +1662,26 @@ html[data-theme="light"] .info-list li{background:linear-gradient(160deg,rgba(12
 .info-list .info-cv .btn{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--border);box-shadow:none!important}
 .info-list .info-cv .btn i{color:var(--accent-2,#06b6d4)}
 .info-list .info-cv .btn:hover{border-color:rgba(6,182,212,.55);box-shadow:0 10px 26px rgba(6,182,212,.18)!important}
+
+/* v89 Tools I Use badges */
+.tools{margin-top:2rem;text-align:center}
+.tools-title{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.tools-title::after{content:"";display:block;width:56px;height:3px;border-radius:99px;margin:.55rem auto 0;
+  background:linear-gradient(90deg,#6d5cff,#00d4ff,#ff5ca8,#6d5cff);background-size:220% 100%;
+  animation:headLineFlow 3.5s linear infinite;box-shadow:0 4px 14px rgba(109,92,255,.45)}
+.tools-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.1rem}
+.tool-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.05rem;border-radius:999px;
+  background:var(--card);border:1px solid var(--border);color:var(--text);
+  font-size:.9rem;font-weight:600;backdrop-filter:blur(8px);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .3s,box-shadow .3s}
+.tool-badge i{color:var(--accent-2);font-size:1rem}
+@media(hover:hover) and (pointer:fine){
+  .tool-badge:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.55);
+    box-shadow:0 14px 30px rgba(0,0,0,.35),0 8px 24px rgba(109,92,255,.35)}
+}
+html[data-theme="light"] .tool-badge{background:linear-gradient(160deg,#ffffff,#f3f5ff);
+  border-color:rgba(109,92,255,.16);box-shadow:0 8px 20px rgba(80,70,200,.08)}
+html[data-theme="light"] .tool-badge:hover{border-color:rgba(0,180,255,.55);
+  box-shadow:0 16px 32px rgba(80,70,200,.16)}
+@media(max-width:640px){.tools{margin-top:1.6rem}.tool-badge{padding:.5rem .85rem;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.tools-title::after{animation:none}.tool-badge{transition:none}}
