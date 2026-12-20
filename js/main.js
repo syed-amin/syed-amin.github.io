@@ -24,9 +24,9 @@
 
   /* Typing effect */
   var roles = [
-    "Inventory Executive",
-    "Digital Marketing Specialist",
-    "SEO Specialist"
+    "an Inventory Executive",
+    "a Digital Marketing Specialist",
+    "an SEO Specialist"
   ];
   var typedEl = document.getElementById("typed");
   if (typedEl) {
