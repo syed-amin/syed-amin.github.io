@@ -722,7 +722,7 @@
       if (!text) return "";
       var t = String(text).trim();
       if (!t) return "";
-      if (/free limit reached|rate.?limit|too many requests/i.test(t)) return "";
+      if (/free limit reached|rate.?limit|too many requests|^404|not found/i.test(t)) return "";
       if (t.charAt(0) === "{") {
         try {
           var j = JSON.parse(t);
@@ -736,31 +736,28 @@
     }
 
     function askAI() {
-      var messages = [{ role: "system", content: SYSTEM }].concat(history.slice(-10));
-      return fetchWithTimeout("https://text.pollinations.ai/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: messages, model: "openai-fast" })
-      }, 60000).then(function (r) { return r.text(); }).then(function (text) {
-        var reply = cleanReply(text);
-        if (reply) return reply;
-        throw new Error("empty");
-      }).catch(function () {
-        /* Fallback: GET endpoint with a compact transcript */
-        var transcript = SYSTEM + "\n\nConversation so far:\n" + history.slice(-6).map(function (m) {
-          return (m.role === "user" ? "Visitor: " : "Assistant: ") + m.content;
-        }).join("\n") + "\nAssistant:";
-        if (transcript.length > 3500) transcript = transcript.slice(transcript.length - 3500);
-        return fetchWithTimeout(
-          "https://text.pollinations.ai/" + encodeURIComponent(transcript) +
-          "?model=openai-fast&seed=" + Math.floor(Math.random() * 1000000),
-          {}, 60000
-        ).then(function (r) { return r.text(); }).then(function (text) {
-          var reply = cleanReply(text);
-          if (reply) return reply;
-          throw new Error("empty");
-        });
-      });
+      var transcript = SYSTEM + "\n\nConversation so far:\n" + history.slice(-6).map(function (m) {
+        return (m.role === "user" ? "Visitor: " : "Assistant: ") + m.content;
+      }).join("\n") + "\nAssistant:";
+      if (transcript.length > 3500) transcript = transcript.slice(transcript.length - 3500);
+      var urls = [
+        "https://gen.pollinations.ai/text/" + encodeURIComponent(transcript),
+        "https://text.pollinations.ai/" + encodeURIComponent(transcript) + "?model=openai-fast&seed=" + Math.floor(Math.random() * 1000000)
+      ];
+      function attempt(i) {
+        return fetchWithTimeout(urls[i], {}, 60000)
+          .then(function (r) { return r.text(); })
+          .then(function (text) {
+            var reply = cleanReply(text);
+            if (reply) return reply;
+            throw new Error("empty");
+          })
+          .catch(function (e) {
+            if (i + 1 < urls.length) return attempt(i + 1);
+            throw e;
+          });
+      }
+      return attempt(0);
     }
 
     function send(text) {
