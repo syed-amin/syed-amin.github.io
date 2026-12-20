@@ -30,14 +30,17 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/profile-solid.svg?v=80" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=81" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon.svg?v=81">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://i.imgur.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=80">
-  <link rel="stylesheet" href="css/games.css?v=80">
+  <link rel="stylesheet" href="css/style.css?v=81">
+  <link rel="stylesheet" href="css/games.css?v=81">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -46,6 +49,7 @@
       <div class="loader-bar"><span></span></div>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <div class="bg-glow" aria-hidden="true"></div>
   <canvas id="bg3d" aria-hidden="true"></canvas>
 
@@ -101,7 +105,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=80" alt="Portrait of Syed Amin Hussain">
+          <img src="img/profile-solid.svg?v=81" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -125,7 +129,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=80" alt="Syed Amin Hussain">
+          <img src="img/profile-right.svg?v=81" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -266,20 +270,6 @@
               <p class="t-org">LINK PULLER</p>
               <p>Expert in keyword research, meta tag optimization, link-building strategies and analytics for comprehensive on-page &amp; off-page SEO. Provided guest post services, built high-quality backlinks, and enhanced online visibility using Google Analytics and SEMrush.</p>
             </article>
-            <article class="t-item reveal">
-              <span class="t-date">Certifications</span>
-              <h4>SEO Certified</h4>
-              <p class="t-org">Semrush Academy · HubSpot Academy</p>
-              <p>Completed the Semrush Academy SEO Fundamentals Course and HubSpot Academy SEO Certification.</p>
-              <div class="cert-btns">
-                <button class="btn btn-small" type="button" data-cert="https://i.imgur.com/hzAKvQk_d.webp?maxwidth=1520&amp;fidelity=grand" data-cert-title="Semrush Academy — SEO Essentials Certificate">
-                  <i class="fa-solid fa-certificate"></i> View Certificate · Semrush
-                </button>
-                <button class="btn btn-small" type="button" data-cert="https://i.imgur.com/dZCXO3g_d.webp?maxwidth=1520&amp;fidelity=grand" data-cert-title="HubSpot Academy — SEO Certified">
-                  <i class="fa-solid fa-certificate"></i> View Certificate · HubSpot
-                </button>
-              </div>
-            </article>
           </div>
         </div>
         <div>
@@ -308,6 +298,37 @@
       </div>
     </section>
 
+
+
+    <!-- Certifications -->
+    <section class="section container" id="certifications">
+      <div class="section-head reveal">
+        <p class="eyebrow">Certifications</p>
+        <h2>Certified in <span class="gradient-text">SEO</span></h2>
+      </div>
+      <div class="cert-grid">
+        <article class="cert-card tilt reveal">
+          <span class="cert-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+          <p class="cert-issuer">Semrush Academy</p>
+          <h3>SEO Essentials</h3>
+          <p class="cert-desc">SEO fundamentals — keyword research, on-page optimization and site audits with Semrush.</p>
+          <p class="cert-validity"><i class="fa-regular fa-calendar-check"></i> Valid until 6 Jan 2027</p>
+          <button class="btn btn-small" type="button" data-cert="https://i.imgur.com/hzAKvQk_d.webp?maxwidth=1520&amp;fidelity=grand" data-cert-title="Semrush Academy — SEO Essentials Certificate">
+            <i class="fa-solid fa-certificate"></i> View Certificate
+          </button>
+        </article>
+        <article class="cert-card tilt reveal">
+          <span class="cert-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+          <p class="cert-issuer">HubSpot Academy</p>
+          <h3>SEO Certified</h3>
+          <p class="cert-desc">HubSpot SEO certification — search strategy, content optimization and performance reporting.</p>
+          <p class="cert-validity"><i class="fa-regular fa-calendar-check"></i> Valid 6 Jan 2026 – 5 Feb 2027</p>
+          <button class="btn btn-small" type="button" data-cert="https://i.imgur.com/dZCXO3g_d.webp?maxwidth=1520&amp;fidelity=grand" data-cert-title="HubSpot Academy — SEO Certified">
+            <i class="fa-solid fa-certificate"></i> View Certificate
+          </button>
+        </article>
+      </div>
+    </section>
 
     <!-- CV -->
     <section class="section container" id="cv">
@@ -395,7 +416,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="design">
-          <div class="project-thumb"><img src="img/portfolio-1.jpg" alt="Our Plants website preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/portfolio-1.jpg" alt="Our Plants website preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">Web Design</span>
             <h3>Our Plants</h3>
@@ -404,7 +425,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="design">
-          <div class="project-thumb"><img src="img/portfolio-22.jpg" alt="UI Template preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/portfolio-22.jpg" alt="UI Template preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">Web Design</span>
             <h3>UI Template</h3>
@@ -413,7 +434,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="development">
-          <div class="project-thumb"><img src="img/portfolio-33.png" alt="Emergency Hotline app preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/portfolio-33.png" alt="Emergency Hotline app preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">Development</span>
             <h3>Emergency Hotline</h3>
@@ -422,7 +443,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="development">
-          <div class="project-thumb"><img src="img/portfolio-44.png" alt="Green Earth website preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/portfolio-44.png" alt="Green Earth website preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">Development</span>
             <h3>Green Earth</h3>
@@ -431,7 +452,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="development">
-          <div class="project-thumb"><img src="img/Screenshot_1.png" alt="Calendar and Clock app preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/Screenshot_1.png" alt="Calendar and Clock app preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">JavaScript</span>
             <h3>Calendar &amp; Clock</h3>
@@ -440,7 +461,7 @@
           </div>
         </article>
         <article class="project-card tilt reveal" data-cat="development">
-          <div class="project-thumb"><img src="img/Screenshot_3.png" alt="Calculator app preview" loading="lazy"></div>
+          <div class="project-thumb"><img src="img/Screenshot_3.png" alt="Calculator app preview" width="640" height="360" loading="lazy" decoding="async"></div>
           <div class="project-body">
             <span class="tag">JavaScript</span>
             <h3>Calculator</h3>
@@ -469,19 +490,19 @@
           <span class="quote-mark" aria-hidden="true">&ldquo;</span>
           <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
           <p>“Absolutely fantastic experience! Professional, responsive, and delivered outstanding results on time. Communication was smooth, and the quality exceeded expectations.”</p>
-          <div class="reviewer"><img src="img/review-1.jpg" alt="Shabbir Rahman" loading="lazy"><div><strong>Shabbir Rahman</strong><small>Web Developer</small></div></div>
+          <div class="reviewer"><img src="img/review-1.jpg" alt="Shabbir Rahman" width="96" height="96" loading="lazy" decoding="async"><div><strong>Shabbir Rahman</strong><small>Web Developer</small></div></div>
         </article>
         <article class="review-card">
           <span class="quote-mark" aria-hidden="true">&ldquo;</span>
           <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
           <p>“Extremely satisfied with the service. Attention to every detail, valuable suggestions, and the project was completed efficiently. Truly reliable and skilled.”</p>
-          <div class="reviewer"><img src="img/review-2.jpg" alt="Aninda Paul" loading="lazy"><div><strong>Aninda Paul</strong><small>Data Scientist</small></div></div>
+          <div class="reviewer"><img src="img/review-2.jpg" alt="Aninda Paul" width="96" height="96" loading="lazy" decoding="async"><div><strong>Aninda Paul</strong><small>Data Scientist</small></div></div>
         </article>
         <article class="review-card">
           <span class="quote-mark" aria-hidden="true">&ldquo;</span>
           <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
           <p>“Working together was a pleasure — prompt, creative and professional throughout. The final outcome was exactly what I envisioned.”</p>
-          <div class="reviewer"><img src="img/review-3.jpg" alt="Mahmudul" loading="lazy"><div><strong>Mahmudul</strong><small>Full-Stack Developer</small></div></div>
+          <div class="reviewer"><img src="img/review-3.jpg" alt="Mahmudul" width="96" height="96" loading="lazy" decoding="async"><div><strong>Mahmudul</strong><small>Full-Stack Developer</small></div></div>
         </article>
         </div></div>
         <button class="rev-arrow rev-next" type="button" aria-label="Next review"><i class="fa-solid fa-chevron-right"></i></button>
@@ -549,13 +570,13 @@
           <p class="visitor-note">Visitor names aren&rsquo;t tracked &mdash; only the total count.</p>
         </div>
       </div>
-      <a class="to-top" href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+      <a class="to-top" id="toTop" href="#home" aria-label="Back to top" title="Back to top"><svg class="to-top-ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="to-top-track" cx="29" cy="29" r="26"></circle><circle class="to-top-bar" id="toTopBar" cx="29" cy="29" r="26"></circle></svg><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=80"></script>
-  <script src="js/main.js?v=80"></script>
+  <script src="js/three-scene.js?v=81"></script>
+  <script src="js/main.js?v=81"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -566,10 +587,10 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <img id="certImg" alt="Certificate">
+      <img id="certImg" alt="Certificate" loading="lazy" decoding="async">
     </div>
   </div>
-  <script src="js/games.js?v=80" defer></script>
+  <script src="js/games.js?v=81" defer></script>
   <div id="gamesOverlay" hidden></div>
   <a class="whatsapp-btn" href="https://wa.me/8801642922444?text=Hello%20Syed%20Amin%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>

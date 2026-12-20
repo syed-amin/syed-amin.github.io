@@ -1474,3 +1474,110 @@ html[data-theme="light"] .whatsapp-btn::after{background:#fff;color:#16203a}
   .project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:185px}
   .mock-hero strong{font-size:.92rem}
 }
+
+/* ===== v81: heading gradient line, unified card hover, scroll progress,
+   floating back-to-top, certification cards ===== */
+
+/* 4 Scroll progress bar (very top, above nav) */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:130;
+  background:rgba(255,255,255,.06);pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:0;border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,#6d5cff,#00d4ff,#ff5ca8,#6d5cff);
+  background-size:220% 100%;animation:headLineFlow 3.5s linear infinite;
+  box-shadow:0 0 12px rgba(0,212,255,.75)}
+html[data-theme="light"] .scroll-progress{background:rgba(15,23,42,.08)}
+
+/* 1 Animated gradient line under every section heading (grows on reveal) */
+.section-head h2::after{content:"";display:block;width:0;height:4px;border-radius:99px;
+  margin:.75rem auto 0;opacity:0;
+  background:linear-gradient(90deg,#6d5cff,#00d4ff,#ff5ca8,#6d5cff);
+  background-size:220% 100%;animation:headLineFlow 3.5s linear infinite;
+  box-shadow:0 4px 16px rgba(109,92,255,.5);
+  transition:width .9s cubic-bezier(.22,.61,.36,1) .25s,opacity .5s ease .25s}
+.section-head.in h2::after{width:88px;opacity:1}
+@keyframes headLineFlow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+#cv .cv-sub{margin-top:.8rem}
+
+/* 2 Unified card hover: same lift + gradient glow on every card */
+.skill-card,.service-card,.project-card,.t-item,.cv-option,.stat,.cert-card,
+.review-card,.contact-item{
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .35s,box-shadow .35s}
+@media(hover:hover) and (pointer:fine){
+  .skill-card:hover,.service-card:hover,.project-card:hover,.t-item:hover,
+  .cv-option:hover,.stat:hover,.cert-card:hover,.review-card:hover,
+  a.contact-item:hover{
+    transform:translateY(-7px);border-color:rgba(0,212,255,.55);
+    box-shadow:0 22px 48px rgba(0,0,0,.42),0 10px 34px rgba(109,92,255,.38),
+               0 0 0 1px rgba(0,212,255,.18),0 0 26px rgba(0,212,255,.20)}
+  html[data-theme="light"] .skill-card:hover,html[data-theme="light"] .service-card:hover,
+  html[data-theme="light"] .project-card:hover,html[data-theme="light"] .t-item:hover,
+  html[data-theme="light"] .cv-option:hover,html[data-theme="light"] .stat:hover,
+  html[data-theme="light"] .cert-card:hover,html[data-theme="light"] .review-card:hover,
+  html[data-theme="light"] a.contact-item:hover{
+    box-shadow:0 22px 44px rgba(15,23,42,.16),0 10px 30px rgba(109,92,255,.30),
+               0 0 0 1px rgba(0,180,255,.22),0 0 24px rgba(0,180,255,.18)}
+}
+@media(hover:none){
+  .skill-card:hover,.service-card:hover,.project-card:hover,.t-item:hover,
+  .cv-option:hover,.stat:hover,.cert-card:hover,.review-card:hover,
+  a.contact-item:hover{transform:none;box-shadow:none}
+}
+
+/* 5 Certification cards */
+#certifications{padding-top:2.6rem}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;
+  max-width:880px;margin:0 auto}
+.cert-card{position:relative;overflow:hidden;display:flex;flex-direction:column;
+  align-items:flex-start;gap:.35rem;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.5rem}
+.cert-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,#6d5cff,#00d4ff,#ff5ca8,#6d5cff);
+  background-size:220% 100%;animation:headLineFlow 4s linear infinite}
+.cert-card::after{content:"";position:absolute;width:150px;height:150px;top:-70px;right:-45px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,rgba(0,212,255,.26),rgba(109,92,255,.08) 65%,transparent 72%)}
+.cert-icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  font-size:1.45rem;color:#fff;background:var(--grad);margin-bottom:.55rem;
+  box-shadow:0 14px 30px rgba(109,92,255,.4)}
+.cert-issuer{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;
+  font-weight:700;color:var(--accent-2)}
+.cert-card h3{font-size:1.3rem}
+.cert-desc{color:var(--muted);font-size:.93rem;flex:1}
+.cert-validity{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;
+  font-weight:600;color:var(--text);background:rgba(0,212,255,.10);
+  border:1px solid rgba(0,212,255,.28);border-radius:999px;padding:.32rem .8rem;
+  margin:.55rem 0 .95rem}
+.cert-validity i{color:var(--accent-2)}
+.cert-card .btn{position:relative;z-index:1}
+html[data-theme="light"] .cert-card{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .cert-issuer{color:#6d5cff}
+html[data-theme="light"] .cert-validity{background:rgba(109,92,255,.08);
+  border-color:rgba(109,92,255,.3)}
+@media(max-width:640px){
+  .cert-grid{grid-template-columns:1fr;gap:1rem}
+  .cert-card{padding:1.4rem 1.25rem}
+}
+
+/* 3 Floating back-to-top (bottom-left, clear of WhatsApp/AI stack) */
+.to-top{position:fixed;left:22px;bottom:22px;z-index:80;width:54px;height:54px;
+  border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1rem;
+  background:linear-gradient(135deg,#6d5cff,#00d4ff);
+  box-shadow:0 14px 32px rgba(109,92,255,.45);
+  opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);
+  pointer-events:none;
+  transition:opacity .35s,transform .35s cubic-bezier(.22,.61,.36,1),visibility .35s,box-shadow .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.to-top.show:hover{transform:translateY(-4px) scale(1.05);
+  box-shadow:0 18px 38px rgba(109,92,255,.55),0 0 22px rgba(0,212,255,.4)}
+.to-top:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.to-top-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.to-top-ring circle{fill:none;stroke-width:3}
+.to-top-track{stroke:rgba(255,255,255,.28)}
+.to-top-bar{stroke:#fff;stroke-linecap:round;
+  stroke-dasharray:163.36;stroke-dashoffset:163.36}
+.to-top i{position:relative;z-index:1}
+@media(max-width:560px){.to-top{width:50px;height:50px;left:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){
+  .scroll-progress span,.section-head h2::after,.cert-card::before{animation:none}
+  .section-head h2::after{transition:none}
+}

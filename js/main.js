@@ -61,6 +61,8 @@
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
           io.unobserve(entry.target);
+          /* clear stagger delay so card hover lift is instant afterwards */
+          setTimeout(function () { entry.target.style.transitionDelay = ""; }, 1400);
         }
       });
     }, { threshold: 0.14 });
@@ -922,6 +924,40 @@
     }
   }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+/* ===== v81: scroll progress bar + floating back-to-top ring ===== */
+(function () {
+  "use strict";
+  function init() {
+    var bar = document.getElementById("scrollProgress");
+    var toTop = document.getElementById("toTop");
+    var ring = document.getElementById("toTopBar");
+    if (!bar && !toTop) return;
+    var CIRC = 163.36; /* 2 * pi * r(26) */
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.scrollY || doc.scrollTop || 0;
+      var pct = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+      if (bar) bar.style.width = (pct * 100).toFixed(2) + "%";
+      if (ring) ring.style.strokeDashoffset = (CIRC * (1 - pct)).toFixed(2);
+      if (toTop) toTop.classList.toggle("show", y > 600);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
