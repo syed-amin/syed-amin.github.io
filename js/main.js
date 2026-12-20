@@ -612,3 +612,201 @@
       if (e.key === "Escape" && !panel.hidden) { setOpen(false); pill.focus(); }
     });
   })();
+
+/* ===== v67: AI chat assistant (Pollinations free API, no login) ===== */
+(function () {
+  "use strict";
+  function init() {
+    var btn = document.getElementById("aiBtn");
+    var panel = document.getElementById("aiChatPanel");
+    var closeBtn = document.getElementById("aiClose");
+    var form = document.getElementById("aiForm");
+    var input = document.getElementById("aiInput");
+    var sendBtn = document.getElementById("aiSend");
+    var box = document.getElementById("aiMessages");
+    var chips = document.getElementById("aiChips");
+    if (!btn || !panel || !form || !input || !box) return;
+
+    var SYSTEM = "You are the friendly AI assistant on Syed Amin Hussain's portfolio website. " +
+      "Always reply in the same language and script the visitor uses: Bangla script if they write Bangla, " +
+      "Roman Bangla (Banglish) if they write Roman Bangla, English if they write English. " +
+      "You may also answer general questions helpfully, like a general AI assistant. Keep answers concise and warm. " +
+      "Facts about Syed Amin Hussain: Inventory Executive at Imperium Cable (HT Wires and Cables), USA, since April 2026; " +
+      "previously Digital Marketing Specialist at LINK PULLER (2022-2024); SEO certified by Semrush and HubSpot; " +
+      "BSc in Computer Science & Engineering from Metropolitan University; based in Sylhet, Bangladesh; " +
+      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include Mobile Bazar BD, Shoe Bazar BD and Food Bazar BD " +
+      "e-commerce websites; web development is an extra skill he learned through courses, not his main profession. " +
+      "Do not invent facts about him beyond these. For hiring or work inquiries, direct visitors to WhatsApp (+8801642922444), " +
+      "email (sahsipon@gmail.com) or the contact form on this site.";
+
+    var history = []; /* {role, content} user/assistant turns, in memory only */
+    var greeted = false;
+    var busy = false;
+
+    function scrollDown() { box.scrollTop = box.scrollHeight; }
+
+    function renderText(el, text) {
+      /* Minimal safe formatting: **bold** only, everything else plain text */
+      var parts = String(text).split(/\*\*([^*]+)\*\*/g);
+      parts.forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2 === 1) {
+          var b = document.createElement("strong");
+          b.textContent = part;
+          el.appendChild(b);
+        } else {
+          el.appendChild(document.createTextNode(part));
+        }
+      });
+    }
+
+    function addMsg(text, who, isErr) {
+      var el = document.createElement("div");
+      el.className = "ai-msg " + who + (isErr ? " err" : "");
+      renderText(el, text);
+      box.appendChild(el);
+      scrollDown();
+      return el;
+    }
+
+    function addTyping() {
+      var el = document.createElement("div");
+      el.className = "ai-msg bot ai-typing";
+      el.setAttribute("aria-label", "AI is typing");
+      el.innerHTML = "<i></i><i></i><i></i>";
+      box.appendChild(el);
+      scrollDown();
+      return el;
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        panel.classList.remove("open");
+        void panel.offsetWidth; /* restart pop animation */
+        panel.classList.add("open");
+        if (!greeted) {
+          greeted = true;
+          addMsg("Assalamu alaikum! \u{1F44B} I'm Syed Amin's AI assistant. Ask me anything about him, his services or projects \u2014 Bangla or English.\n\n\u0986\u09B8\u09B8\u09BE\u09B2\u09BE\u09AE\u09C1 \u0986\u09B2\u09BE\u0987\u0995\u09C1\u09AE! \u0986\u09AE\u09BF \u09B8\u09BF\u09AF\u09BC\u09C7\u09A6 \u0986\u09AE\u09BF\u09A8\u09C7\u09B0 AI \u0985\u09CD\u09AF\u09BE\u09B8\u09BF\u09B8\u09CD\u099F\u09CD\u09AF\u09BE\u09A8\u09CD\u099F\u0964 \u09AC\u09BE\u0982\u09B2\u09BE \u09AC\u09BE English\u2014\u09AF\u09C7\u0995\u09CB\u09A8\u09CB \u09AD\u09BE\u09B7\u09BE\u09AF\u09BC \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \u0995\u09B0\u09C1\u09A8\u0964", "bot");
+        }
+        if (window.innerWidth > 640) input.focus();
+      } else {
+        btn.focus();
+      }
+    }
+
+    btn.addEventListener("click", function () { setOpen(panel.hidden); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) setOpen(false);
+    });
+    /* Deliberately no outside-click close, so typing is never interrupted */
+
+    function fetchWithTimeout(url, opts, ms) {
+      if (typeof AbortController === "undefined") return fetch(url, opts);
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, ms);
+      opts = opts || {};
+      opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function (r) {
+        clearTimeout(timer);
+        return r;
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+    }
+
+    function cleanReply(text) {
+      if (!text) return "";
+      var t = String(text).trim();
+      if (!t) return "";
+      if (/free limit reached|rate.?limit|too many requests/i.test(t)) return "";
+      if (t.charAt(0) === "{") {
+        try {
+          var j = JSON.parse(t);
+          if (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) {
+            return String(j.choices[0].message.content).trim();
+          }
+          return ""; /* JSON error payload, not a reply */
+        } catch (e) { /* plain text that starts with {, keep it */ }
+      }
+      return t;
+    }
+
+    function askAI() {
+      var messages = [{ role: "system", content: SYSTEM }].concat(history.slice(-10));
+      return fetchWithTimeout("https://text.pollinations.ai/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: messages, model: "openai-fast" })
+      }, 60000).then(function (r) { return r.text(); }).then(function (text) {
+        var reply = cleanReply(text);
+        if (reply) return reply;
+        throw new Error("empty");
+      }).catch(function () {
+        /* Fallback: GET endpoint with a compact transcript */
+        var transcript = SYSTEM + "\n\nConversation so far:\n" + history.slice(-6).map(function (m) {
+          return (m.role === "user" ? "Visitor: " : "Assistant: ") + m.content;
+        }).join("\n") + "\nAssistant:";
+        if (transcript.length > 3500) transcript = transcript.slice(transcript.length - 3500);
+        return fetchWithTimeout(
+          "https://text.pollinations.ai/" + encodeURIComponent(transcript) +
+          "?model=openai-fast&seed=" + Math.floor(Math.random() * 1000000),
+          {}, 60000
+        ).then(function (r) { return r.text(); }).then(function (text) {
+          var reply = cleanReply(text);
+          if (reply) return reply;
+          throw new Error("empty");
+        });
+      });
+    }
+
+    function send(text) {
+      text = String(text || "").trim();
+      if (!text || busy) return;
+      busy = true;
+      sendBtn.disabled = true;
+      addMsg(text, "user");
+      history.push({ role: "user", content: text });
+      if (chips) chips.style.display = "none";
+      var typing = addTyping();
+      askAI().catch(function () {
+        /* Anonymous tier can rate-limit briefly: wait, then retry once */
+        return new Promise(function (resolve) { setTimeout(resolve, 16000); }).then(askAI);
+      }).then(function (reply) {
+        typing.remove();
+        addMsg(reply, "bot");
+        history.push({ role: "assistant", content: reply });
+      }).catch(function () {
+        typing.remove();
+        history.pop(); /* let the visitor retry the same question */
+        addMsg("Sorry, the AI is not responding right now \u{1F64F} Please wait a few seconds and try again \u2014 or message Syed Amin directly on WhatsApp: +8801642922444.\n\n\u09A6\u09C1\u0983\u0996\u09BF\u09A4, AI \u098F\u0996\u09A8 \u09B8\u09BE\u09DC\u09BE \u09A6\u09BF\u099A\u09CD\u099B\u09C7 \u09A8\u09BE\u0964 \u0995\u09BF\u099B\u09C1\u0995\u09CD\u09B7\u09A3 \u09AA\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964", "bot", true);
+      }).then(function () {
+        busy = false;
+        sendBtn.disabled = false;
+        if (window.innerWidth > 640) input.focus();
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value;
+      input.value = "";
+      send(v);
+    });
+    if (chips) {
+      chips.querySelectorAll("button").forEach(function (chip) {
+        chip.addEventListener("click", function () { send(chip.textContent); });
+      });
+    }
+  }
+
+  /* main.js loads before the chat markup, so wait for the DOM */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

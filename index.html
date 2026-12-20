@@ -30,14 +30,14 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/profile-solid.svg?v=66" type="image/svg+xml">
+  <link rel="icon" href="img/profile-solid.svg?v=67" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=66">
-  <link rel="stylesheet" href="css/games.css?v=66">
+  <link rel="stylesheet" href="css/style.css?v=67">
+  <link rel="stylesheet" href="css/games.css?v=67">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -101,7 +101,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=66" alt="Portrait of Syed Amin Hussain">
+          <img src="img/profile-solid.svg?v=67" alt="Portrait of Syed Amin Hussain">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -125,7 +125,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=66" alt="Syed Amin Hussain">
+          <img src="img/profile-right.svg?v=67" alt="Syed Amin Hussain">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -554,8 +554,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=66"></script>
-  <script src="js/main.js?v=66"></script>
+  <script src="js/three-scene.js?v=67"></script>
+  <script src="js/main.js?v=67"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -569,11 +569,35 @@
       <img id="certImg" alt="Certificate">
     </div>
   </div>
-  <script src="js/games.js?v=66" defer></script>
+  <script src="js/games.js?v=67" defer></script>
   <div id="gamesOverlay" hidden></div>
   <a class="whatsapp-btn" href="https://wa.me/8801642922444?text=Hello%20Syed%20Amin%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
+  <button class="ai-btn" id="aiBtn" type="button" aria-label="Ask AI assistant" aria-expanded="false" aria-controls="aiChatPanel">
+    <i class="fa-solid fa-robot"></i><span class="ai-btn-dot" aria-hidden="true"></span>
+  </button>
+  <section class="ai-panel" id="aiChatPanel" role="dialog" aria-label="Syed Amin AI Assistant" hidden>
+    <div class="ai-head">
+      <span class="ai-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+      <div class="ai-head-text">
+        <strong>Syed Amin AI Assistant</strong>
+        <small><span class="ai-online" aria-hidden="true"></span>Online &middot; Bangla / English</small>
+      </div>
+      <button class="ai-close" id="aiClose" type="button" aria-label="Close AI chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+    <div class="ai-chips" id="aiChips">
+      <button type="button">Who is Syed Amin?</button>
+      <button type="button">&#2468;&#2507;&#2478;&#2494;&#2480; &#2488;&#2494;&#2480;&#2509;&#2477;&#2495;&#2488; &#2453;&#2496; &#2453;&#2496;?</button>
+      <button type="button">How can I hire him?</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input id="aiInput" type="text" autocomplete="off" maxlength="1000"
+        placeholder="Ask anything&hellip; / &#2479;&#2503;&#2453;&#2507;&#2472;&#2507; &#2476;&#2482;&#2497;&#2472;" aria-label="Type your message">
+      <button class="ai-send" id="aiSend" type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
