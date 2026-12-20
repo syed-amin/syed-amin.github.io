@@ -1355,3 +1355,6 @@ html[data-theme="light"] .reviews-grid .review-card::after{background:radial-gra
   .reviews-grid .review-card::before,.reviews-grid .review-card::after,
   .rev-progress span{animation:none}
 }
+
+/* v66 remove outer review blobs, keep inner animation */
+.reviews-slider::before,.reviews-slider::after{display:none!important}
