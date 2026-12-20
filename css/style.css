@@ -1085,3 +1085,113 @@ html[data-theme="light"] .visitor-panel::after{background:#f6f8ff}
   @keyframes visitorPopLeft{from{opacity:0;transform:translateY(10px) scale(.96)}
     to{opacity:1;transform:translateY(0) scale(1)}}
 }
+
+/* ===== v62 Whole-site spacing: compact professional rhythm =====
+   Owner: wherever the site took too much space, adjust it.
+   Hero stays grand; photo/floating cards untouched. */
+/* Hero: trim excess only */
+.hero{padding:8.5rem 0 3rem;min-height:92vh;gap:2.8rem}
+.hero-desc{margin:1rem 0 1.5rem}
+.hero-actions{margin-bottom:1.7rem}
+/* Stats */
+.stats{gap:1.2rem;margin-bottom:0}
+.stat{padding:1.6rem 1rem}
+/* All sections */
+.section{padding:3.4rem 0 .8rem}
+.section-head{margin-bottom:2rem}
+.section-head h2{margin-top:.45rem}
+/* About */
+.about-grid{gap:2.6rem}
+.about-text p{margin-bottom:.9rem}
+.info-list{gap:.85rem;margin:1.3rem 0 1.6rem}
+/* Skills + Services */
+.skills-grid,.services-grid{gap:1.2rem}
+.skill-card{padding:1.6rem 1.4rem}
+.service-card{padding:1.6rem 1.4rem}
+.skill-card>i,.service-card>i{width:52px;height:52px;margin-bottom:1rem}
+.skill-card p,.service-card p{margin-bottom:1rem}
+.extra-skills{margin-top:1.6rem}
+/* Experience / Education */
+.timeline-grid{gap:2.6rem}
+.timeline-title{margin-bottom:1.3rem}
+.t-item{padding:1.25rem 1.4rem;margin-bottom:1.1rem}
+.cert-btns{margin-top:.8rem}
+/* CV */
+.cv-options{gap:1.2rem}
+.cv-option{padding:1.8rem 1.4rem}
+.cv-option i{width:56px;height:56px;margin-bottom:.4rem}
+/* Projects */
+#projects{padding-bottom:.6rem}
+.filters{margin-bottom:1.8rem}
+.projects-grid{gap:1.25rem}
+.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:200px}
+.project-body{padding:1.25rem 1.4rem 1.4rem}
+.project-body p{margin-bottom:.85rem}
+.see-more-row{margin-top:1.4rem}
+/* Reviews (already compact; tiny trim) */
+#reviews{padding:2.2rem 0 .5rem}
+/* Contact */
+#contact{padding-top:2.4rem}
+#contact .section-head{margin-bottom:1.9rem}
+.contact-grid{gap:2.4rem;padding-bottom:2.2rem}
+.contact-item{padding:1rem 1.15rem;margin-bottom:.8rem}
+.contact-info .socials{margin-top:1.2rem}
+.contact-form{padding:1.6rem}
+.contact-form input,.contact-form textarea{padding:.85rem 1rem;margin-bottom:.8rem}
+/* Footer */
+.footer-inner{gap:1.2rem;padding:1.3rem 0}
+/* TV / very large: keep grand but not bloated */
+@media(min-width:1800px){
+  .hero{padding:9rem 0 3.5rem}
+  .section{padding:4.2rem 0 1rem}
+  .section-head{margin-bottom:2.4rem}
+}
+/* Laptop */
+@media(min-width:1025px) and (max-width:1399px){
+  .hero{gap:2.4rem;padding-top:8rem}
+}
+/* Tablet */
+@media(min-width:641px) and (max-width:1024px){
+  .hero{padding:7.5rem 0 2.5rem;gap:2.2rem;min-height:auto}
+  .section{padding:3rem 0 .7rem}
+  .section-head{margin-bottom:1.8rem}
+  .about-grid,.timeline-grid,.contact-grid{gap:2rem}
+  #reviews{padding:2rem 0 .5rem}
+  #contact{padding-top:2.2rem}
+}
+/* Mobile */
+@media(max-width:640px){
+  .hero{padding:6.8rem 0 2.2rem;gap:2rem;min-height:auto}
+  .hero-desc{margin:.9rem auto 1.3rem}
+  .hero-actions{margin-bottom:1.4rem}
+  .stats{gap:.7rem;margin-bottom:0}
+  .stat{padding:1rem .6rem}
+  .stat strong{font-size:clamp(2rem,9vw,2.6rem)}
+  .section{padding:2.6rem 0 .6rem}
+  .section-head{margin-bottom:1.6rem}
+  .about-grid,.timeline-grid,.contact-grid{gap:1.6rem}
+  .info-list{margin:1.1rem 0 1.4rem}
+  .skills-grid,.services-grid,.projects-grid{gap:1rem}
+  .skill-card,.service-card{padding:1.4rem 1.2rem}
+  .extra-skills{margin-top:1.3rem}
+  .timeline-title{margin-bottom:1.1rem}
+  .t-item{padding:1.1rem 1.2rem;margin-bottom:.9rem}
+  .cv-options{gap:1rem}
+  .cv-option{padding:1.5rem 1.1rem}
+  .filters{gap:.55rem;margin-bottom:1.4rem}
+  .project-thumb,.shop-visual,.thesis-visual,.games-visual{height:185px}
+  .project-body{padding:1.1rem 1.2rem 1.25rem}
+  .see-more-row{margin-top:1.2rem}
+  #reviews{padding:1.8rem 0 .4rem}
+  #contact{padding-top:2rem}
+  #contact .section-head{margin-bottom:1.6rem}
+  .contact-grid{padding-bottom:1.6rem}
+  .contact-form{padding:1.25rem}
+  .footer-inner{gap:.9rem;padding:1.1rem 0}
+}
+@media(max-width:380px){
+  .hero{padding-top:6.4rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero{min-height:auto;padding-top:6rem;padding-bottom:2rem}
+}
