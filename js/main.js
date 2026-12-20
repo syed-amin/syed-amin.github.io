@@ -1030,3 +1030,33 @@
   }, true);
   paint();
 })();
+
+/* Copy email buttons */
+(function(){
+  function toast(msg){var t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600);}
+  function fallback(text){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();}
+  document.querySelectorAll("[data-copy-email]").forEach(function(btn){
+    btn.addEventListener("click",function(e){
+      e.preventDefault();e.stopPropagation();
+      var email=btn.getAttribute("data-copy-email");
+      function done(){btn.classList.add("copied");btn.innerHTML='<i class="fa-solid fa-check"></i>';toast("Email copied");setTimeout(function(){btn.classList.remove("copied");btn.innerHTML='<i class="fa-regular fa-copy"></i>'},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,function(){fallback(email);done();});}
+      else{fallback(email);done();}
+    });
+  });
+})();
+
+/* Copy email buttons */
+(function(){
+  function toast(msg){var t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600);}
+  function fallback(text){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();}
+  document.querySelectorAll("[data-copy-email]").forEach(function(btn){
+    btn.addEventListener("click",function(e){
+      e.preventDefault();e.stopPropagation();
+      var email=btn.getAttribute("data-copy-email");
+      function done(){btn.classList.add("copied");btn.innerHTML='<i class="fa-solid fa-check"></i>';toast("Email copied");setTimeout(function(){btn.classList.remove("copied");btn.innerHTML='<i class="fa-regular fa-copy"></i>'},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,function(){fallback(email);done();});}
+      else{fallback(email);done();}
+    });
+  });
+})();

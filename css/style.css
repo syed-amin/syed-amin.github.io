@@ -1803,3 +1803,19 @@ html[data-theme="light"] .sound-toggle{color:#fff;
 #soundToggle.on{color:#7dd3fc!important;border-color:rgba(125,211,252,.5)!important}
 html[data-theme="light"] .to-top,html[data-theme="light"] #soundToggle{background:#eef2fb!important;color:#33415e!important}
 @media(max-width:560px){.to-top,#soundToggle{width:42px!important;height:42px!important}#soundToggle{left:68px!important}}
+
+/* v97 copy email button */
+.copy-email{margin-left:auto;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.85rem;transition:.2s}
+.copy-email:hover{color:var(--text);border-color:rgba(125,211,252,.55)}
+.copy-email.copied{color:#34d399;border-color:rgba(52,211,153,.6)}
+.info-list li{align-items:center}
+.contact-item span a{color:inherit;text-decoration:none}
+.contact-item span a:hover{text-decoration:underline}
+
+/* v97 copy email button */
+.copy-email{margin-left:auto;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.85rem;transition:.2s}
+.copy-email:hover{color:var(--text);border-color:rgba(125,211,252,.55)}
+.copy-email.copied{color:#34d399;border-color:rgba(52,211,153,.6)}
+.info-list li{align-items:center}
+.contact-item span a{color:inherit;text-decoration:none}
+.contact-item span a:hover{text-decoration:underline}
