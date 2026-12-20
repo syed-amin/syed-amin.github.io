@@ -1819,3 +1819,184 @@ html[data-theme="light"] .to-top,html[data-theme="light"] #soundToggle{backgroun
 .info-list li{align-items:center}
 .contact-item span a{color:inherit;text-decoration:none}
 .contact-item span a:hover{text-decoration:underline}
+
+/* ===== v98 Mobile polish: professionally organised phone layout =====
+   Owner: mobile version tidy/professional; floating boxes must not sit
+   over the hero image. Desktop untouched. */
+@media(max-width:640px){
+  html{scroll-padding-top:78px}
+  html,body{overflow-x:clip}
+  .container{width:calc(100% - 2.25rem)}
+
+  /* Nav: logo left, clock + theme + hamburger right, compact */
+  .nav{height:62px;gap:.5rem}
+  .logo{order:1;font-size:1.12rem}
+  .bd-widget{order:2;margin-left:auto;margin-right:.1rem}
+  .bd-time{font-size:.7rem}
+  .bd-sub{font-size:.55rem}
+  .theme-toggle{order:3;width:40px;height:40px;font-size:.9rem}
+  .nav-toggle{order:4;width:40px;height:40px;margin-left:0;border-radius:11px}
+  .nav-links{top:62px;padding:.4rem 1.125rem .7rem}
+  .nav-links a{padding:.8rem 0;font-size:.98rem;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-links li:last-child a{border-bottom:none}
+  html[data-theme="light"] .nav-links{background:rgba(255,255,255,.98)}
+  html[data-theme="light"] .nav-links a{border-bottom-color:rgba(15,23,42,.06)}
+
+  /* Hero: neat stack, photo clean, role chips in a tidy row below it */
+  .hero{gap:1.15rem;padding:calc(62px + 1.15rem) 0 1.1rem}
+  .hero .eyebrow{font-size:.66rem;letter-spacing:.15em}
+  .hero h1{font-size:clamp(1.95rem,9vw,2.4rem);margin:.45rem 0 .25rem}
+  .typed-line{font-size:1.02rem}
+  .hero-desc{font-size:.93rem;line-height:1.6;margin:.65rem auto 1rem;max-width:26rem}
+  .hero-actions{gap:.6rem;margin-bottom:.95rem}
+  .hero-actions .btn{min-height:48px;padding:.7rem .5rem;font-size:.92rem}
+  .hero .socials{gap:.65rem}
+  .hero .socials a{width:42px;height:42px}
+  .hero-photo{display:grid;grid-template-columns:auto auto;justify-content:center;
+    justify-items:center;align-items:center;gap:.55rem;width:100%;animation:none}
+  .photo-ring{grid-column:1/-1;width:min(232px,62vw,32svh);margin-bottom:.3rem}
+  .float-card{position:static;transform:none!important;animation:none;max-width:100%;
+    padding:.5rem .75rem;gap:.5rem;border-radius:14px}
+  .float-card i{width:30px;height:30px;border-radius:9px;font-size:.82rem;flex:none}
+  .float-card strong{font-size:.76rem;text-align:left}
+  .float-card small{font-size:.64rem;text-align:left}
+  .card-c{grid-column:1/-1}
+
+  /* Stats */
+  .stats{gap:.65rem;margin-top:.35rem}
+  .stat{padding:1rem .5rem;border-radius:16px}
+  .stat strong{font-size:clamp(1.65rem,8vw,2.15rem)}
+  .stat span{font-size:.78rem;line-height:1.35;display:block;margin-top:.15rem}
+
+  /* Sections + headings: consistent compact rhythm */
+  .section{padding:2.5rem 0 .55rem}
+  .section-head{margin-bottom:1.5rem}
+  .section-head .eyebrow{font-size:.68rem}
+  .section-head h2{font-size:clamp(1.55rem,6.6vw,1.95rem);margin-top:.45rem}
+
+  /* About */
+  .about-grid{gap:1.5rem}
+  .about-img{max-width:400px}
+  .about-img img{height:345px;border-radius:18px}
+  .about-badge{left:.85rem;bottom:.85rem;padding:.6rem .9rem;font-size:.88rem;border-radius:14px}
+  .about-text p{font-size:.96rem;line-height:1.72;margin-bottom:.95rem}
+  .about-text p:first-child{font-size:1rem}
+  .info-list{grid-template-columns:1fr 1fr;gap:.65rem;margin:1.15rem 0 .4rem}
+  .info-list li{padding:.75rem .85rem;border-radius:14px;gap:.6rem;min-width:0}
+  .info-list li:nth-child(1){order:1}
+  .info-list li:nth-child(3){order:2}
+  .info-list li:nth-child(2){order:3;grid-column:1/-1}
+  .info-list li:nth-child(4){order:4}
+  .info-list li:nth-child(5){order:5}
+  .info-list i{width:36px;height:36px;border-radius:10px;font-size:.9rem}
+  .info-list span{font-size:.87rem;overflow-wrap:anywhere}
+  .info-list .info-cv{grid-column:auto}
+  .info-list .info-cv .btn{min-height:54px;font-size:.9rem;border-radius:14px}
+  .copy-email{width:40px;height:40px}
+
+  /* Skills / services / tools */
+  .skills-grid,.services-grid{gap:.85rem}
+  .skill-card,.service-card{padding:1.3rem 1.15rem;border-radius:18px}
+  .skill-card h3{font-size:1.06rem}
+  .service-card h3{font-size:1.04rem}
+  .extra-skills{gap:.5rem;margin-top:1.15rem}
+  .chip{padding:.5rem .9rem;font-size:.85rem;min-height:40px;display:inline-flex;align-items:center}
+  .tools{margin-top:1.7rem}
+  .tool-badge{padding:.55rem .9rem;font-size:.85rem;min-height:42px}
+
+  /* Experience / education timeline */
+  .timeline-grid{gap:2.1rem}
+  .timeline-title{font-size:1.16rem;margin-bottom:1rem}
+  .timeline{padding-left:1.55rem}
+  .t-item{padding:1.05rem 1.1rem;margin-bottom:.85rem;border-radius:16px}
+  .t-item::before{left:-1.55rem;top:1.35rem}
+  .t-item h4{font-size:1.03rem}
+  .t-item p:last-child{font-size:.9rem;line-height:1.6}
+  .t-date{font-size:.74rem}
+
+  /* Certifications + CV */
+  .cert-grid{gap:.9rem}
+  .cert-card{padding:1.3rem 1.15rem;border-radius:18px}
+  .cert-card .btn{width:100%;justify-content:center;min-height:48px}
+  .cv-options{gap:.9rem}
+  .cv-option{padding:1.4rem 1.1rem;border-radius:18px}
+  .cv-option i{width:54px;height:54px;border-radius:16px;font-size:1.35rem}
+  .cv-option strong{font-size:1.16rem}
+
+  /* Projects */
+  .filters{gap:.5rem;margin-bottom:1.25rem}
+  .filter-btn{padding:.55rem 1.05rem;font-size:.88rem;min-height:42px}
+  .projects-grid{gap:.95rem}
+  .project-card{border-radius:18px}
+  .project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:178px}
+  .project-body{padding:1.05rem 1.1rem 1.15rem}
+  .project-body h3{font-size:1.04rem}
+  .project-body p{font-size:.9rem;line-height:1.58}
+  .see-more-row{margin-top:1.15rem}
+  .see-more-row .btn{min-height:48px;padding:.7rem 2rem}
+
+  /* Reviews */
+  .reviews-grid .review-card{padding:1.2rem 1.05rem 1rem;border-radius:18px}
+  .reviews-grid .review-card>p{font-size:.94rem;line-height:1.58}
+  .reviews-grid .reviewer img{width:42px;height:42px}
+  .rev-dots{gap:.45rem}
+  .rev-dots button{width:10px;height:10px}
+
+  /* Contact */
+  .contact-grid{gap:1.35rem;padding-bottom:1.5rem}
+  .contact-item{padding:.9rem 1rem;border-radius:15px;gap:.85rem;margin-bottom:.75rem}
+  .contact-item i{width:44px;height:44px;border-radius:12px;font-size:1rem}
+  .contact-item span{font-size:.92rem;overflow-wrap:anywhere}
+  .contact-info .socials{margin-top:1.15rem;justify-content:flex-start}
+  .contact-info .socials a{width:42px;height:42px}
+  .contact-form{padding:1.15rem;border-radius:18px}
+  .contact-form input,.contact-form textarea{font-size:16px;padding:.85rem .95rem;
+    border-radius:12px;margin-bottom:.8rem}
+  .contact-form .btn{width:100%;justify-content:center;min-height:50px}
+  .ai-form input{font-size:16px}
+
+  /* Footer + visitor pill: clear of floating buttons */
+  .footer-inner{flex-direction:column;text-align:center;justify-content:center;
+    gap:.85rem;padding:1.25rem 0 calc(5.6rem + env(safe-area-inset-bottom))}
+  .footer p{font-size:.87rem}
+  .visitor-pill{min-height:42px}
+
+  /* Floating buttons: tidy corners, safe-area aware */
+  .whatsapp-btn{width:52px;height:52px;right:16px;
+    bottom:calc(16px + env(safe-area-inset-bottom));font-size:1.5rem}
+  .ai-btn{width:52px;height:52px;right:16px;
+    bottom:calc(80px + env(safe-area-inset-bottom))}
+  .to-top{left:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  #soundToggle{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 2rem)}
+}
+
+/* Small phones */
+@media(max-width:420px){
+  .container{width:calc(100% - 1.75rem)}
+  .logo{font-size:1.05rem}
+  .bd-time{font-size:.66rem}
+  .bd-sub{font-size:.52rem}
+  .hero{gap:1rem;padding-top:calc(62px + .95rem)}
+  .hero h1{font-size:clamp(1.8rem,8.6vw,2.1rem)}
+  .typed-line{font-size:.98rem}
+  .hero-desc{font-size:.9rem}
+  .hero-actions .btn{font-size:.88rem;padding:.65rem .35rem}
+  .photo-ring{width:min(214px,63vw,30svh)}
+  .float-card{padding:.45rem .65rem}
+  .float-card small{display:none}
+  .float-card strong{font-size:.74rem}
+  .stat span{font-size:.74rem}
+  .section{padding:2.2rem 0 .5rem}
+  .section-head h2{font-size:1.5rem}
+  .about-img img{height:315px}
+  .info-list li{padding:.7rem .75rem}
+  .info-list span{font-size:.83rem}
+  .info-list i{width:33px;height:33px}
+  .skill-card,.service-card,.cert-card{padding:1.15rem 1rem}
+  .project-card img,.project-thumb,.shop-visual,.thesis-visual,.games-visual{height:165px}
+  .filter-btn{padding:.5rem .9rem;font-size:.85rem}
+  .timeline{padding-left:1.4rem}
+  .t-item::before{left:-1.4rem}
+  .contact-form{padding:1rem}
+}
