@@ -1195,3 +1195,7 @@ html[data-theme="light"] .visitor-panel::after{background:#f6f8ff}
 @media(max-height:500px) and (orientation:landscape){
   .hero{min-height:auto;padding-top:6rem;padding-bottom:2rem}
 }
+
+/* v63 toast fully hidden when not showing */
+.toast{visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,220%)}
+.toast.show{visibility:visible;opacity:1;transform:translate(-50%,0)}
