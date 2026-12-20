@@ -1613,3 +1613,10 @@ html[data-theme="light"] .info-list li{background:linear-gradient(160deg,rgba(12
   .about-img img{height:380px}
   .info-list{grid-template-columns:1fr}
 }
+
+/* v84 About photo stretches to text column height */
+@media(min-width:861px){
+  .about-grid{align-items:stretch}
+  .about-img{max-width:none;justify-self:stretch;height:100%}
+  .about-img img{height:100%;min-height:560px}
+}
