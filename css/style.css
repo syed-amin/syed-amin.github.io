@@ -879,3 +879,115 @@ html[data-theme="light"] #loader{background:#f6f8ff}
 @media(max-width:1120px){.bd-widget{display:none}}
 @media(max-width:860px){.bd-widget{display:flex}}
 @media(max-width:640px){.nav{gap:.55rem}}
+
+/* ===== v58: nav tidy, testimonials+, project thumbs + see more ===== */
+/* 6+2 Nav back to previous compact style, small one-line Hire Me pill */
+.nav{gap:1.15rem}
+.logo{flex:none;white-space:nowrap}
+.nav-links{gap:1.35rem}
+.nav-cta{flex:0 0 auto;width:auto;height:auto;white-space:nowrap;line-height:1;
+  padding:.48rem 1.05rem;font-size:.85rem;border-radius:999px;
+  box-shadow:0 8px 20px rgba(109,92,255,.32)}
+.nav-cta:hover{transform:translateY(-2px)}
+.bd-widget{flex:none}
+@media(max-width:860px){.nav-cta{display:none}}
+
+/* 5 Project thumbnails: consistent height, richer gradients, shine + zoom */
+.project-card{display:flex;flex-direction:column}
+.project-body{flex:1;display:flex;flex-direction:column}
+.project-body p{flex:1}
+.project-body a,.project-body .btn{align-self:flex-start}
+.project-thumb,.shop-visual,.thesis-visual,.games-visual{
+  height:220px;flex:none;position:relative;overflow:hidden}
+.project-thumb img{width:100%;height:100%;object-fit:cover;
+  transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+.project-thumb::after{content:"";position:absolute;inset:auto 0 0;height:55%;
+  background:linear-gradient(to top,rgba(7,11,22,.45),transparent);pointer-events:none}
+.project-card:hover .project-thumb img{transform:scale(1.1) rotate(.6deg)}
+.project-thumb::before,.shop-visual::before,.thesis-visual::before,.games-visual::before{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:3;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-18deg);transition:left .7s ease}
+.project-card:hover .project-thumb::before,.project-card:hover .shop-visual::before,
+.project-card:hover .thesis-visual::before,.project-card:hover .games-visual::before{left:125%}
+.shop-mobile{background:radial-gradient(320px 200px at 15% 0%,rgba(236,72,153,.55),transparent 60%),
+  linear-gradient(135deg,#4f46e5,#06b6d4)}
+.shop-shoe{background:radial-gradient(320px 200px at 85% 0%,rgba(163,230,53,.4),transparent 60%),
+  linear-gradient(135deg,#0f172a,#3f6212)}
+.shop-food{background:radial-gradient(320px 200px at 15% 0%,rgba(245,158,11,.55),transparent 60%),
+  linear-gradient(135deg,#ea580c,#dc2626)}
+.thesis-visual{background:radial-gradient(320px 200px at 20% 10%,rgba(46,229,157,.4),transparent 60%),
+  radial-gradient(300px 200px at 85% 90%,rgba(0,212,255,.35),transparent 60%),
+  linear-gradient(150deg,#06281c,#0a0f22)}
+.thesis-visual i{font-size:3.1rem}
+.thesis-visual strong{font-size:2.4rem}
+.games-visual{height:220px}
+/* fix Bazar mockup text truncation (global .shop-visual span rule was blowing it up) */
+.shop-visual span{font-size:inherit;animation:none;filter:none}
+.shop-visual .mock-url{font-size:.62rem;white-space:nowrap;overflow:visible;text-overflow:clip}
+.shop-visual .mock-tile{font-size:1.15rem}
+.mock-frame{width:min(320px,94%);position:relative;z-index:2}
+.mock-hero strong{white-space:nowrap;font-size:.92rem}
+.mock-hero small{white-space:nowrap}
+/* See more: left-aligned under grid */
+.see-more-row{display:flex;justify-content:flex-start;margin-top:1.9rem}
+.see-more-btn{padding:.65rem 1.5rem;font-size:.92rem}
+.see-more-btn i{transition:transform .3s}
+.see-more-btn:hover i{transform:translateY(2px)}
+.project-card.pop-in{animation:cardPop .55s cubic-bezier(.22,.61,.36,1) both}
+@keyframes cardPop{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+
+/* 4 Testimonials: gradient glow border, animated quote, fade-up, progress */
+.reviews-slider{max-width:860px}
+.reviews-viewport{overflow:hidden;border-radius:24px;touch-action:pan-y;cursor:grab}
+.reviews-viewport:active{cursor:grabbing}
+.reviews-grid{transition:transform .75s cubic-bezier(.22,.61,.36,1)}
+.reviews-grid .review-card{position:relative;overflow:hidden;border-radius:24px;
+  border:1px solid transparent;
+  background:linear-gradient(160deg,rgba(18,26,48,.96),rgba(10,15,30,.96)) padding-box,
+             linear-gradient(135deg,#6d5cff,#00d4ff 55%,#ff5ca8) border-box;
+  box-shadow:0 22px 55px rgba(0,0,0,.42),0 0 34px rgba(109,92,255,.20);
+  opacity:.55;transform:scale(.97);
+  transition:opacity .6s ease,transform .6s ease}
+.reviews-grid .review-card:hover{transform:scale(.97)}
+.reviews-grid .review-card.active{opacity:1;transform:scale(1)}
+.reviews-grid .review-card.active:hover{transform:scale(1)}
+html[data-theme="light"] .reviews-grid .review-card{
+  background:linear-gradient(160deg,#ffffff,#f2f5ff) padding-box,
+             linear-gradient(135deg,#6d5cff,#00d4ff 55%,#ff5ca8) border-box;
+  box-shadow:0 20px 46px rgba(80,70,200,.20),0 0 28px rgba(109,92,255,.16)}
+.quote-mark{position:absolute;top:.2rem;left:1.5rem;font-family:'Sora',serif;
+  font-size:5.2rem;line-height:1;font-weight:800;pointer-events:none;
+  background:linear-gradient(135deg,#6d5cff,#00d4ff,#ff5ca8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;
+  animation:quoteFloat 3.6s ease-in-out infinite}
+@keyframes quoteFloat{50%{transform:translateY(-8px) rotate(-3deg)}}
+.reviews-grid .stars{font-size:1.05rem}
+.reviews-grid .review-card>p{font-size:1.08rem;line-height:1.75}
+.reviews-grid .reviewer img{width:58px;height:58px;border:2px solid transparent;
+  background:linear-gradient(#0b1120,#0b1120) padding-box,var(--grad) border-box}
+.reviews-grid .review-card.active .stars{animation:revFadeUp .65s .05s both}
+.reviews-grid .review-card.active>p{animation:revFadeUp .65s .16s both}
+.reviews-grid .review-card.active .reviewer{animation:revFadeUp .65s .28s both}
+@keyframes revFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rev-arrow{width:48px;height:48px;box-shadow:0 10px 26px rgba(0,0,0,.32);
+  transition:transform .25s,background .25s,color .25s}
+.rev-arrow:hover{transform:scale(1.12)}
+.rev-progress{height:4px;border-radius:99px;background:rgba(154,167,194,.22);
+  margin:1.5rem auto 0;max-width:340px;overflow:hidden}
+.rev-progress span{display:block;height:100%;width:0;border-radius:99px;background:var(--grad)}
+.rev-progress span.run{animation-name:revProgress;animation-timing-function:linear;animation-fill-mode:forwards}
+.rev-progress span.paused{animation-play-state:paused}
+@keyframes revProgress{from{width:0}to{width:100%}}
+@media(max-width:560px){
+  .quote-mark{font-size:3.8rem;left:1rem}
+  .reviews-grid .review-card>p{font-size:1rem}
+  .project-thumb,.shop-visual,.thesis-visual,.games-visual{height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+  .quote-mark,.project-card.pop-in,
+  .reviews-grid .review-card.active .stars,
+  .reviews-grid .review-card.active>p,
+  .reviews-grid .review-card.active .reviewer{animation:none}
+  .rev-progress{display:none}
+}

@@ -111,22 +111,56 @@
     sections.forEach(function (s) { sio.observe(s); });
   }
 
-  /* Project filter */
+  /* Project filter + See more (show first 6, reveal the rest) */
   var filterBtns = document.querySelectorAll(".filter-btn");
-  var cards = document.querySelectorAll(".project-card");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
+  var seeMoreBtn = document.getElementById("seeMoreBtn");
+  var seeMoreLabel = document.getElementById("seeMoreLabel");
+  var seeMoreIcon = document.getElementById("seeMoreIcon");
+  var currentFilter = "all";
+  var projectsExpanded = false;
+  var PROJECT_LIMIT = 6;
+  function applyProjects(animateIn) {
+    var matching = cards.filter(function (card) {
+      var cat = card.getAttribute("data-cat");
+      return (currentFilter === "all" && cat !== "games") || cat === currentFilter;
+    });
+    cards.forEach(function (card) { card.classList.add("hide"); card.classList.remove("pop-in"); });
+    matching.forEach(function (card, i) {
+      if (projectsExpanded || i < PROJECT_LIMIT) {
+        card.classList.remove("hide");
+        card.classList.add("in");
+        card.style.transitionDelay = "0s";
+        if (animateIn && i >= PROJECT_LIMIT) {
+          void card.offsetWidth;
+          card.classList.add("pop-in");
+        }
+      }
+    });
+    if (seeMoreBtn) {
+      seeMoreBtn.style.display = matching.length > PROJECT_LIMIT ? "" : "none";
+      seeMoreBtn.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
+      if (seeMoreLabel) seeMoreLabel.textContent = projectsExpanded ? "See less" : "See more";
+      if (seeMoreIcon) seeMoreIcon.className =
+        "fa-solid " + (projectsExpanded ? "fa-chevron-up" : "fa-chevron-down");
+    }
+  }
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filterBtns.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
-      var f = btn.getAttribute("data-filter");
-      cards.forEach(function (card) {
-        var cat = card.getAttribute("data-cat");
-        var show = (f === "all" && cat !== "games") || cat === f;
-        card.classList.toggle("hide", !show);
-        if (show) card.classList.add("in");
-      });
+      currentFilter = btn.getAttribute("data-filter");
+      projectsExpanded = false;
+      applyProjects(false);
     });
   });
+  if (seeMoreBtn) {
+    seeMoreBtn.addEventListener("click", function () {
+      projectsExpanded = !projectsExpanded;
+      applyProjects(projectsExpanded);
+    });
+  }
+  applyProjects(false);
 
   /* Contact form -> direct email via FormSubmit AJAX (mailto fallback) */
   function showToast(msg) {
@@ -146,8 +180,7 @@
       var message = document.getElementById("cfMessage").value.trim();
       var status = document.getElementById("formStatus");
       var submitBtn = document.getElementById("cfSubmit");
-      var bn = document.documentElement.lang === "bn";
-      if (status) { status.textContent = bn ? "পাঠানো হচ্ছে…" : "Sending…"; status.className = "form-status"; }
+      if (status) { status.textContent = "Sending…"; status.className = "form-status"; }
       if (submitBtn) submitBtn.disabled = true;
       fetch("https://formsubmit.co/ajax/sahsipon@gmail.com", {
         method: "POST",
@@ -161,16 +194,14 @@
         return r.json();
       }).then(function () {
         if (status) {
-          status.textContent = bn ? "ধন্যবাদ! আপনার message পাঠানো হয়েছে।" : "Thank you! Your message has been sent.";
+          status.textContent = "Thank you! Your message has been sent.";
           status.className = "form-status ok";
         }
-        showToast(bn ? "Message পাঠানো হয়েছে ✓" : "Message sent ✓");
+        showToast("Message sent ✓");
         form.reset();
       }).catch(function () {
         if (status) {
-          status.textContent = bn
-            ? "সরাসরি পাঠানো যায়নি — আপনার email app খোলা হচ্ছে…"
-            : "Direct send failed — opening your email app instead…";
+          status.textContent = "Direct send failed — opening your email app instead…";
           status.className = "form-status err";
         }
         var body = message + "\n\n— " + name + " (" + email + ")";
@@ -423,12 +454,14 @@
     }
   }
 
-  /* 6 Testimonials slider */
+  /* Testimonials slider: slide+fade, progress bar, swipe */
   var track = document.getElementById("reviewsTrack");
   if (track) {
     var slides = track.children.length;
     var dotsWrap = document.getElementById("revDots");
+    var progress = document.getElementById("revProgress");
     var cur = 0, timer = null;
+    var AUTOPLAY_MS = 5000;
     for (var di = 0; di < slides; di++) {
       var dotBtn = document.createElement("button");
       dotBtn.type = "button";
@@ -436,16 +469,32 @@
       (function (n) { dotBtn.addEventListener("click", function () { go(n); restart(); }); })(di);
       if (dotsWrap) dotsWrap.appendChild(dotBtn);
     }
+    function runProgress() {
+      if (!progress || reducedMotion) return;
+      progress.classList.remove("run", "paused");
+      void progress.offsetWidth;
+      progress.style.animationDuration = AUTOPLAY_MS + "ms";
+      progress.classList.add("run");
+    }
     function go(n) {
       cur = (n + slides) % slides;
       track.style.transform = "translateX(-" + cur * 100 + "%)";
+      Array.prototype.forEach.call(track.children, function (card, i) {
+        card.classList.toggle("active", i === cur);
+      });
       if (dotsWrap) Array.prototype.forEach.call(dotsWrap.children, function (d, i) {
         d.classList.toggle("active", i === cur);
       });
     }
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (progress) progress.classList.add("paused");
+    }
     function restart() {
-      if (timer) clearInterval(timer);
-      if (!reducedMotion) timer = setInterval(function () { go(cur + 1); }, 5000);
+      stopAuto();
+      if (progress) progress.classList.remove("paused");
+      runProgress();
+      if (!reducedMotion) timer = setInterval(function () { go(cur + 1); runProgress(); }, AUTOPLAY_MS);
     }
     var prevBtn = document.querySelector(".rev-prev");
     var nextBtn = document.querySelector(".rev-next");
@@ -453,190 +502,21 @@
     if (nextBtn) nextBtn.addEventListener("click", function () { go(cur + 1); restart(); });
     var sliderEl = document.querySelector(".reviews-slider");
     if (sliderEl) {
-      sliderEl.addEventListener("pointerenter", function () { if (timer) clearInterval(timer); });
+      sliderEl.addEventListener("pointerenter", stopAuto);
       sliderEl.addEventListener("pointerleave", restart);
+      sliderEl.addEventListener("focusin", stopAuto);
+      sliderEl.addEventListener("focusout", restart);
+      var touchX = null;
+      sliderEl.addEventListener("pointerdown", function (e) { touchX = e.clientX; });
+      sliderEl.addEventListener("pointerup", function (e) {
+        if (touchX === null) return;
+        var dx = e.clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 42) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+      });
+      sliderEl.addEventListener("pointercancel", function () { touchX = null; });
     }
     go(0); restart();
-  }
-
-  /* 7 FAQ accordion */
-  document.querySelectorAll(".faq-item").forEach(function (item) {
-    var q = item.querySelector(".faq-q");
-    var a = item.querySelector(".faq-a");
-    if (!q || !a) return;
-    q.addEventListener("click", function () {
-      var open = item.classList.toggle("open");
-      q.setAttribute("aria-expanded", open ? "true" : "false");
-      a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
-    });
-  });
-
-  /* 8 Blog article reader */
-  var ARTICLES = {
-    seo: {
-      title: "5 SEO Basics Every Small Business Should Fix First",
-      body: "<p>Many small businesses spend on ads before fixing the free foundations that make Google trust their website. In my SEO work at LINK PULLER, these five fixes consistently came first.</p>" +
-        "<h3>1. Match search intent</h3><p>Each page should answer one clear question a customer actually searches. If the page does not match the intent behind the keyword, no amount of backlinks will save it.</p>" +
-        "<h3>2. Titles and meta descriptions</h3><p>Write a unique title with the main keyword near the front, and a meta description that earns the click. This is the first thing Google and visitors see.</p>" +
-        "<h3>3. Speed and mobile</h3><p>Most visitors come from phones. Compress images, avoid heavy scripts, and test with PageSpeed Insights until the page feels instant.</p>" +
-        "<h3>4. Internal links</h3><p>Link your important pages from your homepage and related articles with descriptive anchor text, so both visitors and crawlers find them easily.</p>" +
-        "<h3>5. Google Business Profile</h3><p>For a local business, a complete profile with photos, hours and reviews often brings more calls than the website itself.</p>" +
-        "<p>Fix these first, measure with Google Analytics and Search Console, then invest in content and quality backlinks.</p>"
-    },
-    inventory: {
-      title: "How Accurate Stock Counts Save a Warehouse Money",
-      body: "<p>Working with wire and cable inventory at Imperium Cable taught me a simple truth: small counting errors quietly become big money problems.</p>" +
-        "<h3>The hidden cost of wrong numbers</h3><p>When the system says 50 coils but the shelf holds 42, orders get promised that cannot ship. When it says 10 but there are really 60, cash sits frozen in dead stock.</p>" +
-        "<h3>Cycle counting beats yearly counting</h3><ul><li>Count a small section every day instead of everything once a year.</li><li>Count fast-moving items more often than slow ones.</li><li>Investigate every mismatch the same day, while the cause is still findable.</li></ul>" +
-        "<h3>Keep the system honest</h3><p>Record every movement the moment it happens — receiving, picking, returns — in tools like QuickBooks and structured Excel sheets. A count is only as good as the last transaction someone forgot to enter.</p>" +
-        "<p>Accurate stock means fewer emergency orders, happier customers, and reports management can actually trust.</p>"
-    },
-    marketing: {
-      title: "From Clicks to Customers: Reading Your Analytics",
-      body: "<p>Traffic reports look impressive, but clicks do not pay bills — customers do. Here is how I read Google Analytics with a business eye.</p>" +
-        "<h3>Start with conversions, not sessions</h3><p>Define what a customer action is — a call, a form submit, a purchase — and judge every channel by that, not by raw visits.</p>" +
-        "<h3>Find the pages that assist</h3><p>Some articles never sell directly but bring the visitors who later convert. Cutting them because they show no last-click sales is a classic mistake.</p>" +
-        "<h3>Watch behaviour, not just volume</h3><ul><li>Where do mobile visitors drop off?</li><li>Which landing pages hold attention longest?</li><li>What search terms bring buyers instead of browsers?</li></ul>" +
-        "<h3>Test one change at a time</h3><p>Change a headline or a call-to-action, measure for a fair period, and keep what works. Small, measured improvements compound faster than big guesses.</p>"
-    }
-  };
-  function articleModalEl(){return document.getElementById("articleModal");}
-  function closeArticle() {
-    var articleModal = articleModalEl();
-    if (!articleModal || articleModal.hidden) return;
-    articleModal.hidden = true;
-    document.body.style.overflow = "";
-  }
-  document.querySelectorAll("[data-article]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var art = ARTICLES[btn.getAttribute("data-article")];
-      var articleModal = articleModalEl();
-      if (!art || !articleModal) return;
-      document.getElementById("articleTitle").textContent = art.title;
-      document.getElementById("articleBody").innerHTML = art.body;
-      articleModal.hidden = false;
-      document.body.style.overflow = "hidden";
-    });
-  });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("[data-article-close]")) closeArticle();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeArticle();
-  });
-
-  /* 14 Bangla / English language switch */
-  var I18N = {
-    en: {
-      navHome: "Home", navAbout: "About", navSkills: "Skills", navServices: "Services",
-      navExperience: "Experience", navProjects: "Projects", navContact: "Contact",
-      hireMe: "Hire Me", heroEyebrow: "Available for new opportunities",
-      heroDesc: "Inventory Management professional and Digital Marketing Specialist — experienced in warehouse management, inventory control, order processing and data-driven reporting, plus SEO and digital strategies that grow brands online.",
-      viewCv: "View CV", myExperience: "My Experience",
-      aboutEyebrow: "About Me", skillsEyebrow: "My Skills", journeyEyebrow: "Journey",
-      projectsEyebrow: "Course & Extra Projects", reviewsEyebrow: "Reviews", contactEyebrow: "Contact",
-      servicesEyebrow: "Services", blogEyebrow: "Blog / Insights", faqEyebrow: "FAQ",
-      svcInvTitle: "Inventory Management",
-      svcInvText: "Stock control, warehouse inventory levels, order processing and accurate reporting with QuickBooks & Excel.",
-      svcSeoTitle: "SEO Services",
-      svcSeoText: "Keyword research, on-page & off-page SEO, guest posts and quality link building that grow Google visibility.",
-      svcDmTitle: "Digital Marketing",
-      svcDmText: "Data-driven campaigns and analytics with Google Analytics & SEMrush to grow your brand online.",
-      svcWebTitle: "Web Development",
-      svcWebText: "Clean, responsive websites with HTML, CSS & JavaScript — an extra skill I learned through courses.",
-      svcCta: "Get in touch", readMore: "Read more", sendMessage: "Send Message", visitors: "Visitors",
-      faq1q: "What services do you offer?",
-      faq1a: "Inventory management and stock control, SEO (on-page & off-page, guest posts, link building), digital marketing campaigns with analytics — plus responsive websites as an extra course skill.",
-      faq2q: "Where are you based? Do you work remotely?",
-      faq2a: "I am based in Sylhet, Bangladesh, and currently work as an Inventory Executive for Imperium Cable (HT Wires and Cables), USA. I am comfortable working remotely across time zones.",
-      faq3q: "What is your experience?",
-      faq3a: "Inventory Executive at Imperium Cable, USA since April 2026, and previously Digital Marketing Specialist at LINK PULLER (May 2022 – May 2024). I also hold SEO certifications from Semrush Academy and HubSpot Academy.",
-      faq4q: "Can I see or download your CV?",
-      faq4a: "Yes — use the View CV button to read the full CV on this website, or Download CV to save the PDF.",
-      faq5q: "How can I contact you?",
-      faq5a: "Email sahsipon@gmail.com, call or WhatsApp +880 1642-922444, or send a message with the contact form below. I usually reply within a day.",
-      faq6q: "Are you available for new opportunities?",
-      faq6a: "Yes, I am open to discussing suitable inventory, SEO and digital marketing opportunities. Send me a message and let's talk."
-    },
-    bn: {
-      navHome: "হোম", navAbout: "আমার সম্পর্কে", navSkills: "দক্ষতা", navServices: "সার্ভিস",
-      navExperience: "অভিজ্ঞতা", navProjects: "প্রজেক্ট", navContact: "যোগাযোগ",
-      hireMe: "হায়ার করুন", heroEyebrow: "নতুন সুযোগের জন্য প্রস্তুত",
-      heroDesc: "ইনভেন্টরি ম্যানেজমেন্ট পেশাদার ও ডিজিটাল মার্কেটিং স্পেশালিস্ট — ওয়্যারহাউস ম্যানেজমেন্ট, স্টক কন্ট্রোল, অর্ডার প্রসেসিং ও ডেটা-ভিত্তিক রিপোর্টিংয়ে অভিজ্ঞ, পাশাপাশি SEO ও ডিজিটাল কৌশলে ব্র্যান্ড বাড়াই অনলাইনে।",
-      viewCv: "CV দেখুন", myExperience: "আমার অভিজ্ঞতা",
-      aboutEyebrow: "আমার সম্পর্কে", skillsEyebrow: "আমার দক্ষতা", journeyEyebrow: "যাত্রা",
-      projectsEyebrow: "কোর্স ও অতিরিক্ত প্রজেক্ট", reviewsEyebrow: "রিভিউ", contactEyebrow: "যোগাযোগ",
-      servicesEyebrow: "সার্ভিস", blogEyebrow: "ব্লগ / ইনসাইট", faqEyebrow: "সাধারণ প্রশ্ন",
-      svcInvTitle: "ইনভেন্টরি ম্যানেজমেন্ট",
-      svcInvText: "QuickBooks ও Excel দিয়ে স্টক কন্ট্রোল, ওয়্যারহাউস ইনভেন্টরি, অর্ডার প্রসেসিং ও নির্ভুল রিপোর্টিং।",
-      svcSeoTitle: "SEO সার্ভিস",
-      svcSeoText: "কীওয়ার্ড রিসার্চ, অন-পেজ ও অফ-পেজ SEO, গেস্ট পোস্ট ও মানসম্মত লিংক বিল্ডিং — Google-এ দৃশ্যমানতা বাড়াতে।",
-      svcDmTitle: "ডিজিটাল মার্কেটিং",
-      svcDmText: "Google Analytics ও SEMrush দিয়ে ডেটা-ভিত্তিক ক্যাম্পেইন ও অ্যানালিটিক্স, আপনার ব্র্যান্ড বাড়াতে অনলাইনে।",
-      svcWebTitle: "ওয়েব ডেভেলপমেন্ট",
-      svcWebText: "HTML, CSS ও JavaScript দিয়ে পরিষ্কার, রেসপন্সিভ ওয়েবসাইট — কোর্স থেকে শেখা আমার অতিরিক্ত দক্ষতা।",
-      svcCta: "যোগাযোগ করুন", readMore: "আরও পড়ুন", sendMessage: "Message পাঠান", visitors: "ভিজিটর",
-      faq1q: "আপনি কী কী সার্ভিস দেন?",
-      faq1a: "ইনভেন্টরি ম্যানেজমেন্ট ও স্টক কন্ট্রোল, SEO (অন-পেজ ও অফ-পেজ, গেস্ট পোস্ট, লিংক বিল্ডিং), অ্যানালিটিক্সসহ ডিজিটাল মার্কেটিং ক্যাম্পেইন — আর অতিরিক্ত কোর্স-দক্ষতা হিসেবে রেসপন্সিভ ওয়েবসাইট।",
-      faq2q: "আপনি কোথায় থাকেন? রিমোট কাজ করেন?",
-      faq2a: "আমি সিলেট, বাংলাদেশে থাকি এবং বর্তমানে Imperium Cable (HT Wires and Cables), USA-তে Inventory Executive হিসেবে কাজ করছি। বিভিন্ন টাইম জোনে রিমোট কাজে আমি স্বচ্ছন্দ।",
-      faq3q: "আপনার অভিজ্ঞতা কী?",
-      faq3a: "এপ্রিল ২০২৬ থেকে Imperium Cable, USA-তে Inventory Executive, তার আগে LINK PULLER-এ Digital Marketing Specialist (মে ২০২২ – মে ২০২৪)। Semrush Academy ও HubSpot Academy থেকে SEO সার্টিফিকেশনও আছে।",
-      faq4q: "আপনার CV দেখা বা download করা যাবে?",
-      faq4a: "হ্যাঁ — View CV বাটনে এই ওয়েবসাইটেই পুরো CV পড়তে পারবেন, অথবা Download CV দিয়ে PDF সেভ করতে পারবেন।",
-      faq5q: "কীভাবে যোগাযোগ করব?",
-      faq5a: "Email: sahsipon@gmail.com, কল বা WhatsApp: +880 1642-922444, অথবা নিচের contact form-এ message পাঠান। সাধারণত এক দিনের মধ্যে উত্তর দিই।",
-      faq6q: "নতুন সুযোগের জন্য কি আপনি available?",
-      faq6a: "হ্যাঁ, উপযুক্ত ইনভেন্টরি, SEO ও ডিজিটাল মার্কেটিং সুযোগ নিয়ে আলোচনায় আমি আগ্রহী। Message পাঠান, কথা বলি।"
-    }
-  };
-  var I18N_HTML = {
-    en: {
-      aboutTitle: 'Operations mind, <span class="gradient-text">creative heart</span>',
-      skillsTitle: 'What I do <span class="gradient-text">best</span>',
-      journeyTitle: 'Experience &amp; <span class="gradient-text">Education</span>',
-      projectsTitle: 'Things I built <span class="gradient-text">while learning</span>',
-      reviewsTitle: 'What people <span class="gradient-text">say</span>',
-      contactTitle: 'Let\'s build something <span class="gradient-text">great together</span>',
-      servicesTitle: 'How I can <span class="gradient-text">help you</span>',
-      blogTitle: 'Thoughts &amp; <span class="gradient-text">tips</span>',
-      faqTitle: 'Common <span class="gradient-text">questions</span>'
-    },
-    bn: {
-      aboutTitle: 'অপারেশনের মন, <span class="gradient-text">সৃজনশীল হৃদয়</span>',
-      skillsTitle: 'আমি যা <span class="gradient-text">সবচেয়ে ভালো পারি</span>',
-      journeyTitle: 'অভিজ্ঞতা ও <span class="gradient-text">শিক্ষা</span>',
-      projectsTitle: 'শেখার সময় <span class="gradient-text">যা বানিয়েছি</span>',
-      reviewsTitle: 'মানুষ যা <span class="gradient-text">বলেন</span>',
-      contactTitle: 'চলুন একসাথে <span class="gradient-text">দারুণ কিছু বানাই</span>',
-      servicesTitle: 'আমি কীভাবে <span class="gradient-text">সাহায্য করতে পারি</span>',
-      blogTitle: 'ভাবনা ও <span class="gradient-text">টিপস</span>',
-      faqTitle: 'সাধারণ <span class="gradient-text">প্রশ্ন</span>'
-    }
-  };
-  var langBtn = document.getElementById("langToggle");
-  function applyLang(lang) {
-    var dict = I18N[lang] || I18N.en;
-    var htmlDict = I18N_HTML[lang] || I18N_HTML.en;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-html");
-      if (htmlDict[key]) el.innerHTML = htmlDict[key];
-    });
-    document.documentElement.lang = lang;
-    if (langBtn) langBtn.textContent = lang === "bn" ? "EN" : "বাং";
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-  }
-  var savedLang = "en";
-  try { savedLang = localStorage.getItem("lang") || "en"; } catch (e) {}
-  if (savedLang === "bn") applyLang("bn");
-  if (langBtn) {
-    langBtn.addEventListener("click", function () {
-      applyLang(document.documentElement.lang === "bn" ? "en" : "bn");
-    });
   }
 
 })();
