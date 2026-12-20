@@ -688,7 +688,7 @@
         panel.classList.add("open");
         if (!greeted) {
           greeted = true;
-          addMsg("Assalamu alaikum! \u{1F44B} I'm Syed Amin's AI assistant. Ask me anything about him, his services or projects \u2014 Bangla or English.\n\n\u0986\u09B8\u09B8\u09BE\u09B2\u09BE\u09AE\u09C1 \u0986\u09B2\u09BE\u0987\u0995\u09C1\u09AE! \u0986\u09AE\u09BF \u09B8\u09BF\u09AF\u09BC\u09C7\u09A6 \u0986\u09AE\u09BF\u09A8\u09C7\u09B0 AI \u0985\u09CD\u09AF\u09BE\u09B8\u09BF\u09B8\u09CD\u099F\u09CD\u09AF\u09BE\u09A8\u09CD\u099F\u0964 \u09AC\u09BE\u0982\u09B2\u09BE \u09AC\u09BE English\u2014\u09AF\u09C7\u0995\u09CB\u09A8\u09CB \u09AD\u09BE\u09B7\u09BE\u09AF\u09BC \u09AA\u09CD\u09B0\u09B6\u09CD\u09A8 \u0995\u09B0\u09C1\u09A8\u0964", "bot");
+          addMsg("Assalamu alaikum! I'm Syed Amin's AI assistant. Ask me anything about him, his services or projects.", "bot");
         }
         if (window.innerWidth > 640) input.focus();
       } else {
@@ -779,7 +779,7 @@
       }).catch(function () {
         typing.remove();
         history.pop(); /* let the visitor retry the same question */
-        addMsg("Sorry, the AI is not responding right now \u{1F64F} Please wait a few seconds and try again \u2014 or message Syed Amin directly on WhatsApp: +8801642922444.\n\n\u09A6\u09C1\u0983\u0996\u09BF\u09A4, AI \u098F\u0996\u09A8 \u09B8\u09BE\u09DC\u09BE \u09A6\u09BF\u099A\u09CD\u099B\u09C7 \u09A8\u09BE\u0964 \u0995\u09BF\u099B\u09C1\u0995\u09CD\u09B7\u09A3 \u09AA\u09B0\u09C7 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964", "bot", true);
+        addMsg("Sorry, the AI is not responding right now. Please wait a few seconds and try again, or message Syed Amin directly on WhatsApp: +8801642922444.", "bot", true);
       }).then(function () {
         busy = false;
         sendBtn.disabled = false;
