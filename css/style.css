@@ -1581,3 +1581,11 @@ html[data-theme="light"] .cert-validity{background:rgba(109,92,255,.08);
   .scroll-progress span,.section-head h2::after,.cert-card::before{animation:none}
   .section-head h2::after{transition:none}
 }
+
+/* v82 Experience/Education columns equal height, last box stretches */
+@media(min-width:861px){
+  .timeline-grid{align-items:stretch}
+  .timeline-grid>div{display:flex;flex-direction:column}
+  .timeline{flex:1;display:flex;flex-direction:column}
+  .timeline .t-item:last-child{flex:1}
+}
