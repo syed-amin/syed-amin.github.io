@@ -500,8 +500,9 @@
         "<h3>Test one change at a time</h3><p>Change a headline or a call-to-action, measure for a fair period, and keep what works. Small, measured improvements compound faster than big guesses.</p>"
     }
   };
-  var articleModal = document.getElementById("articleModal");
+  function articleModalEl(){return document.getElementById("articleModal");}
   function closeArticle() {
+    var articleModal = articleModalEl();
     if (!articleModal || articleModal.hidden) return;
     articleModal.hidden = true;
     document.body.style.overflow = "";
@@ -509,6 +510,7 @@
   document.querySelectorAll("[data-article]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var art = ARTICLES[btn.getAttribute("data-article")];
+      var articleModal = articleModalEl();
       if (!art || !articleModal) return;
       document.getElementById("articleTitle").textContent = art.title;
       document.getElementById("articleBody").innerHTML = art.body;
@@ -638,3 +640,13 @@
   }
 
 })();
+
+  /* Visitor counter */
+  (function(){
+    var el=document.getElementById("visitorNum");
+    if(!el) return;
+    fetch("https://api.countapi.xyz/hit/syedamin-portfolio/visits")
+      .then(function(r){return r.json();})
+      .then(function(d){ if(d&&d.value) el.textContent=d.value.toLocaleString(); })
+      .catch(function(){});
+  })();
