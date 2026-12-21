@@ -2471,3 +2471,44 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 @keyframes revSimpleNext{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes revSimplePrev{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 .reviews-viewport.is-flipping{box-shadow:none!important}
+
+/* ===== v131: chatbot solid stylish panel (no see-through) ===== */
+.ai-panel{
+  background:#0d152b;
+  border:1px solid rgba(0,212,255,.45);
+  border-radius:24px;
+  opacity:1;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  box-shadow:0 0 0 100vmax rgba(3,6,18,.62),0 30px 70px rgba(0,0,0,.6),0 18px 44px rgba(109,92,255,.35);
+  width:360px;height:520px;max-height:calc(100dvh - 182px);
+}
+.ai-messages{background:#0d152b;scrollbar-color:#2b3c66 transparent}
+.ai-msg.bot{background:#1b2747;border:1px solid #2b3c66;color:#eef3ff}
+.ai-chips{background:#0d152b}
+.ai-chips button{background:#16223f;border:1px solid #2e4470;color:#e8efff}
+.ai-form{background:#111b33;border-top:1px solid #24365e;padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}
+.ai-form input{background:#1a2745;border:1px solid #2e4470;color:#fff}
+.ai-form input::placeholder{color:#93a4c9}
+html[data-theme="light"] .ai-panel{background:#ffffff;border-color:rgba(109,92,255,.4);
+  box-shadow:0 0 0 100vmax rgba(15,23,42,.45),0 30px 70px rgba(15,23,42,.28),0 18px 44px rgba(109,92,255,.22)}
+html[data-theme="light"] .ai-messages,html[data-theme="light"] .ai-chips{background:#f4f7ff}
+html[data-theme="light"] .ai-msg.bot{background:#ffffff;border-color:#dbe4f7;color:#16203a}
+html[data-theme="light"] .ai-chips button{background:#eef3ff;border-color:#c9d8fb;color:#24365e}
+html[data-theme="light"] .ai-form{background:#ffffff;border-top-color:#e2e9f8}
+html[data-theme="light"] .ai-form input{background:#f1f5ff;border-color:#d3def5;color:#16203a}
+html[data-theme="light"] .ai-form input::placeholder{color:#7a89ad}
+@media(max-width:560px){
+  .ai-panel{
+    left:12px;right:12px;width:auto;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    height:min(78dvh,640px);
+    max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));
+    border-radius:26px;
+  }
+  .ai-head{padding:1rem 1.05rem}
+  .ai-messages{padding:1.05rem .95rem}
+  .ai-chips{padding:0 .95rem .8rem}
+  .ai-chips button{padding:.5rem .85rem;font-size:.82rem}
+  .ai-form{padding:.8rem .9rem calc(.8rem + env(safe-area-inset-bottom))}
+}
