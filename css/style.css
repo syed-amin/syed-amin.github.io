@@ -2149,3 +2149,24 @@ html[data-theme="light"] .reviews-grid .review-card::before{
   .project-card.proj-in,.project-card.pop-in{animation:none}
   .filter-pill{transition:none}
 }
+
+/* v105 BD clock pill at far top-right corner, small animated stylish */
+.bd-widget{position:relative;flex:none;margin-left:.15rem;padding:.34rem .72rem;border-radius:14px;
+  background:linear-gradient(#0d1428,#0d1428) padding-box,
+  linear-gradient(120deg,#a855f7,#06b6d4,#ec4899,#a855f7) border-box;
+  background-size:100% 100%,300% 100%;border:1px solid transparent;text-align:center;
+  animation:bdBorderFlow 5s linear infinite,bdGlowPulse 2.6s ease-in-out infinite}
+@keyframes bdBorderFlow{to{background-position:0 0,300% 0}}
+@keyframes bdGlowPulse{0%,100%{box-shadow:0 0 0 rgba(6,182,212,0)}50%{box-shadow:0 4px 18px rgba(6,182,212,.28)}}
+.bd-time{font-size:.84rem;font-variant-numeric:tabular-nums}
+.bd-sub{font-size:.6rem}
+html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) padding-box,
+  linear-gradient(120deg,#a855f7,#06b6d4,#ec4899,#a855f7) border-box;background-size:100% 100%,300% 100%}
+@media(max-width:1120px) and (min-width:861px){.bd-widget{display:none}}
+@media(max-width:860px){
+  .bd-widget{order:2;margin-left:auto;margin-right:.05rem;padding:.26rem .55rem;border-radius:11px}
+  .theme-toggle{order:3}.nav-toggle{order:4}
+  .bd-time{font-size:.7rem}.bd-sub{font-size:.53rem}
+}
+@media(max-width:420px){.bd-widget{padding:.22rem .45rem}.bd-time{font-size:.65rem}.bd-sub{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){.bd-widget{animation:none}}
