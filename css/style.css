@@ -2244,3 +2244,6 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
   .cv-box,.cv-modal.open .cv-backdrop,.cv-modal.open .cv-head::after,
   .cv-modal.closing .cv-box,.cv-modal.closing .cv-backdrop{animation:none!important}
 }
+
+/* v111 logo shifted right to marked box */
+@media(min-width:861px){.nav .logo{margin-left:170px}}
