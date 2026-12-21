@@ -492,7 +492,9 @@
     });
   }
 
-  /* Bangladesh live clock + date + Sylhet weather */
+  /* Bangladesh live clock + date + Sylhet weather.
+     Clock markup sits AFTER this script tag, so init must wait for DOM. */
+  function initBDClock() {
   var bdTime = document.getElementById("bdTime");
   var bdDate = document.getElementById("bdDate");
   var bdWeather = document.getElementById("bdWeather");
@@ -566,6 +568,10 @@
       }
     });
   }
+
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initBDClock);
+  else initBDClock();
 
   /* Footer year */
   var yearEl = document.getElementById("year");

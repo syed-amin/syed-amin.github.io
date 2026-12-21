@@ -2391,3 +2391,8 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
   .ai-panel{bottom:calc(144px + env(safe-area-inset-bottom));
     max-height:calc(100dvh - 160px)}
 }
+
+/* v120 swap: clock leftmost, back-to-top right of it */
+.clock-fab{left:22px}
+.to-top{left:76px!important}
+@media(max-width:560px){.clock-fab{left:16px}.to-top{left:66px!important}}
