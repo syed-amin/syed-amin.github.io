@@ -618,17 +618,18 @@
       if (flipping) { pending = { n: target, dir: dir || 1 }; return; }
       flipping = true;
       var d = dir || (target > cur ? 1 : -1);
-      viewport.classList.add(d > 0 ? "flip-out-next" : "flip-out-prev");
+      viewport.classList.add("is-flipping", d > 0 ? "flip-out-next" : "flip-out-prev");
       setTimeout(function () {
         setSlide(target);
         viewport.classList.remove("flip-out-next", "flip-out-prev");
+        void viewport.offsetWidth;
         viewport.classList.add(d > 0 ? "flip-in-next" : "flip-in-prev");
         setTimeout(function () {
-          viewport.classList.remove("flip-in-next", "flip-in-prev");
+          viewport.classList.remove("flip-in-next", "flip-in-prev", "is-flipping");
           flipping = false;
           if (pending) { var p = pending; pending = null; go(p.n, p.dir); }
-        }, 400);
-      }, 340);
+        }, 520);
+      }, 460);
     }
     function stopAuto() {
       if (timer) { clearInterval(timer); timer = null; }
@@ -661,6 +662,21 @@
       sliderEl.addEventListener("pointercancel", function () { touchX = null; });
     }
     go(0); restart();
+    /* First time the Reviews section scrolls into view, flip once so the
+       animation is clearly seen, then keep normal autoplay. */
+    if (sliderEl && !reducedMotion && "IntersectionObserver" in window) {
+      var seenOnce = false;
+      var revIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !seenOnce) {
+            seenOnce = true;
+            revIO.disconnect();
+            setTimeout(function () { go(cur + 1, 1); restart(); }, 1100);
+          }
+        });
+      }, { threshold: 0.45 });
+      revIO.observe(sliderEl);
+    }
   }
 
 })();
