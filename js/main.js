@@ -845,7 +845,7 @@
       "Facts about Syed Amin Hussain: Inventory Executive at Imperium Cable (HT Wires and Cables), USA, since April 2026; " +
       "previously Digital Marketing Specialist at LINK PULLER (2022-2024); SEO certified by Semrush and HubSpot; " +
       "BSc in Computer Science & Engineering from Metropolitan University; based in Sylhet, Bangladesh; " +
-      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include Mobile Bazar BD, Shoe Bazar BD and Food Bazar BD " +
+      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include four e-commerce shops Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD, plus CalcSuite calculator and Calendar & Clock app (2027 calendar, Bangla calendar, Ramadan timetable, govt holidays, sticky notes and to-do) " +
       "e-commerce websites; web development is an extra skill he learned through courses, not his main profession. " +
       "Do not invent facts about him beyond these. For hiring or work inquiries, direct visitors to WhatsApp (+8801642922444), " +
       "email (sahsipon@gmail.com) or the contact form on this site.";
@@ -1013,9 +1013,9 @@
           bn: "এই page-এর My CV section-এ তাঁর CV দেখা ও download করা যাবে — CV section-এ scroll করুন বা উপরে View CV-তে click করুন।"
         },
         projects: {
-          en: "His projects include three e-commerce websites: Mobile Bazar BD, Shoe Bazar BD and Food Bazar BD — with cart, checkout and BDT prices. You can open them from the Projects section on this page.",
-          rb: "Tar project-er moddhe ache 3ta e-commerce website: Mobile Bazar BD, Shoe Bazar BD ar Food Bazar BD — cart, checkout o BDT price shoho. Ei page-er Projects section theke khulte parben.",
-          bn: "তাঁর project-এর মধ্যে আছে ৩টা e-commerce website: Mobile Bazar BD, Shoe Bazar BD ও Food Bazar BD — cart, checkout ও BDT price-সহ। এই page-এর Projects section থেকে খুলতে পারবেন।"
+          en: "His projects include four e-commerce shops: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD — with cart, checkout and BDT prices — plus CalcSuite calculator and Calendar & Clock with Bangla calendar, Ramadan timetable, holidays, notes and to-do. You can open them from the Projects section on this page.",
+          rb: "Tar project-er moddhe ache 4ta e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ar GadgetKart BD — cart, checkout o BDT price shoho — aro CalcSuite calculator ar Calendar & Clock. Ei page-er Projects section theke khulte parben.",
+          bn: "তাঁর project-এর মধ্যে আছে ৪টা e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ও GadgetKart BD — cart, checkout ও BDT price-সহ — আরও CalcSuite calculator ও Calendar & Clock। এই page-এর Projects section থেকে খুলতে পারবেন।"
         },
         experience: {
           en: "He has worked as an Inventory Executive at Imperium Cable (HT Wires and Cables), USA since April 2026. Before that he was a Digital Marketing Specialist at LINK PULLER (2022–2024), specialising in SEO.",
