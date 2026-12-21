@@ -2204,3 +2204,43 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
 @media(min-width:861px){.info-list li:nth-child(2){font-size:.86rem}}
 .info-list .copy-email{display:none!important}
 .info-list li a{font-size:.88rem;letter-spacing:-.01em}
+
+/* v110 CV modal animated open + flowing gradient border */
+.cv-modal{perspective:1200px}
+.cv-modal.open .cv-backdrop{animation:cvBackdropIn .45s ease both}
+@keyframes cvBackdropIn{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(8px)}}
+.cv-box{
+  border:2px solid transparent;
+  background:
+    linear-gradient(#0d1426,#0d1426) padding-box,
+    linear-gradient(120deg,#ec4899,#a855f7,#06b6d4,#a855f7,#ec4899) border-box;
+  background-size:100% 100%,300% 300%;
+  animation:cvPop .55s cubic-bezier(.22,1.36,.36,1) both,cvBorderFlow 5s linear infinite;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 42px rgba(168,85,247,.28),0 0 90px rgba(6,182,212,.14);
+  transform-origin:center 60%;
+}
+@keyframes cvPop{
+  from{opacity:0;transform:translateY(46px) scale(.92) rotateX(9deg)}
+  60%{opacity:1}
+  to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}
+}
+@keyframes cvBorderFlow{0%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}100%{background-position:0 0,0% 50%}}
+.cv-head{position:relative;overflow:hidden}
+.cv-modal.open .cv-head::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);
+  transform:skewX(-18deg);animation:cvHeadShine 1.1s ease .25s both;
+}
+@keyframes cvHeadShine{from{left:-60%}to{left:120%}}
+.cv-modal.closing .cv-box{animation:cvOut .3s ease both}
+.cv-modal.closing .cv-backdrop{animation:cvBackdropOut .3s ease both}
+@keyframes cvOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(30px) scale(.95) rotateX(6deg)}}
+@keyframes cvBackdropOut{from{opacity:1}to{opacity:0}}
+@media(max-width:560px){
+  .cv-box{border-radius:16px}
+  @keyframes cvPop{from{opacity:0;transform:translateY(34px) scale(.95) rotateX(6deg)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .cv-box,.cv-modal.open .cv-backdrop,.cv-modal.open .cv-head::after,
+  .cv-modal.closing .cv-box,.cv-modal.closing .cv-backdrop{animation:none!important}
+}

@@ -336,13 +336,27 @@
       document.getElementById("cvZoomIn").addEventListener("click", function () { setZoom(zoom + 25); });
       document.getElementById("cvZoomOut").addEventListener("click", function () { setZoom(zoom - 25); });
     }
+    modal.classList.remove("closing");
     modal.classList.add("open");
     document.body.classList.add("cv-open");
   }
   function closeCV() {
     var modal = document.getElementById("cvModal");
-    if (modal) modal.classList.remove("open");
-    document.body.classList.remove("cv-open");
+    if (!modal || !modal.classList.contains("open")) {
+      document.body.classList.remove("cv-open");
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      modal.classList.remove("open", "closing");
+      document.body.classList.remove("cv-open");
+      return;
+    }
+    if (modal.classList.contains("closing")) return;
+    modal.classList.add("closing");
+    setTimeout(function () {
+      modal.classList.remove("open", "closing");
+      document.body.classList.remove("cv-open");
+    }, 300);
   }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeCV();
