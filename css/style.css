@@ -2202,3 +2202,5 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
 .info-list li{overflow:hidden}
 .info-list .info-value,.info-list li span,.info-list li a{white-space:nowrap}
 @media(min-width:861px){.info-list li:nth-child(2){font-size:.86rem}}
+.info-list .copy-email{display:none!important}
+.info-list li a{font-size:.88rem;letter-spacing:-.01em}
