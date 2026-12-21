@@ -2455,3 +2455,9 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 .mini-clock .clock-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6)}
 .app-pill{position:absolute;left:12px;bottom:10px;z-index:2;font-size:.62rem;font-weight:800;color:#fff;background:rgba(10,10,25,.55);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
 @media(max-width:640px){.app-visual{height:165px}}
+
+/* v126 thumbnail adjust, no pill text */
+.app-pill{display:none!important}
+.mini-calc{transform:rotate(-3deg) scale(.88)}
+.project-card:hover .mini-calc{transform:rotate(0) scale(.94) translateY(-2px)}
+.mini-cal{transform:rotate(-3deg) scale(.92)}
