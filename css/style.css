@@ -2196,3 +2196,9 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
   .nav.container{width:100%;max-width:none;padding-inline:18px}
   .nav-links{margin-left:auto}
 }
+
+/* v108 email one line, no copy button in About */
+.info-list .copy-email-btn{display:none!important}
+.info-list li{overflow:hidden}
+.info-list .info-value,.info-list li span,.info-list li a{white-space:nowrap}
+@media(min-width:861px){.info-list li:nth-child(2){font-size:.86rem}}
