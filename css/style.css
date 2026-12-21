@@ -2126,3 +2126,26 @@ html[data-theme="light"] .reviews-grid .review-card::before{
   .reviews-grid .review-card.active .reviewer img{animation:none}
   .reviews-grid .review-card .stars i,.reviews-grid .review-card .rw{opacity:1}
 }
+
+/* v104 Projects: staggered 3D entrance, sliding filter pill, shine */
+.projects-grid{perspective:1200px}
+.project-card.proj-in{animation:projIn .7s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--proj-delay,0s)}
+@keyframes projIn{from{opacity:0;transform:translateY(44px) rotateX(14deg) rotateY(-6deg) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
+.project-card.pop-in{animation:projIn .65s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--proj-delay,0s)}
+.filters{position:relative}
+.filter-pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--grad);opacity:0;pointer-events:none;z-index:0;transition:transform .45s cubic-bezier(.22,.61,.36,1),width .45s cubic-bezier(.22,.61,.36,1),height .45s,opacity .3s;box-shadow:0 8px 22px rgba(109,92,255,.35)}
+.filter-pill.ready{opacity:1}
+.filter-btn{position:relative;z-index:1;transition:color .3s,border-color .3s,transform .2s}
+.filter-btn.active{background:transparent!important;border-color:transparent}
+.filter-btn:active{transform:scale(.96)}
+.project-thumb::before,.shop-visual::before,.thesis-visual::before,.games-visual::before{transition:left .9s ease}
+.project-card:hover .mock-frame{transform:translateY(-5px) scale(1.04)}
+.mock-frame{transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:640px){
+  .project-card.proj-in{animation-duration:.55s}
+  @keyframes projIn{from{opacity:0;transform:translateY(28px) rotateX(8deg) scale(.97)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card.proj-in,.project-card.pop-in{animation:none}
+  .filter-pill{transition:none}
+}

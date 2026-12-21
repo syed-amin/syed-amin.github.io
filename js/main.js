@@ -122,23 +122,35 @@
   var currentFilter = "all";
   var projectsExpanded = false;
   var PROJECT_LIMIT = 4;
+  function animateProjectCards(list) {
+    list.forEach(function (card, i) {
+      card.style.setProperty("--proj-delay", (i * 0.07) + "s");
+      card.classList.remove("proj-in");
+      void card.offsetWidth;
+      card.classList.add("proj-in");
+    });
+  }
   function applyProjects(animateIn) {
     var matching = cards.filter(function (card) {
       var cat = card.getAttribute("data-cat");
       return (currentFilter === "all" && cat !== "games") || cat === currentFilter;
     });
-    cards.forEach(function (card) { card.classList.add("hide"); card.classList.remove("pop-in"); });
+    cards.forEach(function (card) { card.classList.add("hide"); card.classList.remove("pop-in"); card.classList.remove("proj-in"); });
+    var visible = [];
     matching.forEach(function (card, i) {
       if (projectsExpanded || i < PROJECT_LIMIT) {
         card.classList.remove("hide");
         card.classList.add("in");
         card.style.transitionDelay = "0s";
+        visible.push(card);
         if (animateIn && i >= PROJECT_LIMIT) {
           void card.offsetWidth;
           card.classList.add("pop-in");
         }
       }
     });
+    if (animateIn === "all") animateProjectCards(visible);
+    else if (animateIn) animateProjectCards(visible.slice(PROJECT_LIMIT));
     if (seeMoreBtn) {
       seeMoreBtn.style.display = matching.length > PROJECT_LIMIT ? "" : "none";
       seeMoreBtn.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
@@ -153,9 +165,41 @@
       btn.classList.add("active");
       currentFilter = btn.getAttribute("data-filter");
       projectsExpanded = false;
-      applyProjects(false);
+      applyProjects("all");
+      moveFilterPill(btn);
     });
   });
+  /* Sliding pill indicator behind active filter button */
+  var filtersBar = document.querySelector(".filters");
+  var filterPill = null;
+  function moveFilterPill(btn) {
+    if (!filterPill || !btn) return;
+    filterPill.style.width = btn.offsetWidth + "px";
+    filterPill.style.height = btn.offsetHeight + "px";
+    filterPill.style.transform = "translate(" + btn.offsetLeft + "px," + btn.offsetTop + "px)";
+    filterPill.classList.add("ready");
+  }
+  if (filtersBar && filterBtns.length) {
+    filterPill = document.createElement("span");
+    filterPill.className = "filter-pill";
+    filterPill.setAttribute("aria-hidden", "true");
+    filtersBar.insertBefore(filterPill, filtersBar.firstChild);
+    var placePill = function () { moveFilterPill(document.querySelector(".filter-btn.active")); };
+    requestAnimationFrame(placePill);
+    window.addEventListener("resize", placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+  }
+  /* Staggered 3D entrance first time Projects scrolls into view */
+  var projectsGrid = document.getElementById("projectsGrid");
+  if (projectsGrid && "IntersectionObserver" in window) {
+    var pio = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        animateProjectCards(cards.filter(function (c) { return !c.classList.contains("hide"); }));
+        pio.disconnect();
+      }
+    }, { threshold: 0.12 });
+    pio.observe(projectsGrid);
+  }
   if (seeMoreBtn) {
     seeMoreBtn.addEventListener("click", function () {
       projectsExpanded = !projectsExpanded;
