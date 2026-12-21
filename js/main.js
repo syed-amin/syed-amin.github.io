@@ -523,10 +523,13 @@
   loadWeather();
   setInterval(loadWeather, 15 * 60 * 1000);
 
-  /* Clock icon toggles the BD time box */
+  /* Clock icon above chatbot: hover shows BD time box, touch tap toggles */
   var clockBtn = document.getElementById("clockToggle");
   var bdWidget = document.getElementById("bdWidget");
-  if (clockBtn && bdWidget) {
+  var clockFab = document.getElementById("clockFab");
+  if (clockBtn && bdWidget && clockFab) {
+    var hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var clockPinned = false;
     function setClockBox(open) {
       bdWidget.classList.toggle("show", open);
       bdWidget.setAttribute("aria-hidden", open ? "false" : "true");
@@ -534,16 +537,33 @@
       clockBtn.setAttribute("aria-expanded", open ? "true" : "false");
       clockBtn.setAttribute("aria-label", open ? "Hide Bangladesh time" : "Show Bangladesh time");
     }
+    clockFab.addEventListener("mouseenter", function () {
+      if (hoverCapable.matches) setClockBox(true);
+    });
+    clockFab.addEventListener("mouseleave", function () {
+      if (hoverCapable.matches && !clockPinned) setClockBox(false);
+    });
+    clockFab.addEventListener("focusin", function () { setClockBox(true); });
+    clockFab.addEventListener("focusout", function (e) {
+      if (!clockFab.contains(e.relatedTarget) && !clockPinned) setClockBox(false);
+    });
     clockBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      setClockBox(!bdWidget.classList.contains("show"));
+      if (!hoverCapable.matches) {
+        clockPinned = !clockPinned;
+        setClockBox(clockPinned);
+      }
     });
     bdWidget.addEventListener("click", function (e) { e.stopPropagation(); });
     document.addEventListener("click", function () {
-      if (bdWidget.classList.contains("show")) setClockBox(false);
+      if (clockPinned) { clockPinned = false; setClockBox(false); }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && bdWidget.classList.contains("show")) setClockBox(false);
+      if (e.key === "Escape" && bdWidget.classList.contains("show")) {
+        clockPinned = false;
+        setClockBox(false);
+        clockBtn.blur();
+      }
     });
   }
 
