@@ -2414,3 +2414,7 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 @media(prefers-reduced-motion:reduce){
   .clock-fab{transition:none}
 }
+
+/* v122 GadgetKart BD card */
+.shop-gadget{background:radial-gradient(320px 200px at 85% 0%,rgba(236,72,153,.5),transparent 60%),linear-gradient(135deg,#7c3aed,#4c1d95)}
+.project-tags{font-size:.78rem;font-weight:700;opacity:.75;margin:.15rem 0 .4rem}
