@@ -480,14 +480,31 @@
     }
   }
 
-  /* Testimonials slider: slide+fade, progress bar, swipe */
+  /* Testimonials slider: 3D flip, progress bar, swipe */
   var track = document.getElementById("reviewsTrack");
   if (track) {
     var slides = track.children.length;
     var dotsWrap = document.getElementById("revDots");
     var progress = document.getElementById("revProgress");
-    var cur = 0, timer = null;
+    var cur = 0, timer = null, flipping = false, pending = null, started = false;
     var AUTOPLAY_MS = 5000;
+    var viewport = track.parentElement;
+    /* Split each quote into word spans for word-by-word fade-up */
+    Array.prototype.forEach.call(track.children, function (card) {
+      var q = card.querySelector("p");
+      if (!q || q.dataset.split) return;
+      q.dataset.split = "1";
+      var words = q.textContent.trim().split(/\s+/);
+      q.textContent = "";
+      words.forEach(function (w, i) {
+        var sp = document.createElement("span");
+        sp.className = "rw";
+        sp.style.setProperty("--i", i);
+        sp.textContent = w;
+        q.appendChild(sp);
+        q.appendChild(document.createTextNode(" "));
+      });
+    });
     for (var di = 0; di < slides; di++) {
       var dotBtn = document.createElement("button");
       dotBtn.type = "button";
@@ -502,7 +519,7 @@
       progress.style.animationDuration = AUTOPLAY_MS + "ms";
       progress.classList.add("run");
     }
-    function go(n) {
+    function setSlide(n) {
       cur = (n + slides) % slides;
       track.style.transform = "translateX(-" + cur * 100 + "%)";
       Array.prototype.forEach.call(track.children, function (card, i) {
@@ -512,6 +529,25 @@
         d.classList.toggle("active", i === cur);
       });
     }
+    function go(n, dir) {
+      var target = ((n % slides) + slides) % slides;
+      if (!started || reducedMotion || !viewport) { started = true; setSlide(target); return; }
+      if (target === cur && !flipping) return;
+      if (flipping) { pending = { n: target, dir: dir || 1 }; return; }
+      flipping = true;
+      var d = dir || (target > cur ? 1 : -1);
+      viewport.classList.add(d > 0 ? "flip-out-next" : "flip-out-prev");
+      setTimeout(function () {
+        setSlide(target);
+        viewport.classList.remove("flip-out-next", "flip-out-prev");
+        viewport.classList.add(d > 0 ? "flip-in-next" : "flip-in-prev");
+        setTimeout(function () {
+          viewport.classList.remove("flip-in-next", "flip-in-prev");
+          flipping = false;
+          if (pending) { var p = pending; pending = null; go(p.n, p.dir); }
+        }, 400);
+      }, 340);
+    }
     function stopAuto() {
       if (timer) { clearInterval(timer); timer = null; }
       if (progress) progress.classList.add("paused");
@@ -520,12 +556,12 @@
       stopAuto();
       if (progress) progress.classList.remove("paused");
       runProgress();
-      if (!reducedMotion) timer = setInterval(function () { go(cur + 1); runProgress(); }, AUTOPLAY_MS);
+      if (!reducedMotion) timer = setInterval(function () { go(cur + 1, 1); runProgress(); }, AUTOPLAY_MS);
     }
     var prevBtn = document.querySelector(".rev-prev");
     var nextBtn = document.querySelector(".rev-next");
-    if (prevBtn) prevBtn.addEventListener("click", function () { go(cur - 1); restart(); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { go(cur + 1); restart(); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { go(cur - 1, -1); restart(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { go(cur + 1, 1); restart(); });
     var sliderEl = document.querySelector(".reviews-slider");
     if (sliderEl) {
       sliderEl.addEventListener("pointerenter", stopAuto);
@@ -538,7 +574,7 @@
         if (touchX === null) return;
         var dx = e.clientX - touchX;
         touchX = null;
-        if (Math.abs(dx) > 42) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+        if (Math.abs(dx) > 42) { go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); restart(); }
       });
       sliderEl.addEventListener("pointercancel", function () { touchX = null; });
     }

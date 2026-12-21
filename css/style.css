@@ -2057,3 +2057,72 @@ html[data-theme="light"] .to-top,html[data-theme="light"] #soundToggle{backgroun
   .nav-links.open li{animation:none}
   .nav-links a{transition:none}
 }
+
+/* ===== v103: Reviews 3D flip animation (replaces slide/blob entrance) ===== */
+.reviews-slider{perspective:1400px}
+.reviews-viewport{--flip:88deg;transform-style:preserve-3d;will-change:transform;
+  transition:transform .34s cubic-bezier(.55,.06,.68,.19),opacity .34s ease}
+.reviews-viewport.flip-out-next{transform:rotateY(calc(var(--flip) * -1)) scale(.965);opacity:.25}
+.reviews-viewport.flip-out-prev{transform:rotateY(var(--flip)) scale(.965);opacity:.25}
+.reviews-viewport.flip-in-next,.reviews-viewport.flip-in-prev{
+  transition:transform .42s cubic-bezier(.22,.9,.32,1.08),opacity .3s ease;opacity:1}
+.reviews-viewport.flip-in-next{animation:revFlipInNext .42s cubic-bezier(.22,.9,.32,1.08) both}
+.reviews-viewport.flip-in-prev{animation:revFlipInPrev .42s cubic-bezier(.22,.9,.32,1.08) both}
+@keyframes revFlipInNext{from{transform:rotateY(var(--flip)) scale(.965)}to{transform:rotateY(0) scale(1)}}
+@keyframes revFlipInPrev{from{transform:rotateY(calc(var(--flip) * -1)) scale(.965)}to{transform:rotateY(0) scale(1)}}
+/* Slide swap happens edge-on: no horizontal sliding any more */
+.reviews-grid{transition:none}
+/* Card: keep flowing gradient border, drop morphing-shape entrance */
+.reviews-grid .review-card.active{animation:revBorderFlow 5s linear infinite}
+/* Shine sweep across the card on entry (replaces top blob) */
+.reviews-grid .review-card::before{width:55%;height:170%;top:-35%;right:auto;left:-75%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);
+  border-radius:0;animation:none;transform:rotate(8deg)}
+html[data-theme="light"] .reviews-grid .review-card::before{
+  background:linear-gradient(105deg,transparent,rgba(109,92,255,.14),transparent)}
+.reviews-grid .review-card.active::before{animation:revSweep 1.15s .3s ease both}
+@keyframes revSweep{from{left:-75%}to{left:125%}}
+/* Stars pop in one by one */
+.reviews-grid .review-card .stars{animation:none}
+.reviews-grid .review-card .stars i{display:inline-block;opacity:0}
+.reviews-grid .review-card.active .stars i{animation:revStarPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.reviews-grid .review-card.active .stars i:nth-child(1){animation-delay:.12s}
+.reviews-grid .review-card.active .stars i:nth-child(2){animation-delay:.24s}
+.reviews-grid .review-card.active .stars i:nth-child(3){animation-delay:.36s}
+.reviews-grid .review-card.active .stars i:nth-child(4){animation-delay:.48s}
+.reviews-grid .review-card.active .stars i:nth-child(5){animation-delay:.60s}
+@keyframes revStarPop{0%{opacity:0;transform:scale(0) rotate(-40deg)}
+  70%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+/* Quote: word-by-word fade up */
+.reviews-grid .review-card>p{animation:none}
+.reviews-grid .review-card .rw{display:inline-block;opacity:0}
+.reviews-grid .review-card.active .rw{animation:revWordUp .55s cubic-bezier(.22,.61,.36,1) both;
+  animation-delay:calc(.18s + var(--i) * 30ms)}
+@keyframes revWordUp{from{opacity:0;transform:translateY(14px) rotateX(55deg)}
+  to{opacity:1;transform:none}}
+/* Quote mark + reviewer entrance, avatar ring pulse */
+.reviews-grid .review-card.active .quote-mark{animation:revQuotePop .6s .05s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes revQuotePop{from{opacity:0;transform:scale(.4) rotate(-18deg)}to{opacity:1;transform:none}}
+.reviews-grid .review-card.active .reviewer{animation:revFadeUp .6s .55s both}
+.reviews-grid .review-card.active .reviewer img{
+  animation:revAvatarIn .6s .55s cubic-bezier(.34,1.56,.64,1) both,
+            revRingPulse 2.4s 1.3s ease-out infinite}
+@keyframes revAvatarIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes revRingPulse{0%{box-shadow:0 0 0 0 rgba(0,212,255,.45)}
+  70%{box-shadow:0 0 0 13px rgba(0,212,255,0)}100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}}
+@media(max-width:640px){
+  .reviews-slider{perspective:900px}
+  .reviews-viewport{--flip:64deg}
+  .reviews-grid .review-card.active .rw{animation-delay:calc(.15s + var(--i) * 22ms)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reviews-viewport{transition:none;animation:none!important}
+  .reviews-grid .review-card.active,
+  .reviews-grid .review-card.active::before,
+  .reviews-grid .review-card.active .stars i,
+  .reviews-grid .review-card.active .rw,
+  .reviews-grid .review-card.active .quote-mark,
+  .reviews-grid .review-card.active .reviewer,
+  .reviews-grid .review-card.active .reviewer img{animation:none}
+  .reviews-grid .review-card .stars i,.reviews-grid .review-card .rw{opacity:1}
+}
