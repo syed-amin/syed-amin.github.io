@@ -2418,3 +2418,40 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 /* v122 GadgetKart BD card */
 .shop-gadget{background:radial-gradient(320px 200px at 85% 0%,rgba(236,72,153,.5),transparent 60%),linear-gradient(135deg,#7c3aed,#4c1d95)}
 .project-tags{font-size:.78rem;font-weight:700;opacity:.75;margin:.15rem 0 .4rem}
+
+/* v125 Calculator + Calendar beautiful CSS thumbnails */
+.app-visual{height:165px;flex:none;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px}
+@media(min-width:1100px){.app-visual{height:178px}}
+.app-visual::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .9s ease}
+.project-card:hover .app-visual::before{left:125%}
+.calc-visual{background:radial-gradient(300px 190px at 85% 0%,rgba(236,72,153,.55),transparent 60%),radial-gradient(260px 180px at 10% 100%,rgba(124,58,237,.6),transparent 60%),linear-gradient(135deg,#2e1065,#701a75)}
+.cal-visual{background:radial-gradient(300px 190px at 85% 0%,rgba(34,211,238,.45),transparent 60%),radial-gradient(260px 180px at 10% 100%,rgba(59,130,246,.5),transparent 60%),linear-gradient(135deg,#0c1a3a,#164e63)}
+.mini-calc{width:132px;background:linear-gradient(160deg,#1e1b2e,#12101f);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:9px 10px 11px;box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);transform:rotate(-3deg);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.project-card:hover .mini-calc{transform:rotate(0) scale(1.06) translateY(-3px)}
+.mini-calc-brand{display:flex;align-items:center;gap:3px;margin-bottom:6px}
+.mini-calc-brand span{font-size:.48rem;font-weight:800;letter-spacing:.14em;color:#22d3ee;margin-right:auto}
+.mini-calc-brand i{width:14px;height:5px;border-radius:2px;background:#3f3355}
+.mini-calc-display{background:linear-gradient(135deg,#3b1155,#831843);border-radius:8px;padding:5px 9px;text-align:right;box-shadow:inset 0 2px 8px rgba(0,0,0,.55);margin-bottom:8px}
+.mini-calc-display small{display:block;font-size:.52rem;color:#f9a8d4}
+.mini-calc-display strong{font-size:1.05rem;color:#fff;line-height:1.1}
+.mini-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mini-keys span{display:flex;align-items:center;justify-content:center;height:19px;border-radius:6px;font-size:.62rem;font-weight:800;color:#e9e4ff;background:linear-gradient(180deg,#332b4d,#221c38);box-shadow:0 3px 0 #100c1e,0 5px 8px rgba(0,0,0,.4)}
+.mini-keys .k-ac{color:#fb7185}.mini-keys .k-op{color:#f472b6;background:linear-gradient(180deg,#4a1942,#33122e)}
+.mini-keys .k-eq{color:#fff;background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 3px 0 #6d28d9,0 6px 14px rgba(236,72,153,.55)}
+.mini-cal{width:128px;background:rgba(10,18,40,.88);border:1px solid rgba(125,211,252,.35);border-radius:13px;padding:9px 11px 10px;box-shadow:0 18px 34px rgba(0,0,0,.5);transform:rotate(2.5deg);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.project-card:hover .mini-cal{transform:rotate(0) scale(1.06) translateY(-3px)}
+.mini-cal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.mini-cal-head span{font-size:.72rem;font-weight:800;color:#fff}
+.mini-cal-head strong{font-size:.6rem;color:#22d3ee}
+.mini-cal-week,.mini-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.mini-cal-week span{font-size:.48rem;font-weight:800;color:#7dd3fc;padding:1px 0}
+.mini-cal-grid span{font-size:.52rem;font-weight:700;color:#cbd5e1;padding:2px 0;border-radius:4px}
+.mini-cal-grid span.today{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;box-shadow:0 3px 10px rgba(34,211,238,.6)}
+.mini-clock{position:relative;width:66px;height:66px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1e3a5f,#0a1428);border:3px solid rgba(125,211,252,.65);box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 0 18px rgba(34,211,238,.25);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.project-card:hover .mini-clock{transform:scale(1.1) rotate(6deg)}
+.mini-clock .hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:4px}
+.mini-clock .hand-h{width:4px;height:17px;margin-left:-2px;background:#fff;transform:rotate(305deg)}
+.mini-clock .hand-m{width:3px;height:25px;margin-left:-1.5px;background:#22d3ee;transform:rotate(60deg)}
+.mini-clock .clock-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#8b5cf6)}
+.app-pill{position:absolute;left:12px;bottom:10px;z-index:2;font-size:.62rem;font-weight:800;color:#fff;background:rgba(10,10,25,.55);border:1px solid rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+@media(max-width:640px){.app-visual{height:165px}}
