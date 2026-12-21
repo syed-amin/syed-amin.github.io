@@ -124,7 +124,7 @@
   var PROJECT_LIMIT = 4;
   function animateProjectCards(list) {
     list.forEach(function (card, i) {
-      card.style.setProperty("--proj-delay", (i * 0.07) + "s");
+      card.style.setProperty("--proj-delay", (i * 0.06) + "s");
       card.classList.remove("proj-in");
       void card.offsetWidth;
       card.classList.add("proj-in");
@@ -189,7 +189,7 @@
     window.addEventListener("resize", placePill);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
   }
-  /* Staggered 3D entrance first time Projects scrolls into view */
+  /* Soft staggered entrance first time Projects scrolls into view */
   var projectsGrid = document.getElementById("projectsGrid");
   if (projectsGrid && "IntersectionObserver" in window) {
     var pio = new IntersectionObserver(function (entries) {

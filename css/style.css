@@ -2170,3 +2170,23 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
 }
 @media(max-width:420px){.bd-widget{padding:.22rem .45rem}.bd-time{font-size:.65rem}.bd-sub{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){.bd-widget{animation:none}}
+
+/* v106 Projects: smooth elegant fade+scale (replaces v104 3D rise) */
+.projects-grid{perspective:none}
+.project-card.proj-in,.project-card.pop-in{animation:projSoft .65s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--proj-delay,0s)}
+@keyframes projSoft{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+  .project-card{transition:transform .45s cubic-bezier(.22,.61,.36,1),border-color .45s,box-shadow .45s}
+  .project-card:hover{transform:translateY(-6px);border-color:rgba(6,182,212,.55);box-shadow:0 18px 42px rgba(109,92,255,.22),0 0 0 1px rgba(168,85,247,.18),0 10px 28px rgba(6,182,212,.14)}
+  .project-card .project-thumb img,.project-card .mock-frame{transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+  .project-card:hover .project-thumb img{transform:scale(1.06)}
+  .project-card:hover .mock-frame{transform:translateY(-3px) scale(1.02)}
+}
+@media(max-width:640px){
+  .project-card.proj-in,.project-card.pop-in{animation-duration:.5s}
+  @keyframes projSoft{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card.proj-in,.project-card.pop-in{animation:none}
+  .project-card,.project-card .project-thumb img,.project-card .mock-frame{transition:none}
+}
