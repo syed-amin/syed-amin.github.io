@@ -2461,3 +2461,13 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 .mini-calc{transform:rotate(-3deg) scale(.88)}
 .project-card:hover .mini-calc{transform:rotate(0) scale(.94) translateY(-2px)}
 .mini-cal{transform:rotate(-3deg) scale(.92)}
+
+/* v130 reviews simple slide, no rotate */
+.reviews-viewport{transform:none!important}
+.reviews-viewport.flip-out-next{transform:translateX(-26px)!important;opacity:0!important}
+.reviews-viewport.flip-out-prev{transform:translateX(26px)!important;opacity:0!important}
+.reviews-viewport.flip-in-next{animation:revSimpleNext .45s ease both!important}
+.reviews-viewport.flip-in-prev{animation:revSimplePrev .45s ease both!important}
+@keyframes revSimpleNext{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes revSimplePrev{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.reviews-viewport.is-flipping{box-shadow:none!important}
