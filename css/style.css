@@ -2248,3 +2248,28 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
 /* v111 logo shifted right to marked box */
 @media(min-width:861px){.nav .logo{margin-left:170px}}
 @media(min-width:861px){.nav .logo{margin-left:230px}}
+
+/* v114 clock icon beside theme toggle; BD time box hidden until clicked */
+.clock-toggle{color:#22d3ee}
+.clock-toggle.active{
+  background:linear-gradient(135deg,#a855f7,#06b6d4);color:#fff;border-color:transparent;
+  box-shadow:0 6px 20px rgba(6,182,212,.4),0 0 0 1px rgba(168,85,247,.35)}
+.clock-toggle.active i{transform:rotate(-18deg)}
+.clock-toggle i{transition:transform .4s}
+html[data-theme="light"] .clock-toggle{color:#0891b2;background:#fff}
+html[data-theme="light"] .clock-toggle.active{background:linear-gradient(135deg,#a855f7,#06b6d4);color:#fff}
+.nav .bd-widget{
+  display:flex;position:absolute;top:calc(100% + 10px);right:18px;z-index:60;margin:0;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-10px) scale(.85);transform-origin:top right;
+  transition:opacity .32s ease,transform .38s cubic-bezier(.22,1.36,.36,1),visibility .32s}
+.nav .bd-widget.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+@media(max-width:860px){
+  .clock-toggle{order:2;margin-left:auto}
+  .nav .bd-widget{right:14px;padding:.45rem .8rem;border-radius:14px}
+  .nav .bd-time{font-size:.84rem}.nav .bd-sub{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav .bd-widget,.clock-toggle,.clock-toggle i{transition:none}
+}
+@media(max-width:860px){.nav .nav-toggle{margin-left:0}}

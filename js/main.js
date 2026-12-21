@@ -523,6 +523,30 @@
   loadWeather();
   setInterval(loadWeather, 15 * 60 * 1000);
 
+  /* Clock icon toggles the BD time box */
+  var clockBtn = document.getElementById("clockToggle");
+  var bdWidget = document.getElementById("bdWidget");
+  if (clockBtn && bdWidget) {
+    function setClockBox(open) {
+      bdWidget.classList.toggle("show", open);
+      bdWidget.setAttribute("aria-hidden", open ? "false" : "true");
+      clockBtn.classList.toggle("active", open);
+      clockBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      clockBtn.setAttribute("aria-label", open ? "Hide Bangladesh time" : "Show Bangladesh time");
+    }
+    clockBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setClockBox(!bdWidget.classList.contains("show"));
+    });
+    bdWidget.addEventListener("click", function (e) { e.stopPropagation(); });
+    document.addEventListener("click", function () {
+      if (bdWidget.classList.contains("show")) setClockBox(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && bdWidget.classList.contains("show")) setClockBox(false);
+    });
+  }
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
