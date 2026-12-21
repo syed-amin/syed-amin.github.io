@@ -2396,3 +2396,21 @@ html[data-theme="light"] .clock-fab .clock-toggle.active{
 .clock-fab{left:22px}
 .to-top{left:76px!important}
 @media(max-width:560px){.clock-fab{left:16px}.to-top{left:66px!important}}
+
+/* ===== v121: ONE spot bottom-left — clock at page top, back-to-top
+   takes the same spot when scrolled (y > 600, existing threshold) ===== */
+.clock-fab{left:22px;bottom:22px;
+  transition:opacity .35s,transform .35s cubic-bezier(.22,.61,.36,1),visibility .35s}
+.to-top{left:22px!important;bottom:22px}
+.clock-fab.swap-hidden{opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(16px) scale(.9)}
+/* time box can never show while the clock is swapped out */
+.clock-fab.swap-hidden .bd-widget{opacity:0!important;visibility:hidden!important;
+  pointer-events:none!important}
+@media(max-width:560px){
+  .clock-fab{left:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .to-top{left:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .clock-fab{transition:none}
+}

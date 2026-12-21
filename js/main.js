@@ -567,6 +567,11 @@
         clockBtn.blur();
       }
     });
+    /* v121: let the scroll swap close the box + reset pinned state */
+    window.__saCloseClockBox = function () {
+      clockPinned = false;
+      setClockBox(false);
+    };
   }
 
   }
@@ -1122,6 +1127,8 @@
     var bar = document.getElementById("scrollProgress");
     var toTop = document.getElementById("toTop");
     var ring = document.getElementById("toTopBar");
+    var clockFab = document.getElementById("clockFab");
+    var bdWidget = document.getElementById("bdWidget");
     if (!bar && !toTop) return;
     var CIRC = 163.36; /* 2 * pi * r(26) */
     var ticking = false;
@@ -1133,7 +1140,14 @@
       var pct = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
       if (bar) bar.style.width = (pct * 100).toFixed(2) + "%";
       if (ring) ring.style.strokeDashoffset = (CIRC * (1 - pct)).toFixed(2);
-      if (toTop) toTop.classList.toggle("show", y > 600);
+      var scrolled = y > 600;
+      if (toTop) toTop.classList.toggle("show", scrolled);
+      /* v121: one spot bottom-left — clock at top, back-to-top when scrolled */
+      if (clockFab) clockFab.classList.toggle("swap-hidden", scrolled);
+      if (scrolled && bdWidget && bdWidget.classList.contains("show") &&
+          typeof window.__saCloseClockBox === "function") {
+        window.__saCloseClockBox();
+      }
     }
     function onScroll() {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
