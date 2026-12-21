@@ -2190,3 +2190,9 @@ html[data-theme="light"] .bd-widget{background:linear-gradient(#fff,#fff) paddin
   .project-card.proj-in,.project-card.pop-in{animation:none}
   .project-card,.project-card .project-thumb img,.project-card .mock-frame{transition:none}
 }
+
+/* v107 nav full width, clock at extreme corner */
+@media(min-width:861px){
+  .nav.container{width:100%;max-width:none;padding-inline:18px}
+  .nav-links{margin-left:auto}
+}
