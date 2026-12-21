@@ -130,11 +130,31 @@
       card.classList.add("proj-in");
     });
   }
+  /* Development filter order only: Calculator, Calendar & Clock,
+     Emergency Hotline, thesis last. All/other filters keep DOM order. */
+  var DEV_ORDER = {
+    "Calculator": 0,
+    "Calendar & Clock": 1,
+    "Emergency Hotline": 2,
+    "Rice Leaf Disease Classification": 3
+  };
   function applyProjects(animateIn) {
     var matching = cards.filter(function (card) {
       var cat = card.getAttribute("data-cat");
       return (currentFilter === "all" && cat !== "games") || cat === currentFilter;
     });
+    if (currentFilter === "development") {
+      matching.sort(function (a, b) {
+        var ta = a.querySelector("h3"), tb = b.querySelector("h3");
+        var pa = ta && DEV_ORDER.hasOwnProperty(ta.textContent.trim()) ? DEV_ORDER[ta.textContent.trim()] : 99;
+        var pb = tb && DEV_ORDER.hasOwnProperty(tb.textContent.trim()) ? DEV_ORDER[tb.textContent.trim()] : 99;
+        return pa - pb;
+      });
+    }
+    cards.forEach(function (card) { card.style.order = ""; });
+    if (currentFilter === "development") {
+      matching.forEach(function (card, i) { card.style.order = String(i); });
+    }
     cards.forEach(function (card) { card.classList.add("hide"); card.classList.remove("pop-in"); card.classList.remove("proj-in"); });
     var visible = [];
     matching.forEach(function (card, i) {
