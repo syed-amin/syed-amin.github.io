@@ -30,8 +30,8 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/favicon.svg?v=134" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/favicon.svg?v=134">
+  <link rel="icon" href="img/favicon.svg?v=135" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon.svg?v=135">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://i.imgur.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,8 +39,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=134">
-  <link rel="stylesheet" href="css/games.css?v=134">
+  <link rel="stylesheet" href="css/style.css?v=135">
+  <link rel="stylesheet" href="css/games.css?v=135">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -101,7 +101,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=134" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
+          <img src="img/profile-solid.svg?v=135" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -125,7 +125,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=134" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
+          <img src="img/profile-right.svg?v=135" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -536,31 +536,14 @@
       </div>
     </section>
 
-    <!-- Contact -->
+<!-- Contact -->
     <section class="section container" id="contact">
-      <div class="contact-earth-wrap reveal">
-        <div class="contact-earth-grid">
-          <form class="contact-form contact-earth-form" id="contactForm">
-            <p class="contact-eyebrow">GET IN TOUCH</p>
-            <h2 class="contact-title">Contact.</h2>
-            <label class="contact-field"><span>Your Name</span>
-              <input type="text" id="cfName" placeholder="What's your name?" autocomplete="name" required>
-            </label>
-            <label class="contact-field"><span>Your Email</span>
-              <input type="email" id="cfEmail" placeholder="What's your email?" autocomplete="email" required>
-            </label>
-            <input type="hidden" id="cfSubject" value="Portfolio contact message">
-            <label class="contact-field"><span>Your Message</span>
-              <textarea id="cfMessage" rows="5" placeholder="What do you want to say?" required></textarea>
-            </label>
-            <button class="btn contact-send" type="submit" id="cfSubmit"><span>Send</span></button>
-            <p class="form-status" id="formStatus" aria-live="polite"></p>
-          </form>
-          <div class="contact-earth-stage" aria-hidden="true">
-            <canvas id="contactEarth"></canvas>
-          </div>
-        </div>
-        <div class="contact-info contact-info-compact">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's build something <span class="gradient-text">great together</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
           <div class="contact-item">
             <i class="fa-solid fa-envelope"></i>
             <span><strong>Email</strong><a href="mailto:sahsipon@gmail.com">sahsipon@gmail.com</a></span>
@@ -581,6 +564,16 @@
             <a href="https://www.instagram.com/syedamin2k24/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           </div>
         </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-row">
+            <input type="text" id="cfName" placeholder="Your Name" required>
+            <input type="email" id="cfEmail" placeholder="Your Email" required>
+          </div>
+          <input type="text" id="cfSubject" placeholder="Subject" required>
+          <textarea id="cfMessage" rows="5" placeholder="Your Message" required></textarea>
+          <button class="btn" type="submit" id="cfSubmit"><span>Send Message</span> <i class="fa-solid fa-paper-plane"></i></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -611,9 +604,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=134"></script>
-  <script src="js/contact-earth.js?v=134"></script>
-  <script src="js/main.js?v=134"></script>
+  <script src="js/three-scene.js?v=135"></script>
+  <script src="js/main.js?v=135"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -627,7 +619,7 @@
       <img id="certImg" alt="Certificate" loading="lazy" decoding="async">
     </div>
   </div>
-  <script src="js/games.js?v=134" defer></script>
+  <script src="js/games.js?v=135" defer></script>
   <div id="gamesOverlay" hidden></div>
   <div class="clock-fab" id="clockFab">
     <button class="clock-toggle" id="clockToggle" type="button" aria-label="Show Bangladesh time" aria-expanded="false" aria-controls="bdWidget">
