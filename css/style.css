@@ -2513,25 +2513,6 @@ html[data-theme="light"] .ai-form input::placeholder{color:#7a89ad}
   .ai-form{padding:.8rem .9rem calc(.8rem + env(safe-area-inset-bottom))}
 }
 
-/* ===== v132: Virtual Store by Syed card thumbnail ===== */
-.shop-virtual{background:radial-gradient(320px 200px at 85% 0%,rgba(20,184,166,.5),transparent 60%),radial-gradient(280px 180px at 10% 100%,rgba(236,72,153,.45),transparent 60%),linear-gradient(135deg,#134e4a,#312e81)}
-.vs-room{position:relative;z-index:2;width:min(320px,94%);height:100%;max-height:150px;background:linear-gradient(180deg,#f6ead6 0 68%,#e8d5b5 68% 100%);border:1px solid rgba(255,255,255,.35);border-radius:14px;overflow:hidden;box-shadow:0 16px 34px rgba(0,0,0,.35);transition:transform .55s cubic-bezier(.22,.61,.36,1)}
-.project-card:hover .vs-room{transform:translateY(-4px) scale(1.02)}
-.vs-wall{padding:10px 0 2px;color:#111;text-align:center;line-height:1}
-.vs-wall strong{display:block;font-family:'Sora',sans-serif;font-style:italic;font-weight:900;font-size:1.35rem;letter-spacing:.02em}
-.vs-wall small{display:block;margin-top:2px;font-size:.5rem;font-weight:700;letter-spacing:.32em;color:#666}
-.vs-rail{display:flex;justify-content:center;gap:10px;margin:8px 14px 0;padding-top:8px;border-top:3px solid #333;font-size:1.35rem;line-height:1}
-.vs-rail span{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));animation:vsSway 3.4s ease-in-out infinite;transform-origin:top center}
-.vs-rail span:nth-child(2){animation-delay:.3s}.vs-rail span:nth-child(3){animation-delay:.6s}
-.vs-rail span:nth-child(4){animation-delay:.9s}.vs-rail span:nth-child(5){animation-delay:1.2s}
-@keyframes vsSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(1px)}}
-.vs-floor{height:12px;margin-top:6px;background:radial-gradient(60% 100% at 50% 0,rgba(236,72,153,.35),transparent 70%)}
-.vs-nav{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 8px 18px rgba(0,0,0,.2);white-space:nowrap}
-.vs-nav b,.vs-nav span{font-size:.55rem;font-weight:700;color:#555;padding:3px 8px;border-radius:999px}
-.vs-nav b{background:#111;color:#fff}
-@media(max-width:640px){.vs-rail{gap:7px;font-size:1.15rem}.vs-nav b,.vs-nav span{padding:3px 6px}}
-@media(prefers-reduced-motion:reduce){.vs-rail span{animation:none}.vs-room{transition:none}}
-
 /* v133 Contact Earth (screenshot match) */
 #contact .contact-earth-wrap{position:relative;overflow:hidden;border-radius:28px;padding:clamp(1.4rem,3.5vw,3rem);
   background:
