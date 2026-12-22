@@ -151,8 +151,18 @@
         return pa - pb;
       });
     }
+    /* Web Design filter only: Virtual Store by Syed last.
+       All keeps DOM order, where it sits 7th after GadgetKart BD. */
+    if (currentFilter === "design") {
+      matching.sort(function (a, b) {
+        var ta = a.querySelector("h3"), tb = b.querySelector("h3");
+        var va = ta && ta.textContent.trim() === "Virtual Store by Syed" ? 1 : 0;
+        var vb = tb && tb.textContent.trim() === "Virtual Store by Syed" ? 1 : 0;
+        return va - vb;
+      });
+    }
     cards.forEach(function (card) { card.style.order = ""; });
-    if (currentFilter === "development") {
+    if (currentFilter === "development" || currentFilter === "design") {
       matching.forEach(function (card, i) { card.style.order = String(i); });
     }
     cards.forEach(function (card) { card.classList.add("hide"); card.classList.remove("pop-in"); card.classList.remove("proj-in"); });
@@ -845,7 +855,7 @@
       "Facts about Syed Amin Hussain: Inventory Executive at Imperium Cable (HT Wires and Cables), USA, since April 2026; " +
       "previously Digital Marketing Specialist at LINK PULLER (2022-2024); SEO certified by Semrush and HubSpot; " +
       "BSc in Computer Science & Engineering from Metropolitan University; based in Sylhet, Bangladesh; " +
-      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include four e-commerce shops Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD, plus CalcSuite calculator and Calendar & Clock app (2027 calendar, Bangla calendar, Ramadan timetable, govt holidays, sticky notes and to-do) " +
+      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include four e-commerce shops Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD, a 3D Virtual Store by Syed (drag to look around clothing, caps, bags and shoes, cart and checkout), plus CalcSuite calculator and Calendar & Clock app (2027 calendar, Bangla calendar, Ramadan timetable, govt holidays, sticky notes and to-do) " +
       "e-commerce websites; web development is an extra skill he learned through courses, not his main profession. " +
       "Do not invent facts about him beyond these. For hiring or work inquiries, direct visitors to WhatsApp (+8801642922444), " +
       "email (sahsipon@gmail.com) or the contact form on this site.";
@@ -976,7 +986,7 @@
       var topic = "generic";
       if (has(["hire","contact","price","cost","rate","quote","budget","whatsapp","email","phone","number","jogajog","dam","koto taka","koto lagbe","যোগাযোগ","দাম","খরচ","নম্বর","হোয়াটসঅ্যাপ","ইমেইল","কাজ দিতে","নিয়োগ"])) topic = "hire";
       else if (has([" cv","resume","curriculum","সিভি","রিজিউম"])) topic = "cv";
-      else if (has(["project","bazar","website","portfolio","shop","store","ecommerce","e-commerce","prokolpo","banano","প্রজেক্ট","বাজার","ওয়েবসাইট","দোকান"])) topic = "projects";
+      else if (has(["project","bazar","virtual","website","portfolio","shop","store","ecommerce","e-commerce","prokolpo","banano","প্রজেক্ট","বাজার","ওয়েবসাইট","দোকান"])) topic = "projects";
       else if (has(["service","offer","seba","ki ki kore","ki kore","কি করে","কী করে","সেবা","সার্ভিস","কাজ কী","কাজ কি"])) topic = "services";
       else if (has(["experience","job","work history","career","chakri","obiggota","oviggota","অভিজ্ঞতা","চাকরি","কোথায় কাজ"])) topic = "experience";
       else if (has(["education","study","degree","university","college","porashona","শিক্ষা","পড়াশোনা","বিশ্ববিদ্যালয়","ডিগ্রি"])) topic = "education";
@@ -1013,9 +1023,9 @@
           bn: "এই page-এর My CV section-এ তাঁর CV দেখা ও download করা যাবে — CV section-এ scroll করুন বা উপরে View CV-তে click করুন।"
         },
         projects: {
-          en: "His projects include four e-commerce shops: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD — with cart, checkout and BDT prices — plus CalcSuite calculator and Calendar & Clock with Bangla calendar, Ramadan timetable, holidays, notes and to-do. You can open them from the Projects section on this page.",
-          rb: "Tar project-er moddhe ache 4ta e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ar GadgetKart BD — cart, checkout o BDT price shoho — aro CalcSuite calculator ar Calendar & Clock. Ei page-er Projects section theke khulte parben.",
-          bn: "তাঁর project-এর মধ্যে আছে ৪টা e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ও GadgetKart BD — cart, checkout ও BDT price-সহ — আরও CalcSuite calculator ও Calendar & Clock। এই page-এর Projects section থেকে খুলতে পারবেন।"
+          en: "His projects include four e-commerce shops: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD — with cart, checkout and BDT prices — plus a 3D Virtual Store by Syed — drag to look around clothing, caps, bags and shoes with cart and checkout — CalcSuite calculator and Calendar & Clock with Bangla calendar, Ramadan timetable, holidays, notes and to-do. You can open them from the Projects section on this page.",
+          rb: "Tar project-er moddhe ache 4ta e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ar GadgetKart BD — cart, checkout o BDT price shoho — aro 3D Virtual Store by Syed — drag kore clothing, caps, bags, shoes ghure dekha jay, cart o checkout shoho — CalcSuite calculator ar Calendar & Clock. Ei page-er Projects section theke khulte parben.",
+          bn: "তাঁর project-এর মধ্যে আছে ৪টা e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ও GadgetKart BD — cart, checkout ও BDT price-সহ — আরও 3D Virtual Store by Syed — drag করে clothing, caps, bags, shoes ঘুরে দেখা যায়, cart ও checkout-সহ — CalcSuite calculator ও Calendar & Clock। এই page-এর Projects section থেকে খুলতে পারবেন।"
         },
         experience: {
           en: "He has worked as an Inventory Executive at Imperium Cable (HT Wires and Cables), USA since April 2026. Before that he was a Digital Marketing Specialist at LINK PULLER (2022–2024), specialising in SEO.",
