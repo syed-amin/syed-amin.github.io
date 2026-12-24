@@ -1377,9 +1377,50 @@
       if (e.key === "Escape" && !modal.hidden) closeThesis();
     });
   }
+
+  function initStatModal(triggerId, modalId, closeAttr) {
+    var trigger = document.getElementById(triggerId);
+    var modal = document.getElementById(modalId);
+    if (!trigger || !modal) return;
+    var closeBtn = modal.querySelector(".dm-close");
+    var closing = false;
+    function openModal() {
+      if (!modal.hidden) return;
+      closing = false;
+      modal.classList.remove("closing");
+      modal.hidden = false;
+      modal.classList.remove("open");
+      void modal.offsetWidth;
+      modal.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeModal() {
+      if (modal.hidden || closing) return;
+      closing = true;
+      modal.classList.add("closing");
+      trigger.setAttribute("aria-expanded", "false");
+      setTimeout(function () {
+        modal.hidden = true;
+        modal.classList.remove("open", "closing");
+        document.body.style.overflow = "";
+        closing = false;
+        trigger.focus();
+      }, 280);
+    }
+    trigger.addEventListener("click", openModal);
+    modal.querySelectorAll("[" + closeAttr + "]").forEach(function (el) {
+      el.addEventListener("click", closeModal);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
+  function initAllStatModals(){initDmModal();initThesisModal();initStatModal("rolesStat","rolesModal","data-roles-close");initStatModal("seoStat","seoModal","data-seo-close");}
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){initDmModal();initRolesModal();initThesisModal();});
+    document.addEventListener("DOMContentLoaded", initAllStatModals);
   } else {
-    initDmModal();initRolesModal();initThesisModal();
+    initAllStatModals();
   }
 })();
