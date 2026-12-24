@@ -2533,3 +2533,4 @@ html[data-theme="light"] .ai-form input::placeholder{color:#7a89ad}
 @keyframes bdPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.bdmap-shape,.bd-pin{animation:none}}
 
+a.stat{text-decoration:none;cursor:pointer}
