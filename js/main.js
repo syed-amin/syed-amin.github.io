@@ -131,12 +131,12 @@
     });
   }
   /* Development filter order only: Calculator, Calendar & Clock,
-     Emergency Hotline, thesis last. All/other filters keep DOM order. */
+     Emergency Hotline. All/other filters keep DOM order
+     (thesis card is Web Design, first in All and Web Design). */
   var DEV_ORDER = {
     "Calculator": 0,
     "Calendar & Clock": 1,
-    "Emergency Hotline": 2,
-    "Rice Leaf Disease Classification": 3
+    "Emergency Hotline": 2
   };
   function applyProjects(animateIn) {
     var matching = cards.filter(function (card) {
