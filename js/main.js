@@ -1255,3 +1255,53 @@
   });
 })();
 
+
+/* LINK PULLER experience popup from the 2 Years stat.
+   Modal markup sits after this script tag, so init waits for DOM. */
+(function () {
+  function initDmModal() {
+    var trigger = document.getElementById("dmStat");
+    var modal = document.getElementById("dmModal");
+    if (!trigger || !modal) return;
+    var closeBtn = modal.querySelector(".dm-close");
+    var closing = false;
+    function openDm() {
+      if (!modal.hidden) return;
+      closing = false;
+      modal.classList.remove("closing");
+      modal.hidden = false;
+      /* restart the pop/text animations on every open */
+      modal.classList.remove("open");
+      void modal.offsetWidth;
+      modal.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeDm() {
+      if (modal.hidden || closing) return;
+      closing = true;
+      modal.classList.add("closing");
+      trigger.setAttribute("aria-expanded", "false");
+      setTimeout(function () {
+        modal.hidden = true;
+        modal.classList.remove("open", "closing");
+        document.body.style.overflow = "";
+        closing = false;
+        trigger.focus();
+      }, 280);
+    }
+    trigger.addEventListener("click", openDm);
+    modal.querySelectorAll("[data-dm-close]").forEach(function (el) {
+      el.addEventListener("click", closeDm);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeDm();
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDmModal);
+  } else {
+    initDmModal();
+  }
+})();
