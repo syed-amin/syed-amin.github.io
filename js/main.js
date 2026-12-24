@@ -1586,7 +1586,7 @@
    .dm-box can still scroll down; hides at the bottom / when it fits. */
 (function () {
   function setup(box) {
-    if (box.querySelector(".dm-scroll-arrow-wrap")) return;
+    if (box.dataset.scrollArrow) return; box.dataset.scrollArrow = "1";
     var wrap = document.createElement("div");
     wrap.className = "dm-scroll-arrow-wrap";
     wrap.setAttribute("aria-hidden", "true");
@@ -1597,19 +1597,32 @@
     btn.setAttribute("aria-label", "Scroll down");
     btn.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
     wrap.appendChild(btn);
-    box.appendChild(wrap);
+    var modalEl = box.closest(".dm-modal");
+    (modalEl || box).appendChild(wrap);
 
     function update() {
       var oy = window.getComputedStyle(box).overflowY;
       var scrollable = (oy === "auto" || oy === "scroll") &&
         box.scrollHeight > box.clientHeight + 4;
       var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 6;
-      box.classList.toggle("show-scroll-arrow", scrollable && !atBottom);
+      var show = scrollable && !atBottom;
+      box.classList.toggle("show-scroll-arrow", show);
+      wrap.classList.toggle("show-scroll-arrow", show);
+      if (show) {
+        var r = box.getBoundingClientRect();
+        if (window.innerWidth <= 700) {
+          wrap.style.left = Math.round(r.right - 48) + "px";
+        } else {
+          wrap.style.left = Math.round(r.right + 14) + "px";
+        }
+        wrap.style.top = Math.round(r.bottom - 58) + "px";
+      }
     }
     function updateSoon() {
       requestAnimationFrame(update);
       setTimeout(update, 120);
       setTimeout(update, 450);
+      setTimeout(update, 750);
     }
     btn.addEventListener("click", function () {
       box.scrollBy({ top: Math.round(box.clientHeight * 0.6), behavior: "smooth" });

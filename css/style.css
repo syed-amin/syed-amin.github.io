@@ -2663,3 +2663,9 @@ html[data-theme="light"] .dm-scroll-arrow{background:rgba(255,255,255,.88);borde
 html[data-theme="light"] .dm-scroll-arrow:hover{background:var(--grad);color:#fff}
 @media(max-width:560px){.dm-scroll-arrow{right:-4px;width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.dm-scroll-arrow{transition:none}.dm-scroll-arrow i{animation:none}}
+
+/* Popup down-arrow OUTSIDE box, floating in right blank area */
+.dm-scroll-arrow-wrap{position:absolute;bottom:auto;height:auto;z-index:5}
+.dm-scroll-arrow{position:static;right:auto;bottom:auto}
+.dm-scroll-arrow-wrap.show-scroll-arrow .dm-scroll-arrow{opacity:1;visibility:visible;transform:none}
+@media(max-width:700px){.dm-scroll-arrow{width:34px;height:34px}}
