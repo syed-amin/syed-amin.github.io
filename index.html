@@ -30,8 +30,8 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/favicon.svg?v=142" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/favicon.svg?v=142">
+  <link rel="icon" href="img/favicon.svg?v=143" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon.svg?v=143">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://i.imgur.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,8 +39,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=142">
-  <link rel="stylesheet" href="css/games.css?v=142">
+  <link rel="stylesheet" href="css/style.css?v=143">
+  <link rel="stylesheet" href="css/games.css?v=143">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -101,7 +101,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=142" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
+          <img src="img/profile-solid.svg?v=143" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -111,7 +111,7 @@
 
     <!-- Stats -->
     <section class="stats container reveal" aria-label="Highlights">
-      <div class="stat"><strong data-count="2">0</strong><span>Professional Roles</span></div>
+      <button class="stat stat-clickable" id="rolesStat" type="button" aria-haspopup="dialog" aria-controls="rolesModal" aria-expanded="false" title="View both professional roles"><strong data-count="2">0</strong><span>Professional Roles</span></button>
       <a class="stat" href="https://syed-amin.github.io/rice-leaf-disease-hybrid-tribackbone/" target="_blank" rel="noopener" title="Open Thesis Website"><strong data-count="97" data-suffix="%">0</strong><span>Thesis Model Accuracy</span></a>
       <button class="stat stat-clickable" id="dmStat" type="button" aria-haspopup="dialog" aria-controls="dmModal" aria-expanded="false" title="View LINK PULLER experience"><strong data-count="2">0</strong><span>Years in Digital Marketing</span></button>
       <div class="stat"><strong data-count="95" data-suffix="%">0</strong><span>SEO Skill Level</span></div>
@@ -125,7 +125,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=142" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
+          <img src="img/profile-right.svg?v=143" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -614,8 +614,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=142"></script>
-  <script src="js/main.js?v=142"></script>
+  <script src="js/three-scene.js?v=143"></script>
+  <script src="js/main.js?v=143"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -629,7 +629,7 @@
       <img id="certImg" alt="Certificate" loading="lazy" decoding="async">
     </div>
   </div>
-  <script src="js/games.js?v=142" defer></script>
+  <script src="js/games.js?v=143" defer></script>
   <div id="gamesOverlay" hidden></div>
   <div class="clock-fab" id="clockFab">
     <button class="clock-toggle" id="clockToggle" type="button" aria-label="Show Bangladesh time" aria-expanded="false" aria-controls="bdWidget">
@@ -690,6 +690,33 @@
       </div>
       <div class="dm-chips dm-anim" style="--d:.78s" aria-label="Skills used at LINK PULLER">
         <span>Guest Posting</span><span>Backlink Building</span><span>On-Page SEO</span><span>Off-Page SEO</span><span>Keyword Research</span><span>Meta Tag Optimization</span><span>Link-Building Strategy</span><span>Google Analytics</span><span>SEMrush</span>
+      </div>
+    </div>
+  </div>
+  <div class="dm-modal" id="rolesModal" hidden>
+    <div class="dm-backdrop" data-roles-close></div>
+    <div class="dm-box roles-box" role="dialog" aria-modal="true" aria-labelledby="rolesTitle">
+      <button class="dm-close" type="button" data-roles-close aria-label="Close professional roles"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="dm-glow" aria-hidden="true"></div>
+      <p class="dm-date dm-anim" style="--d:.05s">2 Professional Roles</p>
+      <h3 class="dm-title dm-anim" id="rolesTitle" style="--d:.14s">My Professional Journey</h3>
+      <div class="roles-grid">
+        <article class="role-card dm-anim" style="--d:.26s">
+          <p class="dm-date">01 April 2026 &mdash; Present</p>
+          <h4>Inventory Executive</h4>
+          <p class="dm-company">IMPERIUM CABLE</p>
+          <p class="role-sub">HT Wires and Cables &middot; USA</p>
+          <p class="dm-text">Managing <strong>warehouse operations</strong> and <strong>inventory control</strong> &mdash; accurate stock records, smooth <strong>order processing</strong> and data-driven <strong>reporting</strong> with <strong>QuickBooks</strong>.</p>
+          <div class="dm-chips"><span>Warehouse Management</span><span>Inventory Control</span><span>Order Processing</span><span>QuickBooks</span><span>Reporting</span></div>
+        </article>
+        <article class="role-card dm-anim" style="--d:.42s">
+          <p class="dm-date">May 2022 &mdash; May 2024</p>
+          <h4>Digital Marketing Specialist</h4>
+          <p class="dm-company">LINK PULLER</p>
+          <p class="role-sub">SEO Specialist</p>
+          <p class="dm-text">Provided <strong>guest post services</strong> and <strong>high-quality backlinks</strong>, with complete <strong>on-page &amp; off-page SEO</strong>, keyword research and analytics via Google Analytics &amp; SEMrush.</p>
+          <div class="dm-chips"><span>SEO</span><span>Guest Posting</span><span>Backlinks</span><span>On-Page SEO</span><span>Off-Page SEO</span></div>
+        </article>
       </div>
     </div>
   </div>

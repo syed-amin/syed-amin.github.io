@@ -1133,6 +1133,45 @@
     }
   }
 
+  function initRolesModal() {
+    var trigger = document.getElementById("rolesStat");
+    var modal = document.getElementById("rolesModal");
+    if (!trigger || !modal) return;
+    var closeBtn = modal.querySelector(".dm-close");
+    var closing = false;
+    function openRoles() {
+      if (!modal.hidden) return;
+      closing = false;
+      modal.classList.remove("closing");
+      modal.hidden = false;
+      modal.classList.remove("open");
+      void modal.offsetWidth;
+      modal.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeRoles() {
+      if (modal.hidden || closing) return;
+      closing = true;
+      modal.classList.add("closing");
+      trigger.setAttribute("aria-expanded", "false");
+      setTimeout(function () {
+        modal.hidden = true;
+        modal.classList.remove("open", "closing");
+        document.body.style.overflow = "";
+        closing = false;
+        trigger.focus();
+      }, 280);
+    }
+    trigger.addEventListener("click", openRoles);
+    modal.querySelectorAll("[data-roles-close]").forEach(function (el) {
+      el.addEventListener("click", closeRoles);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeRoles();
+    });
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
@@ -1300,8 +1339,8 @@
     });
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDmModal);
+    document.addEventListener("DOMContentLoaded", function(){initDmModal();initRolesModal();});
   } else {
-    initDmModal();
+    initDmModal();initRolesModal();
   }
 })();
