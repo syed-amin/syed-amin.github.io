@@ -1417,7 +1417,87 @@
       if (e.key === "Escape" && !modal.hidden) closeModal();
     });
   }
-  function initAllStatModals(){initDmModal();initThesisModal();initStatModal("rolesStat","rolesModal","data-roles-close");initStatModal("seoStat","seoModal","data-seo-close");}
+  function initSkillModal() {
+    var modal = document.getElementById("skillModal");
+    var cards = document.querySelectorAll(".skill-card[data-skill]");
+    if (!modal || !cards.length) return;
+    var SKILLS = [
+      {title:"Inventory Management",pct:92,tag:"QUICKBOOKS \u00B7 STOCK ACCURACY",icon:"fa-boxes-stacked",role:"Inventory Executive \u00B7 Imperium Cable, USA",
+       t1:"I keep <strong>warehouse inventory levels</strong> accurate every day \u2014 tracking stock in and out with <strong>QuickBooks</strong>, checking quantities and fixing mismatches before they become problems.",
+       t2:"Careful <strong>stock control</strong> means orders never wait for missing items, and management always sees the <strong>real stock position</strong> for every wire & cable product.",
+       hi:[["92%","Skill Level"],["QuickBooks","Inventory System"],["Daily","Stock Accuracy"]],
+       chips:["Inventory Control","QuickBooks","Stock Accuracy","Stock Levels","Cycle Counting","SKU Tracking","Reorder Planning","Warehouse Stock"]},
+      {title:"Order Processing & Stock Control",pct:90,tag:"WIRE & CABLE ORDERS \u00B7 END TO END",icon:"fa-truck-ramp-box",role:"Order Processing \u00B7 Imperium Cable, USA",
+       t1:"I maintain and process <strong>wire & cable orders</strong> efficiently from start to finish \u2014 checking stock, preparing quantities and keeping every order on track.",
+       t2:"With tight <strong>stock control</strong> behind each order, customers get the right items on time and the warehouse never promises what it does not have.",
+       hi:[["90%","Skill Level"],["End to End","Order Handling"],["On Time","Order Delivery"]],
+       chips:["Order Processing","Stock Control","Order Tracking","Quantity Checking","Dispatch Support","Customer Orders","Stock Reservation","Delivery Coordination"]},
+      {title:"Reporting & Data Analysis",pct:92,tag:"EXCEL REPORTS \u00B7 COMPANY DATA",icon:"fa-chart-line",role:"Reporting \u00B7 Imperium Cable, USA",
+       t1:"I prepare clear <strong>inventory reports</strong> and analyse <strong>company data</strong> so decisions are based on real numbers, not guesses.",
+       t2:"My <strong>Excel-based price & stock sheets</strong> keep quantities, prices and totals exact \u2014 checked carefully, formatted cleanly and easy for the team to use.",
+       hi:[["92%","Skill Level"],["Excel","Price & Stock Sheets"],["Exact","Verified Numbers"]],
+       chips:["Inventory Reporting","Data Analysis","Microsoft Excel","Price Sheets","Stock Sheets","Quantity Checking","Data Accuracy","Business Decisions"]},
+      {title:"Warehouse & Supply Chain",pct:88,tag:"WAREHOUSE OPERATIONS \u00B7 DAILY COORDINATION",icon:"fa-warehouse",role:"Warehouse Operations \u00B7 Imperium Cable, USA",
+       t1:"I support smooth <strong>warehouse management</strong> \u2014 organised stock, clear locations and daily operations that run without confusion.",
+       t2:"Through <strong>supply chain coordination</strong> with the team, incoming and outgoing stock stays balanced, so daily work keeps moving on schedule.",
+       hi:[["88%","Skill Level"],["Daily","Warehouse Operations"],["Team","Supply Coordination"]],
+       chips:["Warehouse Management","Supply Chain","Stock Organisation","Daily Operations","Team Coordination","Goods In & Out","Storage Planning","Process Support"]},
+      {title:"SEO \u2014 On-page & Off-page",pct:95,tag:"GOOGLE RANKING \u00B7 LINK PULLER",icon:"fa-magnifying-glass-chart",role:"SEO Specialist \u00B7 May 2022 \u2014 May 2024",
+       t1:"As an <strong>SEO Specialist</strong> at LINK PULLER, I helped websites <strong>rank higher on Google</strong> with complete <strong>on-page and off-page SEO</strong>.",
+       t2:"My work covered <strong>keyword research</strong>, meta optimization, <strong>guest post services</strong> and high-quality <strong>backlink building</strong> \u2014 tracked with Google Analytics and SEMrush, and certified by <strong>Semrush & HubSpot</strong>.",
+       hi:[["95%","Skill Level"],["Google","Ranking"],["Certified","Semrush & HubSpot"]],
+       chips:["On-Page SEO","Off-Page SEO","Keyword Research","Meta Optimization","Guest Posting","Backlink Building","Google Analytics","SEMrush"]},
+      {title:"Digital Campaigns & Analytics",pct:90,tag:"CAMPAIGNS \u00B7 ANALYTICS \u00B7 WORDPRESS",icon:"fa-bullhorn",role:"Digital Marketing Specialist \u00B7 LINK PULLER",
+       t1:"I develop <strong>digital marketing campaigns</strong> that reach the right audience \u2014 including <strong>email marketing</strong>, social media and content marketing.",
+       t2:"Results are measured with <strong>Google Analytics</strong> and <strong>SEMrush</strong>, and I also handle <strong>WordPress customization</strong>, <strong>Shopify</strong> store marketing and smart <strong>AI tools</strong> to work faster.",
+       hi:[["90%","Skill Level"],["Analytics","Google & SEMrush"],["WordPress","Shopify & Email"]],
+       chips:["Digital Campaigns","Google Analytics","SEMrush","Email Marketing","Social Media Marketing","Content Marketing","WordPress Customizer","Shopify","AI Tools"]}
+    ];
+    var closeBtn = modal.querySelector(".dm-close");
+    var closing = false, lastCard = null;
+    function set(id, html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
+    function openSkill(card) {
+      var s = SKILLS[+card.getAttribute("data-skill")];
+      if (!s || !modal.hidden) return;
+      lastCard = card; closing = false;
+      set("skillPercent", s.pct + "% Skill Level");
+      set("skillTitle", s.title);
+      set("skillTag", s.tag);
+      set("skillRole", '<i class="fa-solid ' + s.icon + '" aria-hidden="true"></i> ' + s.role);
+      set("skillText1", s.t1); set("skillText2", s.t2);
+      set("skillHighlights", s.hi.map(function(h){return "<div><strong>"+h[0]+"</strong><span>"+h[1]+"</span></div>";}).join(""));
+      set("skillChips", s.chips.map(function(c){return "<span>"+c+"</span>";}).join(""));
+      var fill = document.getElementById("skillBarFill");
+      if (fill) { fill.style.width = "0"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = s.pct + "%"; }); }); }
+      modal.classList.remove("closing");
+      modal.hidden = false;
+      modal.classList.remove("open"); void modal.offsetWidth; modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeSkill() {
+      if (modal.hidden || closing) return;
+      closing = true; modal.classList.add("closing");
+      setTimeout(function(){
+        modal.hidden = true; modal.classList.remove("open","closing");
+        document.body.style.overflow = ""; closing = false;
+        if (lastCard) lastCard.focus();
+      }, 280);
+    }
+    cards.forEach(function(card){
+      card.addEventListener("click", function(){ openSkill(card); });
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSkill(card); }
+      });
+    });
+    modal.querySelectorAll("[data-skill-close]").forEach(function(el){
+      el.addEventListener("click", closeSkill);
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !modal.hidden) closeSkill();
+    });
+  }
+  function initAllStatModals(){initSkillModal();initDmModal();initThesisModal();initStatModal("rolesStat","rolesModal","data-roles-close");initStatModal("seoStat","seoModal","data-seo-close");}
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAllStatModals);
   } else {
