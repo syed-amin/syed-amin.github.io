@@ -1581,3 +1581,58 @@
     initAllStatModals();
   }
 })();
+
+/* Popup down-arrow hint: shows at the side blank area only while a
+   .dm-box can still scroll down; hides at the bottom / when it fits. */
+(function () {
+  function setup(box) {
+    if (box.querySelector(".dm-scroll-arrow-wrap")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "dm-scroll-arrow-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dm-scroll-arrow";
+    btn.tabIndex = -1;
+    btn.setAttribute("aria-label", "Scroll down");
+    btn.innerHTML = '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+
+    function update() {
+      var oy = window.getComputedStyle(box).overflowY;
+      var scrollable = (oy === "auto" || oy === "scroll") &&
+        box.scrollHeight > box.clientHeight + 4;
+      var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 6;
+      box.classList.toggle("show-scroll-arrow", scrollable && !atBottom);
+    }
+    function updateSoon() {
+      requestAnimationFrame(update);
+      setTimeout(update, 120);
+      setTimeout(update, 450);
+    }
+    btn.addEventListener("click", function () {
+      box.scrollBy({ top: Math.round(box.clientHeight * 0.6), behavior: "smooth" });
+    });
+    box.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", updateSoon, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(updateSoon).observe(box);
+    var modal = box.closest(".dm-modal");
+    if (modal && window.MutationObserver) {
+      new MutationObserver(updateSoon).observe(modal, {
+        attributes: true, attributeFilter: ["hidden", "class"]
+      });
+      /* skill/AI popups swap content before opening */
+      new MutationObserver(updateSoon).observe(box, { childList: true, subtree: true });
+    }
+    updateSoon();
+  }
+  function init() {
+    document.querySelectorAll(".dm-box").forEach(setup);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
