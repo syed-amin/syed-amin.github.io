@@ -2620,3 +2620,24 @@ html[data-theme="light"] .role-card{background:rgba(255,255,255,.75)}
 html[data-theme="light"] .skill-bar{background:rgba(60,70,160,.14)}
 @media(max-width:700px){.skill-box{overflow-y:auto;padding:1.6rem 1.2rem 1.3rem}.skill-box .dm-title{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.skill-bar span{transition:none}}
+
+/* AI Tools I Use row + popups */
+.ai-tools{margin-top:1.7rem}
+button.ai-badge{font:inherit;color:inherit;cursor:pointer}
+button.ai-badge:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.ai-more-btn{font-weight:800;letter-spacing:.06em}
+.ai-box{width:min(480px,100%);max-height:92dvh;overflow:hidden;padding:1.7rem 2rem 1.6rem}
+.ai-box .dm-title{font-size:1.6rem;margin:.5rem 0 .3rem}
+.ai-box .dm-text{font-size:.95rem;line-height:1.65;margin:.7rem 0}
+.ai-box .dm-chips{margin:.4rem 0 .2rem}
+.ai-box .thesis-open-btn{margin-top:1.1rem}
+.ai-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1.1rem}
+.ai-more-grid a{display:flex;align-items:center;gap:.55rem;padding:.75rem .95rem;border-radius:16px;text-decoration:none;font-weight:700;color:var(--text);background:rgba(109,92,255,.12);border:1px solid rgba(109,92,255,.38);transition:.25s}
+.ai-more-grid a i{color:var(--accent-2)}
+.ai-more-grid a span{margin-left:auto;color:var(--accent-2)}
+.ai-more-grid a:hover{background:var(--grad);color:#fff;transform:translateY(-2px)}
+.ai-more-grid a:hover i,.ai-more-grid a:hover span{color:#fff}
+.ai-more-grid a:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+html[data-theme="light"] .ai-more-grid a{background:rgba(109,92,255,.08)}
+@media(max-width:560px){.ai-box{overflow-y:auto;padding:1.6rem 1.2rem 1.4rem}.ai-more-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ai-more-grid a{transition:none}.ai-more-grid a:hover{transform:none}}

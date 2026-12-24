@@ -1497,7 +1497,84 @@
       if (e.key === "Escape" && !modal.hidden) closeSkill();
     });
   }
-  function initAllStatModals(){initSkillModal();initDmModal();initThesisModal();initStatModal("rolesStat","rolesModal","data-roles-close");initStatModal("seoStat","seoModal","data-seo-close");}
+
+  function initAiModal() {
+    var modal = document.getElementById("aiModal");
+    var moreModal = document.getElementById("aiMoreModal");
+    var badges = document.querySelectorAll(".ai-badge[data-ai]");
+    var moreBtn = document.getElementById("aiMoreBtn");
+    if (!modal || !badges.length) return;
+    var AI = [
+      {name:"ChatGPT",tag:"OPENAI \u00B7 IDEAS & WRITING",url:"https://chatgpt.com",
+       text:"I use <strong>ChatGPT</strong> for quick <strong>ideas, writing help</strong> and explaining difficult topics in simple words \u2014 from SEO content drafts to everyday problem solving.",
+       chips:["Ideas","Writing Help","SEO Content","Explanations"]},
+      {name:"Claude",tag:"ANTHROPIC \u00B7 LONG TEXT & CODING",url:"https://claude.ai",
+       text:"I use <strong>Claude</strong> for <strong>long documents, careful writing</strong> and <strong>coding help</strong> when I need detailed, well-structured answers.",
+       chips:["Long Documents","Writing","Coding Help","Analysis"]},
+      {name:"Gemini",tag:"GOOGLE \u00B7 SEARCH & GOOGLE TOOLS",url:"https://gemini.google.com",
+       text:"I use <strong>Gemini</strong> for <strong>Google-connected research</strong>, quick summaries and help with <strong>Docs, Sheets and everyday Google tasks</strong>.",
+       chips:["Research","Summaries","Google Tools","Brainstorming"]},
+      {name:"Copilot",tag:"MICROSOFT \u00B7 OFFICE & WINDOWS",url:"https://copilot.microsoft.com",
+       text:"I use <strong>Copilot</strong> inside <strong>Microsoft Office</strong> \u2014 helping with <strong>Excel, Word and PowerPoint</strong> work, formulas and document drafting.",
+       chips:["Excel Help","Word & PowerPoint","Formulas","Drafting"]},
+      {name:"Perplexity AI",tag:"AI SEARCH \u00B7 SOURCES & FACTS",url:"https://www.perplexity.ai",
+       text:"I use <strong>Perplexity AI</strong> for <strong>fast research with sources</strong> \u2014 checking facts, comparing options and finding <strong>up-to-date information</strong> quickly.",
+       chips:["Research","Fact Checking","Sources","Comparisons"]},
+      {name:"Muse AI",tag:"MY AI ASSISTANT \u00B7 WEBSITES & WORK",url:"https://muse.ai",
+       text:"I use <strong>Muse AI</strong> as my personal assistant to <strong>build and update my websites</strong>, check <strong>inventory sheets</strong> and prepare documents and designs.",
+       chips:["Websites","Inventory Sheets","Documents","Design Help"]}
+    ];
+    function set(id, html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
+    function wire(m, closeAttr, getTrigger) {
+      var closeBtn = m.querySelector(".dm-close");
+      var closing = false, lastTrigger = null;
+      function open(trigger) {
+        if (!m.hidden) return;
+        lastTrigger = trigger || getTrigger();
+        closing = false;
+        m.classList.remove("closing");
+        m.hidden = false;
+        m.classList.remove("open"); void m.offsetWidth; m.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (closeBtn) closeBtn.focus();
+      }
+      function close() {
+        if (m.hidden || closing) return;
+        closing = true; m.classList.add("closing");
+        setTimeout(function(){
+          m.hidden = true; m.classList.remove("open","closing");
+          document.body.style.overflow = ""; closing = false;
+          if (lastTrigger) lastTrigger.focus();
+        }, 280);
+      }
+      m.querySelectorAll("[" + closeAttr + "]").forEach(function(el){
+        el.addEventListener("click", close);
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape" && !m.hidden) close();
+      });
+      return open;
+    }
+    var openAi = wire(modal, "data-ai-close", function(){ return badges[0]; });
+    badges.forEach(function(badge){
+      badge.addEventListener("click", function(){
+        var a = AI[+badge.getAttribute("data-ai")];
+        if (!a) return;
+        set("aiTitle", a.name);
+        set("aiTag", a.tag);
+        set("aiText", a.text);
+        set("aiChips", a.chips.map(function(c){return "<span>"+c+"</span>";}).join(""));
+        var go = document.getElementById("aiGoBtn");
+        if (go) go.href = a.url;
+        openAi(badge);
+      });
+    });
+    if (moreModal && moreBtn) {
+      var openMore = wire(moreModal, "data-ai-more-close", function(){ return moreBtn; });
+      moreBtn.addEventListener("click", function(){ openMore(moreBtn); });
+    }
+  }
+  function initAllStatModals(){initAiModal();initSkillModal();initDmModal();initThesisModal();initStatModal("rolesStat","rolesModal","data-roles-close");initStatModal("seoStat","seoModal","data-seo-close");}
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initAllStatModals);
   } else {
