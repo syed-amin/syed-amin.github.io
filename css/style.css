@@ -2595,3 +2595,9 @@ html[data-theme="light"] .dm-chips span{background:rgba(109,92,255,.09)}
 .role-sub{color:var(--accent-2);font-weight:700;margin:.5rem 0 .8rem}
 html[data-theme="light"] .role-card{background:rgba(255,255,255,.75)}
 @media(max-width:700px){.roles-grid{grid-template-columns:1fr}}
+
+/* Thesis overview popup (97% stat) */
+.thesis-open-btn{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.4rem;padding:.85rem 1.6rem;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 34px rgba(109,92,255,.35);transition:.3s}
+.thesis-open-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(109,92,255,.45)}
+.thesis-open-btn:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.thesis-open-btn{transition:none}.thesis-open-btn:hover{transform:none}}
