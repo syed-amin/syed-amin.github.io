@@ -262,3 +262,16 @@
   .gz-title{font-size:1.55rem}
   .gz-btn{padding:.5rem .8rem;font-size:.86rem}
 }
+
+/* Tic Tac Toe score reset */
+.gz-btn.reset-score{background:linear-gradient(180deg,#fb7185,#e11d48 58%,#be123c);border-color:transparent;color:#fff;box-shadow:0 4px 0 #881337,0 10px 24px rgba(225,29,72,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.gz-btn.reset-score:hover{border-color:transparent;filter:brightness(1.07)}
+.gz-btn.reset-score:active{box-shadow:0 1px 0 #881337,0 5px 14px rgba(225,29,72,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.gz-reset-icon{display:inline-block;font-weight:900}
+.gz-btn.reset-score.spinning .gz-reset-icon{animation:gzResetSpin .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes gzResetSpin{from{transform:rotate(0) scale(1)}55%{transform:rotate(-300deg) scale(1.35)}to{transform:rotate(-360deg) scale(1)}}
+.gz-score-reset-pop{animation:gzScoreResetPop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gzScoreResetPop{35%{transform:scale(1.025);filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){
+  .gz-btn.reset-score.spinning .gz-reset-icon,.gz-score-reset-pop{animation:none}
+}

@@ -202,6 +202,30 @@
     var again = el('<button class="gz-btn primary" type="button">↻ New Round</button>');
     again.onclick = function () { sfx.move(); reset(); };
     actions.appendChild(again);
+    var resetScore = el('<button class="gz-btn reset-score" type="button" aria-label="Reset Tic Tac Toe score"><span class="gz-reset-icon" aria-hidden="true">↺</span> Reset Score</button>');
+    resetScore.onclick = function () {
+      cleanup();
+      scores.ttt = { x: 0, o: 0, d: 0 };
+      saveScores();
+      sb.set("x", 0); sb.set("o", 0); sb.set("d", 0);
+      vs.setScore("left", 0); vs.setScore("right", 0);
+      reset();
+      status.textContent = mode === "2p" ? "Score reset · Player X's turn" : "Score reset · Your turn (X)";
+      resetScore.classList.remove("spinning");
+      sb.classList.remove("gz-score-reset-pop");
+      vs.classList.remove("gz-score-reset-pop");
+      void resetScore.offsetWidth;
+      resetScore.classList.add("spinning");
+      sb.classList.add("gz-score-reset-pop");
+      vs.classList.add("gz-score-reset-pop");
+      sfx.pop();
+      later(function () {
+        resetScore.classList.remove("spinning");
+        sb.classList.remove("gz-score-reset-pop");
+        vs.classList.remove("gz-score-reset-pop");
+      }, 650);
+    };
+    actions.appendChild(resetScore);
     var vs = vsBar({ name: "You", sub: "Player X", photo: true, score: score("ttt", "x") },
                    { name: "Computer", sub: "Player O", emoji: "🤖", color: "#7c2d52", score: score("ttt", "o") });
     panel.appendChild(vs); panel.appendChild(sb); panel.appendChild(status); panel.appendChild(grid); panel.appendChild(actions);
