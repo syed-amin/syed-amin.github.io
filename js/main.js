@@ -845,8 +845,8 @@
       "Facts about Syed Amin Hussain: Inventory Executive at Imperium Cable (HT Wires and Cables), USA, since April 2026; " +
       "previously Digital Marketing Specialist at LINK PULLER (2022-2024); SEO certified by Semrush and HubSpot; " +
       "BSc in Computer Science & Engineering from Metropolitan University; based in Sylhet, Bangladesh; " +
-      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; projects include four e-commerce shops Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD, plus Bangladesh Explorer animated map (64 districts, tourism, search, quiz), CalcSuite calculator and Calendar & Clock app (2027 calendar, Bangla calendar, Ramadan timetable, govt holidays, sticky notes and to-do) " +
-      "e-commerce websites; web development is an extra skill he learned through courses, not his main profession. " +
+      "email sahsipon@gmail.com; phone/WhatsApp +8801642922444; his first project is his BSc thesis Rice Leaf Disease Classification (Hybrid Tri-Backbone CNN + Transformer, 97.66% validation, 96.10% external, live at https://syed-amin.github.io/rice-leaf-disease-hybrid-tribackbone/); other projects include four e-commerce shops Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD, plus Bangladesh Explorer animated map (64 districts, tourism, search, quiz), CalcSuite calculator and Calendar & Clock app (2027 calendar, Bangla calendar, Ramadan timetable, govt holidays, sticky notes and to-do) " +
+      "AI tools he uses: ChatGPT, Claude, Gemini, Copilot, Perplexity AI and Muse AI, plus Grok, Meta AI, Microsoft Designer, NotebookLM, Google Flow and AI Studio; web development is an extra skill he learned through courses, not his main profession. " +
       "Do not invent facts about him beyond these. For hiring or work inquiries, direct visitors to WhatsApp (+8801642922444), " +
       "email (sahsipon@gmail.com) or the contact form on this site.";
 
@@ -976,7 +976,8 @@
       var topic = "generic";
       if (has(["hire","contact","price","cost","rate","quote","budget","whatsapp","email","phone","number","jogajog","dam","koto taka","koto lagbe","যোগাযোগ","দাম","খরচ","নম্বর","হোয়াটসঅ্যাপ","ইমেইল","কাজ দিতে","নিয়োগ"])) topic = "hire";
       else if (has([" cv","resume","curriculum","সিভি","রিজিউম"])) topic = "cv";
-      else if (has(["project","map","bangladesh explorer","bazar","website","portfolio","shop","store","ecommerce","e-commerce","prokolpo","banano","প্রজেক্ট","বাজার","ওয়েবসাইট","দোকান"])) topic = "projects";
+      else if (has(["ai tool","tools","chatgpt","claude","gemini","copilot","perplexity","grok","notebooklm","টুল","এআই"])) topic = "tools";
+      else if (has(["thesis","rice leaf","project","map","bangladesh explorer","bazar","website","portfolio","shop","store","ecommerce","e-commerce","prokolpo","banano","প্রজেক্ট","বাজার","ওয়েবসাইট","দোকান"])) topic = "projects";
       else if (has(["service","offer","seba","ki ki kore","ki kore","কি করে","কী করে","সেবা","সার্ভিস","কাজ কী","কাজ কি"])) topic = "services";
       else if (has(["experience","job","work history","career","chakri","obiggota","oviggota","অভিজ্ঞতা","চাকরি","কোথায় কাজ"])) topic = "experience";
       else if (has(["education","study","degree","university","college","porashona","শিক্ষা","পড়াশোনা","বিশ্ববিদ্যালয়","ডিগ্রি"])) topic = "education";
@@ -1013,9 +1014,14 @@
           bn: "এই page-এর My CV section-এ তাঁর CV দেখা ও download করা যাবে — CV section-এ scroll করুন বা উপরে View CV-তে click করুন।"
         },
         projects: {
-          en: "His projects include four e-commerce shops: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD — with cart, checkout and BDT prices — plus Bangladesh Explorer animated map with 64 districts, tourism places, search and quiz, CalcSuite calculator and Calendar & Clock with Bangla calendar, Ramadan timetable, holidays, notes and to-do. You can open them from the Projects section on this page.",
-          rb: "Tar project-er moddhe ache 4ta e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ar GadgetKart BD — cart, checkout o BDT price shoho — aro Bangladesh Explorer animated map (64 jela, tourism, search, quiz), CalcSuite calculator ar Calendar & Clock. Ei page-er Projects section theke khulte parben.",
-          bn: "তাঁর project-এর মধ্যে আছে ৪টা e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ও GadgetKart BD — cart, checkout ও BDT price-সহ — আরও Bangladesh Explorer animated map (৬৪ জেলা, পর্যটন, search, quiz), CalcSuite calculator ও Calendar & Clock। এই page-এর Projects section থেকে খুলতে পারবেন।"
+          en: "His first project is his BSc thesis Rice Leaf Disease Classification — Hybrid Tri-Backbone (CNN + Transformer), 97.66% validation and 96.10% external accuracy, live at https://syed-amin.github.io/rice-leaf-disease-hybrid-tribackbone/ — plus four e-commerce shops: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD and GadgetKart BD — with cart, checkout and BDT prices — plus Bangladesh Explorer animated map with 64 districts, tourism places, search and quiz, CalcSuite calculator and Calendar & Clock with Bangla calendar, Ramadan timetable, holidays, notes and to-do. You can open them from the Projects section on this page.",
+          rb: "Tar prothom project tar BSc thesis Rice Leaf Disease Classification — Hybrid Tri-Backbone (CNN + Transformer), 97.66% validation o 96.10% external accuracy, live https://syed-amin.github.io/rice-leaf-disease-hybrid-tribackbone/ — aro ache 4ta e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ar GadgetKart BD — cart, checkout o BDT price shoho — aro Bangladesh Explorer animated map (64 jela, tourism, search, quiz), CalcSuite calculator ar Calendar & Clock. Ei page-er Projects section theke khulte parben.",
+          bn: "তাঁর প্রথম project তাঁর BSc thesis Rice Leaf Disease Classification — Hybrid Tri-Backbone (CNN + Transformer), 97.66% validation ও 96.10% external accuracy, live https://syed-amin.github.io/rice-leaf-disease-hybrid-tribackbone/ — আরও আছে ৪টা e-commerce shop: Mobile Bazar BD, Shoe Bazar BD, Food Bazar BD ও GadgetKart BD — cart, checkout ও BDT price-সহ — আরও Bangladesh Explorer animated map (৬৪ জেলা, পর্যটন, search, quiz), CalcSuite calculator ও Calendar & Clock। এই page-এর Projects section থেকে খুলতে পারবেন।"
+        },
+        tools: {
+          en: "AI tools he uses: ChatGPT, Claude, Gemini, Copilot, Perplexity AI and Muse AI — plus Grok, Meta AI, Microsoft Designer, NotebookLM, Google Flow and AI Studio. See the AI Tools I Use section on this page.",
+          rb: "Tini je AI tool use koren: ChatGPT, Claude, Gemini, Copilot, Perplexity AI ar Muse AI — aro Grok, Meta AI, Microsoft Designer, NotebookLM, Google Flow ar AI Studio. Ei page-er AI Tools I Use section-e dekhun.",
+          bn: "তিনি যে AI tool use করেন: ChatGPT, Claude, Gemini, Copilot, Perplexity AI ও Muse AI — আরও Grok, Meta AI, Microsoft Designer, NotebookLM, Google Flow ও AI Studio। এই page-এর AI Tools I Use section-এ দেখুন।"
         },
         experience: {
           en: "He has worked as an Inventory Executive at Imperium Cable (HT Wires and Cables), USA since April 2026. Before that he was a Digital Marketing Specialist at LINK PULLER (2022–2024), specialising in SEO.",
