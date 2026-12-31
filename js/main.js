@@ -1698,15 +1698,20 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 
-/* ===== v165: intro video modal (only close/Esc/backdrop pauses) ===== */
+/* ===== v166: intro video modal — full Blob preload, no mid-play stall ===== */
 (function(){
   function init(){
+    var VIDEO_URL="video/portfolio-intro.mp4?v=3";
     var btn=document.getElementById("introVideoBtn"),
         modal=document.getElementById("introVideoModal"),
         video=document.getElementById("introVideo"),
         speed=document.getElementById("introSpeedBtn"),
-        overlay=document.getElementById("introVideoOverlay");
+        overlay=document.getElementById("introVideoOverlay"),
+        loading=document.getElementById("introVideoLoading"),
+        loadingText=document.getElementById("introVideoLoadingText"),
+        progressBar=document.getElementById("introVideoProgressBar");
     if(!btn||!modal||!video)return;
+    var blobUrl=null, loadPromise=null, openToken=0;
     function showOverlay(label,icon){
       if(!overlay)return;
       overlay.querySelector(".intro-video-overlay-text").textContent=label;
@@ -1715,19 +1720,85 @@
       overlay.hidden=false;
     }
     function hideOverlay(){if(overlay)overlay.hidden=true;}
+    function showLoading(pct){
+      if(!loading)return;
+      loading.hidden=false;
+      if(typeof pct==="number"&&isFinite(pct)){
+        pct=Math.max(0,Math.min(100,Math.round(pct)));
+        if(loadingText)loadingText.textContent="Loading video… "+pct+"%";
+        if(progressBar)progressBar.style.width=pct+"%";
+      }else{
+        if(loadingText)loadingText.textContent="Loading video…";
+        if(progressBar)progressBar.style.width="35%";
+      }
+    }
+    function hideLoading(){if(loading)loading.hidden=true;}
     function tryPlay(){
-      hideOverlay();
+      hideOverlay();hideLoading();
       var p=video.play();
       if(p&&p.catch)p.catch(function(){showOverlay("Play","fa-play");});
     }
+    function fetchBlob(onProgress){
+      if(blobUrl)return Promise.resolve(blobUrl);
+      if(loadPromise)return loadPromise;
+      loadPromise=fetch(VIDEO_URL).then(function(res){
+        if(!res.ok)throw new Error("Video fetch failed: "+res.status);
+        var total=parseInt(res.headers.get("Content-Length")||"0",10)||0;
+        if(!res.body||!res.body.getReader){
+          return res.blob();
+        }
+        var reader=res.body.getReader(), chunks=[], received=0;
+        function pump(){
+          return reader.read().then(function(result){
+            if(result.done)return new Blob(chunks,{type:"video/mp4"});
+            chunks.push(result.value);received+=result.value.length;
+            if(total>0)onProgress(received/total*100);
+            else onProgress(null);
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function(blob){
+        blobUrl=URL.createObjectURL(blob);
+        return blobUrl;
+      }).catch(function(err){
+        loadPromise=null; /* allow retry on next open */
+        throw err;
+      });
+      return loadPromise;
+    }
     function open(){
+      var token=++openToken;
       modal.hidden=false;document.body.style.overflow="hidden";
       video.playbackRate=1;if(speed)speed.textContent="1x";
-      if(video.ended)video.currentTime=0;
-      tryPlay();
+      hideOverlay();
+      if(blobUrl){
+        hideLoading();
+        if(video.src!==blobUrl){video.src=blobUrl;video.load();}
+        if(video.ended)video.currentTime=0;
+        tryPlay();
+        return;
+      }
+      showLoading(0);
+      fetchBlob(function(pct){if(token===openToken&&!modal.hidden)showLoading(pct);})
+        .then(function(url){
+          if(token!==openToken||modal.hidden)return; /* closed while loading; blob stays cached */
+          showLoading(100);
+          if(video.src!==url){video.src=url;video.load();}
+          if(video.ended)video.currentTime=0;
+          tryPlay();
+        })
+        .catch(function(){
+          if(token!==openToken||modal.hidden)return;
+          hideLoading();
+          if(video.getAttribute("src")!==VIDEO_URL){video.src=VIDEO_URL;video.load();}
+          if(video.ended)video.currentTime=0;
+          tryPlay(); /* fallback: direct streaming src */
+        });
     }
     function close(){
-      video.pause();hideOverlay();modal.hidden=true;document.body.style.overflow="";
+      openToken++;video.pause();hideOverlay();hideLoading();
+      modal.hidden=true;document.body.style.overflow="";
     }
     btn.addEventListener("click",open);
     modal.querySelectorAll("[data-intro-close]").forEach(function(el){el.addEventListener("click",close);});
@@ -1740,7 +1811,7 @@
       if(video.ended)video.currentTime=0;
       tryPlay();
     });
-    video.addEventListener("playing",hideOverlay);
+    video.addEventListener("playing",function(){hideOverlay();hideLoading();});
     video.addEventListener("ended",function(){showOverlay("Replay","fa-rotate-right");});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
