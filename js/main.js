@@ -1701,7 +1701,7 @@
 /* ===== v166: intro video modal — full Blob preload, no mid-play stall ===== */
 (function(){
   function init(){
-    var VIDEO_URL="video/Syed-Amin-Portfolio-Intro.mp4";
+    var VIDEO_URL="video/Syed-Amin-Portfolio-Intro.mp4?v=7";
     var btn=document.getElementById("introVideoBtn"),
         modal=document.getElementById("introVideoModal"),
         video=document.getElementById("introVideo"),
