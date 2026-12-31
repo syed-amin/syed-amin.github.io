@@ -1668,3 +1668,32 @@
     init();
   }
 })();
+
+/* Tools + AI Tools marquee */
+(function(){
+  function setup(row){
+    if(!row||row.classList.contains("marquee"))return;
+    var group=document.createElement("div");group.className="marquee-group";
+    while(row.firstChild)group.appendChild(row.firstChild);
+    var clone=group.cloneNode(true);clone.setAttribute("aria-hidden","true");
+    clone.querySelectorAll("button,a").forEach(function(el){
+      el.removeAttribute("id");el.setAttribute("tabindex","-1");
+      el.addEventListener("click",function(){
+        var orig=el.hasAttribute("data-ai")
+          ?group.querySelector('[data-ai="'+el.getAttribute("data-ai")+'"]')
+          :group.querySelector(".ai-more-btn");
+        if(orig)orig.click();
+      });
+    });
+    var track=document.createElement("div");track.className="marquee-track";
+    track.appendChild(group);track.appendChild(clone);
+    row.appendChild(track);row.classList.add("marquee");
+    var timer;
+    row.addEventListener("pointerdown",function(){row.classList.add("marquee-paused");clearTimeout(timer);});
+    ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+      row.addEventListener(ev,function(){timer=setTimeout(function(){row.classList.remove("marquee-paused");},1200);});
+    });
+  }
+  function init(){document.querySelectorAll(".tools .tools-row").forEach(setup);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
