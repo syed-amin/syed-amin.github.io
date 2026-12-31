@@ -1759,10 +1759,16 @@
   /* 5. Tools marquee: duplicate each row for a seamless loop.
      Runs immediately (before DOMContentLoaded) so the existing AI
      popup wiring also binds the duplicated AI pills. */
-  document.querySelectorAll(".tools-row.marquee").forEach(function (row) {
+  document.querySelectorAll(".tools-row.marquee, .extra-marquee.marquee").forEach(function (row) {
     var group = document.createElement("div");
     group.className = "marquee-group";
     while (row.firstChild) group.appendChild(row.firstChild);
+    if (row.classList.contains("extra-marquee")) {
+      /* repeat chips inside the group so the loop never shows a gap */
+      Array.prototype.slice.call(group.children).forEach(function (el) {
+        var c = el.cloneNode(true); c.setAttribute("aria-hidden", "true"); group.appendChild(c);
+      });
+    }
     var clone = group.cloneNode(true);
     clone.setAttribute("aria-hidden", "true");
     clone.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
