@@ -1698,21 +1698,36 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 
-/* ===== v162: intro video modal ===== */
+/* ===== v165: intro video modal (only close/Esc/backdrop pauses) ===== */
 (function(){
   function init(){
     var btn=document.getElementById("introVideoBtn"),
         modal=document.getElementById("introVideoModal"),
         video=document.getElementById("introVideo"),
-        speed=document.getElementById("introSpeedBtn");
+        speed=document.getElementById("introSpeedBtn"),
+        overlay=document.getElementById("introVideoOverlay");
     if(!btn||!modal||!video)return;
+    function showOverlay(label,icon){
+      if(!overlay)return;
+      overlay.querySelector(".intro-video-overlay-text").textContent=label;
+      overlay.querySelector(".intro-video-overlay-icon i").className="fa-solid "+icon;
+      overlay.setAttribute("aria-label",label+" video");
+      overlay.hidden=false;
+    }
+    function hideOverlay(){if(overlay)overlay.hidden=true;}
+    function tryPlay(){
+      hideOverlay();
+      var p=video.play();
+      if(p&&p.catch)p.catch(function(){showOverlay("Play","fa-play");});
+    }
     function open(){
       modal.hidden=false;document.body.style.overflow="hidden";
       video.playbackRate=1;if(speed)speed.textContent="1x";
-      var p=video.play();if(p&&p.catch)p.catch(function(){});
+      if(video.ended)video.currentTime=0;
+      tryPlay();
     }
     function close(){
-      video.pause();modal.hidden=true;document.body.style.overflow="";
+      video.pause();hideOverlay();modal.hidden=true;document.body.style.overflow="";
     }
     btn.addEventListener("click",open);
     modal.querySelectorAll("[data-intro-close]").forEach(function(el){el.addEventListener("click",close);});
@@ -1721,6 +1736,12 @@
       video.playbackRate=video.playbackRate===2?1:2;
       speed.textContent=video.playbackRate+"x";
     });
+    if(overlay)overlay.addEventListener("click",function(){
+      if(video.ended)video.currentTime=0;
+      tryPlay();
+    });
+    video.addEventListener("playing",hideOverlay);
+    video.addEventListener("ended",function(){showOverlay("Replay","fa-rotate-right");});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
