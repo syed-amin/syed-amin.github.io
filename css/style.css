@@ -2774,3 +2774,8 @@ html[data-theme="light"] .intro-video-box{
   background:linear-gradient(90deg,#6d5cff,#00d4ff);transition:width .18s ease}
 @media(max-width:640px){.intro-video-spinner{width:44px;height:44px}.intro-video-loading-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){.intro-video-spinner{animation-duration:1.6s}.intro-video-progress-bar{transition:none}}
+
+/* ===== v167: pause heavy page work while intro video open ===== */
+body.video-open *:not(.intro-video-modal *):not(.intro-video-modal){animation-play-state:paused!important}
+body.video-open #bg3d{display:none!important}
+body.video-open .intro-video-backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:rgba(4,7,18,.86)}

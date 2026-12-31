@@ -1701,7 +1701,7 @@
 /* ===== v166: intro video modal — full Blob preload, no mid-play stall ===== */
 (function(){
   function init(){
-    var VIDEO_URL="video/portfolio-intro.mp4?v=3";
+    var VIDEO_URL="video/portfolio-intro.mp4?v=4";
     var btn=document.getElementById("introVideoBtn"),
         modal=document.getElementById("introVideoModal"),
         video=document.getElementById("introVideo"),
@@ -1769,7 +1769,7 @@
     }
     function open(){
       var token=++openToken;
-      modal.hidden=false;document.body.style.overflow="hidden";
+      modal.hidden=false;document.body.style.overflow="hidden";document.body.classList.add("video-open");
       video.playbackRate=1;if(speed)speed.textContent="1x";
       hideOverlay();
       if(blobUrl){
@@ -1798,7 +1798,7 @@
     }
     function close(){
       openToken++;video.pause();hideOverlay();hideLoading();
-      modal.hidden=true;document.body.style.overflow="";
+      modal.hidden=true;document.body.style.overflow="";document.body.classList.remove("video-open");
     }
     btn.addEventListener("click",open);
     modal.querySelectorAll("[data-intro-close]").forEach(function(el){el.addEventListener("click",close);});
