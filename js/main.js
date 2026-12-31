@@ -22,7 +22,7 @@
     });
   }
 
-  /* Text scramble effect: letters scramble, then settle into each role */
+  /* Hero typewriter: types each role, pauses, deletes, next role */
   var roles = [
     "an Inventory Executive",
     "a Digital Marketing Specialist",
@@ -30,8 +30,7 @@
   ];
   var typedEl = document.getElementById("typed");
   if (typedEl) {
-    var scrambleReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (scrambleReduced) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var staticRole = 0;
       typedEl.textContent = roles[0];
       setInterval(function () {
@@ -39,34 +38,19 @@
         typedEl.textContent = roles[staticRole];
       }, 3500);
     } else {
-      var glyphs = "!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-      var roleIdx = 0;
-      function scrambleTo(text, done) {
-        var frame = 0;
-        var queue = text.split("").map(function (ch, i) {
-          return { ch: ch, start: Math.floor(i * 1.6), end: Math.floor(i * 1.6) + 10 + Math.floor(Math.random() * 14) };
-        });
-        (function update() {
-          var out = "", settled = 0;
-          queue.forEach(function (q) {
-            if (q.ch === " ") { out += " "; settled++; }
-            else if (frame >= q.end) { out += q.ch; settled++; }
-            else if (frame >= q.start) { out += glyphs[Math.floor(Math.random() * glyphs.length)]; }
-            else { out += "\u00A0"; }
-          });
-          typedEl.textContent = out;
-          frame++;
-          if (settled < queue.length) { setTimeout(update, 32); }
-          else { typedEl.textContent = text; done(); }
-        })();
-      }
-      (function loopRoles() {
-        scrambleTo(roles[roleIdx], function () {
-          setTimeout(function () {
-            roleIdx = (roleIdx + 1) % roles.length;
-            loopRoles();
-          }, 2100);
-        });
+      var roleIdx = 0, charIdx = 0, deleting = false;
+      (function typeLoop() {
+        var text = roles[roleIdx];
+        charIdx += deleting ? -1 : 1;
+        typedEl.textContent = text.slice(0, charIdx);
+        var delay = deleting ? 38 : 72;
+        if (!deleting && charIdx === text.length) { delay = 2100; deleting = true; }
+        else if (deleting && charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          delay = 420;
+        }
+        setTimeout(typeLoop, delay);
       })();
     }
   }
@@ -1685,44 +1669,12 @@
   }
 })();
 
-/* ===== v155 features: availability, radar, magnetic, marquee, thesis slider, vCard, scroll timeline ===== */
+/* ===== v155 features: radar, magnetic, marquee, thesis slider, vCard, scroll timeline ===== */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1. Live availability badge (BD + USA time, updates every minute) */
-  var badge = document.getElementById("availBadge");
-  if (badge) {
-    var statusEl = document.getElementById("availStatus");
-    var bdEl = document.getElementById("availBd");
-    var usEl = document.getElementById("availUs");
-    function timeIn(tz) {
-      try {
-        return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).format(new Date());
-      } catch (e) { return "--:--"; }
-    }
-    function bdHour() {
-      try {
-        var parts = new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Dhaka" }).formatToParts(new Date());
-        for (var i = 0; i < parts.length; i++) {
-          if (parts[i].type === "hour") return parseInt(parts[i].value, 10) % 24;
-        }
-      } catch (e) {}
-      return 12;
-    }
-    function updateAvail() {
-      var h = bdHour();
-      var online = h >= 8 && h < 23;
-      badge.classList.toggle("away", !online);
-      if (statusEl) statusEl.textContent = online ? "Available for work · Online" : "Replies within a few hours";
-      if (bdEl) bdEl.textContent = timeIn("Asia/Dhaka");
-      if (usEl) usEl.textContent = timeIn("America/New_York");
-    }
-    updateAvail();
-    setInterval(updateAvail, 60000);
-  }
-
-  /* 2. Skill radar: draw in on scroll into view */
+  /* Skill radar: draw in on scroll into view */
   var radar = document.getElementById("skillRadar");
   if (radar) {
     if (reduced || !("IntersectionObserver" in window)) {

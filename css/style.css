@@ -2670,20 +2670,7 @@ html[data-theme="light"] .dm-scroll-arrow:hover{background:var(--grad);color:#ff
 .dm-scroll-arrow-wrap.show-scroll-arrow .dm-scroll-arrow{opacity:1;visibility:visible;transform:none}
 @media(max-width:700px){.dm-scroll-arrow{width:34px;height:34px}}
 
-/* ===== v155: availability, radar, magnetic, scramble, marquee, thesis slider, vCard, scroll timeline ===== */
-.avail-badge{display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem .95rem;border-radius:999px;
-  background:rgba(46,229,157,.10);border:1px solid rgba(46,229,157,.4);font-size:.88rem;font-weight:700}
-.avail-badge.away{background:rgba(245,176,65,.12);border-color:rgba(245,176,65,.5)}
-.avail-dot{width:10px;height:10px;border-radius:50%;background:#2ee59d;flex:none;animation:availPulse 1.8s infinite}
-.avail-badge.away .avail-dot{background:#f5b041;animation-name:availPulseAmber}
-@keyframes availPulse{0%{box-shadow:0 0 0 0 rgba(46,229,157,.5)}70%{box-shadow:0 0 0 9px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
-@keyframes availPulseAmber{0%{box-shadow:0 0 0 0 rgba(245,176,65,.5)}70%{box-shadow:0 0 0 9px rgba(245,176,65,0)}100%{box-shadow:0 0 0 0 rgba(245,176,65,0)}}
-.avail-times{display:inline-flex;gap:.45rem;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-.avail-times strong{color:var(--text)}
-html[data-theme="light"] .avail-badge{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45);color:#065f46}
-html[data-theme="light"] .avail-badge.away{background:rgba(245,176,65,.16);color:#92400e}
-html[data-theme="light"] .avail-times{color:#52627f}html[data-theme="light"] .avail-times strong{color:#16203a}
-@media(max-width:860px){.avail-badge{justify-content:center}}
+/* ===== v155: radar, magnetic, marquee, thesis slider, vCard, scroll timeline ===== */
 
 .magnetic{will-change:transform}
 .magnetic.magnetic-back{transition:transform .55s cubic-bezier(.34,1.8,.4,1),box-shadow .25s}
@@ -2776,7 +2763,6 @@ html[data-theme="light"] .vcard-box{background:rgba(255,255,255,.92)}
   box-shadow:0 0 0 6px rgba(0,212,255,.18),0 0 16px rgba(0,212,255,.7)}
 
 @media(prefers-reduced-motion:reduce){
-  .avail-dot{animation:none}
   .radar-data,.radar-dots circle{transition:none;transform:none;opacity:1}
   .marquee-track{animation:none}
   .tools-row.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
