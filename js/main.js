@@ -22,7 +22,7 @@
     });
   }
 
-  /* Typing effect */
+  /* Text scramble effect: letters scramble, then settle into each role */
   var roles = [
     "an Inventory Executive",
     "a Digital Marketing Specialist",
@@ -30,16 +30,45 @@
   ];
   var typedEl = document.getElementById("typed");
   if (typedEl) {
-    var role = 0, char = 0, deleting = false;
-    (function type() {
-      var word = roles[role];
-      typedEl.textContent = word.slice(0, char);
-      var delay = deleting ? 42 : 82;
-      if (!deleting && char === word.length) { delay = 1700; deleting = true; }
-      else if (deleting && char === 0) { deleting = false; role = (role + 1) % roles.length; delay = 380; }
-      else { char += deleting ? -1 : 1; }
-      setTimeout(type, delay);
-    })();
+    var scrambleReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (scrambleReduced) {
+      var staticRole = 0;
+      typedEl.textContent = roles[0];
+      setInterval(function () {
+        staticRole = (staticRole + 1) % roles.length;
+        typedEl.textContent = roles[staticRole];
+      }, 3500);
+    } else {
+      var glyphs = "!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+      var roleIdx = 0;
+      function scrambleTo(text, done) {
+        var frame = 0;
+        var queue = text.split("").map(function (ch, i) {
+          return { ch: ch, start: Math.floor(i * 1.6), end: Math.floor(i * 1.6) + 10 + Math.floor(Math.random() * 14) };
+        });
+        (function update() {
+          var out = "", settled = 0;
+          queue.forEach(function (q) {
+            if (q.ch === " ") { out += " "; settled++; }
+            else if (frame >= q.end) { out += q.ch; settled++; }
+            else if (frame >= q.start) { out += glyphs[Math.floor(Math.random() * glyphs.length)]; }
+            else { out += "\u00A0"; }
+          });
+          typedEl.textContent = out;
+          frame++;
+          if (settled < queue.length) { setTimeout(update, 32); }
+          else { typedEl.textContent = text; done(); }
+        })();
+      }
+      (function loopRoles() {
+        scrambleTo(roles[roleIdx], function () {
+          setTimeout(function () {
+            roleIdx = (roleIdx + 1) % roles.length;
+            loopRoles();
+          }, 2100);
+        });
+      })();
+    }
   }
 
   /* Scroll reveal + skill bars */
@@ -1653,5 +1682,173 @@
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
+  }
+})();
+
+/* ===== v155 features: availability, radar, magnetic, marquee, thesis slider, vCard, scroll timeline ===== */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. Live availability badge (BD + USA time, updates every minute) */
+  var badge = document.getElementById("availBadge");
+  if (badge) {
+    var statusEl = document.getElementById("availStatus");
+    var bdEl = document.getElementById("availBd");
+    var usEl = document.getElementById("availUs");
+    function timeIn(tz) {
+      try {
+        return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz }).format(new Date());
+      } catch (e) { return "--:--"; }
+    }
+    function bdHour() {
+      try {
+        var parts = new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Dhaka" }).formatToParts(new Date());
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "hour") return parseInt(parts[i].value, 10) % 24;
+        }
+      } catch (e) {}
+      return 12;
+    }
+    function updateAvail() {
+      var h = bdHour();
+      var online = h >= 8 && h < 23;
+      badge.classList.toggle("away", !online);
+      if (statusEl) statusEl.textContent = online ? "Available for work · Online" : "Replies within a few hours";
+      if (bdEl) bdEl.textContent = timeIn("Asia/Dhaka");
+      if (usEl) usEl.textContent = timeIn("America/New_York");
+    }
+    updateAvail();
+    setInterval(updateAvail, 60000);
+  }
+
+  /* 2. Skill radar: draw in on scroll into view */
+  var radar = document.getElementById("skillRadar");
+  if (radar) {
+    if (reduced || !("IntersectionObserver" in window)) {
+      radar.classList.add("in");
+    } else {
+      var radarIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { radar.classList.add("in"); radarIO.disconnect(); }
+        });
+      }, { threshold: 0.3 });
+      radarIO.observe(radar);
+    }
+  }
+
+  /* 3. Magnetic buttons (desktop fine pointer only, max ~6px) */
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".magnetic").forEach(function (btn) {
+      btn.addEventListener("mousemove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        btn.classList.remove("magnetic-back");
+        btn.style.transition = "transform .15s ease-out, box-shadow .25s";
+        btn.style.transform = "translate(" + (x * 6).toFixed(1) + "px," + (y * 6).toFixed(1) + "px)";
+      });
+      btn.addEventListener("mouseleave", function () {
+        btn.classList.add("magnetic-back");
+        btn.style.transition = "";
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* 5. Tools marquee: duplicate each row for a seamless loop.
+     Runs immediately (before DOMContentLoaded) so the existing AI
+     popup wiring also binds the duplicated AI pills. */
+  document.querySelectorAll(".tools-row.marquee").forEach(function (row) {
+    var group = document.createElement("div");
+    group.className = "marquee-group";
+    while (row.firstChild) group.appendChild(row.firstChild);
+    var clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+    clone.querySelectorAll("button, a").forEach(function (el) { el.tabIndex = -1; });
+    var track = document.createElement("div");
+    track.className = "marquee-track";
+    track.appendChild(group);
+    track.appendChild(clone);
+    row.appendChild(track);
+    /* duplicated etc button opens the same popup via the original */
+    var origMore = document.getElementById("aiMoreBtn");
+    clone.querySelectorAll(".ai-more-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () { if (origMore) origMore.click(); });
+    });
+    /* pause on touch so pills are easy to tap */
+    row.addEventListener("touchstart", function () { row.classList.add("marquee-paused"); }, { passive: true });
+    row.addEventListener("touchend", function () {
+      setTimeout(function () { row.classList.remove("marquee-paused"); }, 2500);
+    }, { passive: true });
+  });
+
+  /* 6. Thesis before/after slider (mouse + touch + keyboard) */
+  var compare = document.getElementById("leafCompare");
+  var range = document.getElementById("leafRange");
+  if (compare && range) {
+    function setSplit(v) {
+      v = Math.max(4, Math.min(96, v));
+      compare.style.setProperty("--split", v + "%");
+      range.value = v;
+    }
+    range.addEventListener("input", function () { setSplit(+range.value); });
+    function fromPointer(e) {
+      var r = compare.getBoundingClientRect();
+      setSplit(((e.clientX - r.left) / r.width) * 100);
+    }
+    var dragging = false;
+    compare.addEventListener("pointerdown", function (e) { dragging = true; fromPointer(e); });
+    window.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e); }, { passive: true });
+    window.addEventListener("pointerup", function () { dragging = false; });
+    window.addEventListener("pointercancel", function () { dragging = false; });
+  }
+
+  /* 7. Digital visiting card: download .vcf */
+  var vcardBtn = document.getElementById("vcardBtn");
+  if (vcardBtn) {
+    vcardBtn.addEventListener("click", function () {
+      var vcf = [
+        "BEGIN:VCARD", "VERSION:3.0",
+        "FN:Syed Amin Hussain",
+        "TITLE:Inventory Executive | Digital Marketing Specialist",
+        "TEL;TYPE=CELL:+8801642922444",
+        "EMAIL:sahsipon@gmail.com",
+        "URL:https://syed-amin.github.io/",
+        "END:VCARD"
+      ].join("\r\n");
+      var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Syed-Amin-Hussain.vcf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    });
+  }
+
+  /* 8. Scroll story timeline: line draws with scroll progress */
+  var timelines = document.querySelectorAll(".scroll-timeline");
+  if (timelines.length) {
+    var ticking = false;
+    function updateTimelines() {
+      ticking = false;
+      var mid = window.innerHeight * 0.72;
+      timelines.forEach(function (tl) {
+        var r = tl.getBoundingClientRect();
+        var p = r.height > 0 ? (mid - r.top) / r.height : 0;
+        p = Math.max(0, Math.min(1, p));
+        tl.style.setProperty("--line-progress", p.toFixed(3));
+      });
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateTimelines); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateTimelines();
   }
 })();

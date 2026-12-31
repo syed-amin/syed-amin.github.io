@@ -30,8 +30,8 @@
    "sameAs":["https://github.com/syed-amin","https://www.linkedin.com/in/syedamin-dev/",
              "https://www.facebook.com/syedamin2003","https://www.instagram.com/syedamin2k24/"]}
   </script>
-  <link rel="icon" href="img/favicon.svg?v=154" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/favicon.svg?v=154">
+  <link rel="icon" href="img/favicon.svg?v=155" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/favicon.svg?v=155">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="dns-prefetch" href="https://i.imgur.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,8 +39,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css?v=154">
-  <link rel="stylesheet" href="css/games.css?v=154">
+  <link rel="stylesheet" href="css/style.css?v=155">
+  <link rel="stylesheet" href="css/games.css?v=155">
 </head>
 <body>
   <div id="loader" aria-hidden="true">
@@ -69,7 +69,7 @@
         <li><a href="#contact">Contact</a></li>
         <li><a href="#cv">CV</a></li>
       </ul>
-      <a class="btn btn-small nav-cta" href="mailto:sahsipon@gmail.com">Hire Me</a>
+      <a class="btn btn-small nav-cta magnetic" href="mailto:sahsipon@gmail.com">Hire Me</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Light / Dark mode">
         <i class="fa-solid fa-sun"></i>
       </button>
@@ -80,7 +80,11 @@
     <!-- Hero -->
     <section class="hero container" id="home">
       <div class="hero-text reveal">
-        <p class="eyebrow"><span class="dot"></span> <span>Available for new opportunities</span></p>
+        <div class="avail-badge" id="availBadge" role="status" aria-live="polite">
+          <span class="avail-dot" aria-hidden="true"></span>
+          <span class="avail-status" id="availStatus">Available for work</span>
+          <span class="avail-times"><span>BD <strong id="availBd">--:--</strong></span><span aria-hidden="true">·</span><span>USA <strong id="availUs">--:--</strong></span></span>
+        </div>
         <h1><span class="gradient-text">Syed Amin Hussain</span></h1>
         <h2 class="typed-line">I'm <span id="typed"></span><span class="cursor">|</span></h2>
         <p class="hero-desc">
@@ -89,7 +93,7 @@
           strategies that grow brands online.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="#cv"><i class="fa-solid fa-eye"></i> <span>View CV</span></a>
+          <a class="btn magnetic" href="#cv"><i class="fa-solid fa-eye"></i> <span>View CV</span></a>
           <a class="btn btn-ghost" href="#experience">My Experience</a>
         </div>
         <div class="socials">
@@ -101,7 +105,7 @@
       </div>
       <div class="hero-photo reveal">
         <div class="photo-ring">
-          <img src="img/profile-solid.svg?v=154" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
+          <img src="img/profile-solid.svg?v=155" alt="Portrait of Syed Amin Hussain" width="900" height="897" fetchpriority="high" decoding="async">
         </div>
         <div class="float-card card-a"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Inventory</strong><small>Imperium Cable, USA</small></div></div>
         <div class="float-card card-b"><i class="fa-solid fa-bullhorn"></i><div><strong>Digital Marketing</strong><small>SEO &amp; Social Media</small></div></div>
@@ -125,7 +129,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img reveal">
-          <img src="img/profile-right.svg?v=154" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
+          <img src="img/profile-right.svg?v=155" alt="Syed Amin Hussain" width="900" height="897" loading="lazy" decoding="async">
           <div class="about-badge"><i class="fa-solid fa-graduation-cap"></i> BSc in CSE<br><small>Metropolitan University</small></div>
         </div>
         <div class="about-text reveal">
@@ -201,6 +205,27 @@
           <div class="bar"><span style="--w:90%"></span></div><small>90%</small>
         </article>
       </div>
+      
+      <div class="radar-card reveal" id="skillRadar">
+        <svg class="radar-svg" viewBox="0 0 420 370" role="img" aria-label="Skill radar chart: Inventory 92 percent, Order Processing 90, Reporting 92, Warehouse 88, SEO 95, Digital Campaigns 90">
+          <defs><linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5cff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+          <polygon class="radar-grid" points="210,70 309.6,127.5 309.6,242.5 210,300 110.4,242.5 110.4,127.5"/>
+          <polygon class="radar-grid" points="210,98.8 284.7,141.9 284.7,228.1 210,271.2 135.3,228.1 135.3,141.9"/>
+          <polygon class="radar-grid" points="210,127.5 259.8,156.2 259.8,213.8 210,242.5 160.2,213.8 160.2,156.2"/>
+          <polygon class="radar-grid" points="210,156.2 234.9,170.6 234.9,199.4 210,213.8 185.1,199.4 185.1,170.6"/>
+          <g class="radar-axis"><line x1="210" y1="185" x2="210" y2="70"/><line x1="210" y1="185" x2="309.6" y2="127.5"/><line x1="210" y1="185" x2="309.6" y2="242.5"/><line x1="210" y1="185" x2="210" y2="300"/><line x1="210" y1="185" x2="110.4" y2="242.5"/><line x1="210" y1="185" x2="110.4" y2="127.5"/></g>
+          <polygon class="radar-data" points="210,79.2 299.6,133.2 301.6,237.9 210,286.2 115.4,239.6 120.4,133.2"/>
+          <g class="radar-dots"><circle cx="210" cy="79.2" r="5"/><circle cx="299.6" cy="133.2" r="5"/><circle cx="301.6" cy="237.9" r="5"/><circle cx="210" cy="286.2" r="5"/><circle cx="115.4" cy="239.6" r="5"/><circle cx="120.4" cy="133.2" r="5"/></g>
+          <g class="radar-labels">
+            <text x="210" y="42" text-anchor="middle">Inventory <tspan>92%</tspan></text>
+            <text x="334" y="118" text-anchor="middle">Order <tspan>90%</tspan></text>
+            <text x="334" y="262" text-anchor="middle">Reporting <tspan>92%</tspan></text>
+            <text x="210" y="334" text-anchor="middle">Warehouse <tspan>88%</tspan></text>
+            <text x="86" y="262" text-anchor="middle">SEO <tspan>95%</tspan></text>
+            <text x="86" y="118" text-anchor="middle">Digital <tspan>90%</tspan></text>
+          </g>
+        </svg>
+      </div>
       <div class="extra-skills reveal">
         <span class="extra-label"><i class="fa-solid fa-code"></i> Extra skills learned from courses:</span>
         <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
@@ -209,7 +234,7 @@
       </div>
       <div class="tools reveal">
         <h3 class="tools-title">Tools I <span class="gradient-text">Use</span></h3>
-        <div class="tools-row">
+        <div class="tools-row marquee" data-marquee="left">
           <span class="tool-badge"><i class="fa-solid fa-calculator"></i>QuickBooks</span>
           <span class="tool-badge"><i class="fa-solid fa-file-excel"></i>Microsoft Excel</span>
           <span class="tool-badge"><i class="fa-solid fa-chart-simple"></i>SEMrush</span>
@@ -222,7 +247,7 @@
       </div>
       <div class="tools ai-tools reveal">
         <h3 class="tools-title">AI Tools I <span class="gradient-text">Use</span></h3>
-        <div class="tools-row">
+        <div class="tools-row marquee marquee-reverse" data-marquee="right">
           <button class="tool-badge ai-badge" type="button" data-ai="0" aria-haspopup="dialog" aria-controls="aiModal" title="How I use ChatGPT"><i class="fa-solid fa-robot"></i>ChatGPT</button>
           <button class="tool-badge ai-badge" type="button" data-ai="1" aria-haspopup="dialog" aria-controls="aiModal" title="How I use Claude"><i class="fa-solid fa-wand-magic-sparkles"></i>Claude</button>
           <button class="tool-badge ai-badge" type="button" data-ai="2" aria-haspopup="dialog" aria-controls="aiModal" title="How I use Gemini"><i class="fa-solid fa-gem"></i>Gemini</button>
@@ -275,10 +300,11 @@
         <p class="eyebrow">Journey</p>
         <h2>Experience &amp; <span class="gradient-text">Education</span></h2>
       </div>
+      <div class="journey-years reveal" aria-hidden="true"><span><i></i>2022</span><span class="journey-line"></span><span><i></i>2024</span><span class="journey-line"></span><span><i></i>2026</span></div>
       <div class="timeline-grid">
         <div>
           <h3 class="timeline-title reveal"><i class="fa-solid fa-briefcase"></i> Experience</h3>
-          <div class="timeline">
+          <div class="timeline scroll-timeline">
             <article class="t-item reveal">
               <span class="t-date">01 April 2026 — Present</span>
               <h4>Inventory Executive</h4>
@@ -295,7 +321,7 @@
         </div>
         <div>
           <h3 class="timeline-title reveal"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-          <div class="timeline">
+          <div class="timeline scroll-timeline">
             <article class="t-item reveal">
               <span class="t-date">2022 — 2026</span>
               <h4>BSc in Computer Science &amp; Engineering</h4>
@@ -516,6 +542,16 @@
           <span id="seeMoreLabel">See more</span> <i class="fa-solid fa-chevron-down" id="seeMoreIcon"></i>
         </button>
       </div>
+      <div class="thesis-slider reveal" id="thesisSlider">
+        <div class="thesis-slider-head"><strong>Rice Leaf — Diseased / Healthy</strong><span class="thesis-acc">97.66% accuracy</span></div>
+        <div class="leaf-compare" id="leafCompare" style="--split:50%">
+          <div class="leaf-layer leaf-healthy"><svg class="leaf-svg healthy" viewBox="0 0 320 220" aria-hidden="true"><path class="leaf-body" d="M160 205 C70 175 45 80 70 18 C140 30 235 70 250 150 C240 195 205 212 160 205 Z"/><path class="leaf-vein" d="M160 205 C150 140 120 75 72 20"/><path class="leaf-vein thin" d="M148 160 C180 145 210 145 238 152 M135 118 C168 102 200 100 228 108 M112 72 C142 58 172 56 198 62"/></svg><span class="leaf-label label-right">Healthy</span></div>
+          <div class="leaf-layer leaf-diseased"><svg class="leaf-svg diseased" viewBox="0 0 320 220" aria-hidden="true"><path class="leaf-body" d="M160 205 C70 175 45 80 70 18 C140 30 235 70 250 150 C240 195 205 212 160 205 Z"/><path class="leaf-vein" d="M160 205 C150 140 120 75 72 20"/><path class="leaf-vein thin" d="M148 160 C180 145 210 145 238 152 M135 118 C168 102 200 100 228 108 M112 72 C142 58 172 56 198 62"/><g class="leaf-spots"><circle cx="120" cy="90" r="16"/><circle cx="185" cy="125" r="22"/><circle cx="145" cy="160" r="12"/><circle cx="215" cy="82" r="10"/><circle cx="95" cy="140" r="9"/></g></svg><span class="leaf-label label-left">Diseased</span></div>
+          <div class="leaf-handle" aria-hidden="true"><span><i class="fa-solid fa-left-right"></i></span></div>
+          <input class="leaf-range" id="leafRange" type="range" min="4" max="96" value="50" aria-label="Drag to compare diseased and healthy rice leaf">
+        </div>
+      </div>
+
     </section>
 
     <!-- Reviews -->
@@ -585,6 +621,14 @@
             <a href="https://www.facebook.com/syedamin2003" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="https://www.instagram.com/syedamin2k24/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           </div>
+          <div class="vcard-box">
+            <img class="vcard-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=8&amp;data=BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AFN%3ASyed%20Amin%20Hussain%0D%0ATITLE%3AInventory%20Executive%20%7C%20Digital%20Marketing%20Specialist%0D%0ATEL%3BTYPE%3DCELL%3A%2B8801642922444%0D%0AEMAIL%3Asahsipon%40gmail.com%0D%0AURL%3Ahttps%3A%2F%2Fsyed-amin.github.io%2F%0D%0AEND%3AVCARD" alt="QR code to save Syed Amin Hussain contact" width="112" height="112" loading="lazy" decoding="async" onerror="this.classList.add('qr-failed')">
+            <div class="vcard-info">
+              <strong>Syed Amin Hussain</strong>
+              <small>Inventory Executive | Digital Marketing Specialist</small>
+              <button class="btn btn-small" type="button" id="vcardBtn"><i class="fa-solid fa-address-card"></i> Save Contact</button>
+            </div>
+          </div>
         </div>
         <form class="contact-form reveal" id="contactForm">
           <div class="form-row">
@@ -626,8 +670,8 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/three-scene.js?v=154"></script>
-  <script src="js/main.js?v=154"></script>
+  <script src="js/three-scene.js?v=155"></script>
+  <script src="js/main.js?v=155"></script>
 
   <div class="cert-modal" id="certModal" hidden>
     <div class="cert-backdrop" data-cert-close></div>
@@ -641,7 +685,7 @@
       <img id="certImg" alt="Certificate" loading="lazy" decoding="async">
     </div>
   </div>
-  <script src="js/games.js?v=154" defer></script>
+  <script src="js/games.js?v=155" defer></script>
   <div id="gamesOverlay" hidden></div>
   <div class="clock-fab" id="clockFab">
     <button class="clock-toggle" id="clockToggle" type="button" aria-label="Show Bangladesh time" aria-expanded="false" aria-controls="bdWidget">
