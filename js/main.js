@@ -1697,3 +1697,30 @@
   function init(){document.querySelectorAll(".tools .tools-row").forEach(setup);}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* ===== v162: intro video modal ===== */
+(function(){
+  function init(){
+    var btn=document.getElementById("introVideoBtn"),
+        modal=document.getElementById("introVideoModal"),
+        video=document.getElementById("introVideo"),
+        speed=document.getElementById("introSpeedBtn");
+    if(!btn||!modal||!video)return;
+    function open(){
+      modal.hidden=false;document.body.style.overflow="hidden";
+      video.playbackRate=1;if(speed)speed.textContent="1x";
+      var p=video.play();if(p&&p.catch)p.catch(function(){});
+    }
+    function close(){
+      video.pause();modal.hidden=true;document.body.style.overflow="";
+    }
+    btn.addEventListener("click",open);
+    modal.querySelectorAll("[data-intro-close]").forEach(function(el){el.addEventListener("click",close);});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)close();});
+    if(speed)speed.addEventListener("click",function(){
+      video.playbackRate=video.playbackRate===2?1:2;
+      speed.textContent=video.playbackRate+"x";
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
